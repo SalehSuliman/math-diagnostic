@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرجع موهبة — المستوى الثاني | الاستدلال الرياضي والمكاني</title>
+<style>:root{--bg:#f3f5ff;--ink:#1f2a44;--mut:#64748b;--card:#fff;--line:#e2e8f0;--b:#4f6ef7;--o:#ff9f1c;--g:#10b981;--r:#ef4444;--p:#8b5cf6;--sh:0 6px 24px rgba(31,42,68,.08);--rad:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#e0e7ff 0,transparent 60%),radial-gradient(900px 400px at 0 0,#fde7f3 0,transparent 55%),var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Tajawal",Tahoma,system-ui,sans-serif;line-height:1.75;font-size:16px;min-height:100vh}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+.ltr{direction:rtl;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 70px}
+h1,h2,h3{line-height:1.4;margin:.4em 0}
+.hdr{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{border:0;background:none;font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;padding:4px}
+.logo small{display:block;font-size:11px;color:var(--mut);font-weight:600;line-height:1.1}
+.hst{display:flex;gap:6px;align-items:center}
+.pill{background:#eef2ff;border:1px solid #dbe4ff;border-radius:99px;padding:3px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.btn-i{padding:3px 9px}
+.btn{background:linear-gradient(135deg,var(--b),var(--p));color:#fff;border:0;border-radius:14px;padding:11px 20px;font-weight:700;box-shadow:0 4px 14px rgba(79,110,247,.35);transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--b);border:2px solid #c7d2fe;box-shadow:none}
+.btn.small{padding:6px 14px;font-size:14px;border-radius:11px}
+.btn.big{display:block;width:100%;margin:16px 0 4px;padding:15px;font-size:18px}
+.btn.danger{color:var(--r);border-color:#fecaca}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.back{background:none;border:0;color:var(--b);font-weight:700;padding:6px 2px}
+.mname{font-weight:700;color:var(--mut);font-size:14px}
+.sec{font-size:19px;margin:22px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sec small{color:var(--mut);font-size:14px}
+.pt{font-size:24px}.muted{color:var(--mut)}
+.card,.sug,.about,.qcard,.lcardv,.setup,.res,.rv,.lcard{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);border:1px solid #edf0fb}
+.hero{background:linear-gradient(135deg,#4f6ef7,#8b5cf6 60%,#ec4899);color:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 12px 34px rgba(99,102,241,.35);margin-top:6px}
+.hero h1{margin:0;font-size:25px}.hero p{margin:4px 0 12px;opacity:.9}
+.lvl{background:rgba(255,255,255,.17);border-radius:16px;padding:10px 14px}.lvl-bar{height:10px;background:rgba(255,255,255,.25);border-radius:9px;margin:6px 0;overflow:hidden}.lvl-bar i{display:block;height:100%;background:linear-gradient(90deg,#fde68a,#fff);border-radius:9px;transition:width .5s}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.tiles div{background:rgba(255,255,255,.18);border-radius:14px;text-align:center;padding:8px 4px}.tiles b{display:block;font-size:22px}.tiles span{font-size:12px;opacity:.9}
+.about{margin:14px 0;padding:0}.about summary{padding:12px 16px;font-weight:700;cursor:pointer}.about-b{padding:0 18px 14px}.about-b li{margin:4px 0}
+.sug{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:10px 0;border-inline-start:5px solid var(--o)}.si{font-size:26px}.sug div{flex:1;font-size:15px}
+.units,.lessons,.tools,.chal{display:grid;gap:12px}
+.units{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ucard{border:0;border-radius:20px;padding:18px 16px;color:#fff;background:var(--g);text-align:right;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh);transition:.2s;min-height:178px}
+.ucard:hover{transform:translateY(-3px)}.ucard .ui{font-size:34px}.ucard b{font-size:18px}.ucard small{opacity:.92;font-size:13px;line-height:1.5}.ucard .up{margin-top:auto;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 12px;font-size:13px;align-self:flex-start;font-weight:700}
+.ucard.soon{opacity:.82;filter:saturate(.8)}
+.tools,.chal{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tools button,.chal button{background:#fff;border:1px solid #e5e9ff;border-radius:16px;padding:14px 10px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:26px;transition:.15s}
+.tools button:hover,.chal button:hover{transform:translateY(-2px);border-color:#a5b4fc}.tools b,.chal b{font-size:16px}.tools small,.chal small{font-size:12px;color:var(--mut);font-size:12.5px;text-align:center;line-height:1.4}
+.uhero,.soon-c{background:var(--g);color:#fff;border-radius:22px;padding:20px;display:flex;gap:14px;align-items:center;box-shadow:var(--sh)}
+.uhero .ui{font-size:44px}.uhero h1{margin:0;font-size:23px}.uhero p{margin:2px 0 0;opacity:.92}
+.soon-c{flex-direction:column;text-align:center;padding:30px 20px}.soon-c .btn{background:#fff;color:var(--ink)}.soon-c .big{font-size:60px}
+.lessons{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.lcard{padding:14px}.lh{display:flex;gap:12px;align-items:flex-start}.lh .li{font-size:32px;background:#eef2ff;border-radius:14px;padding:4px 10px}.lh small{display:block;color:var(--mut);font-size:13.5px;line-height:1.5}.lh.big h1{margin:0;font-size:21px}
+.lmeta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag{background:#f1f5f9;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;color:var(--mut)}.tag.ok{background:#dcfce7;color:#15803d}.tag.bad{background:#fee2e2;color:#b91c1c}.st3{color:#f59e0b;letter-spacing:2px;font-size:17px}
+.lbtn{display:flex;gap:8px}.lbtn .btn{flex:1;padding:9px}
+/* التعلم */
+.lprog{display:flex;gap:6px;margin:8px 0}.lprog i{flex:1;height:8px;border-radius:6px;background:#dbe4ff;cursor:pointer}.lprog i.d{background:var(--g)}.lprog i.c{background:var(--b);height:10px;margin-top:-1px}
+.lcardv{border-top:6px solid var(--c);overflow:hidden}.lhead{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,#fff),#fff)}.lic{font-size:34px}.lhead small{color:var(--mut);font-size:12.5px}.lhead h2{margin:0;font-size:21px;flex:1}.lhead div{flex:1}
+.spk{border:0;background:#eef2ff;border-radius:50%;width:42px;height:42px;font-size:19px}
+.lbody{padding:6px 18px 18px;font-size:16.5px}.lbody p{margin:10px 0}
+figure{margin:12px 0;text-align:center}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+svg.fig{max-width:100%;height:auto}svg text{font-family:inherit}
+svg.seq,svg.eq,svg.grid,svg.bar,svg.flow,svg.fold{width:100%;max-width:560px;display:block;margin:6px auto;direction:rtl}
+svg.top{width:200px}svg.iso{max-height:230px;width:auto;max-width:100%;display:block;margin:6px auto}svg.sil{width:150px}svg.matrix{width:260px;display:block;margin:6px auto}svg.mini{width:96px}svg.netbig{width:170px;display:block;margin:6px auto}
+svg.osv{width:100%;max-width:150px;display:block;margin:0 auto}
+svg.ico{width:22px;height:22px;vertical-align:middle;display:inline-block}
+.box{border-radius:14px;padding:10px 14px;margin:12px 0;border:2px solid}.bt{font-weight:800;margin-bottom:2px}
+.box.rule{background:#fffbeb;border-color:#fcd34d}.box.trap{background:#fef2f2;border-color:#fca5a5}.box.tip{background:#ecfdf5;border-color:#6ee7b7}.box.ex{background:#eff6ff;border-color:#93c5fd}.box ul{margin:4px 0;padding-inline-start:20px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:10px 0}.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;margin:8px 0}.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--c,var(--b));color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}.tbl th{background:#eef2ff}.tbl th,.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+.chip{background:#eef2ff;border-radius:8px;padding:1px 8px}
+.stepper .st{background:#f8fafc;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px dashed #cbd5e1;animation:pop .35s}.stepper .st.hid{display:none}.stepper .btn{margin:6px 0}
+.exq{background:#f8fafc;border-radius:14px;padding:10px 12px;margin:10px 0;border:1px solid var(--line)}
+.wopts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}.wopt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;display:flex;gap:8px;align-items:center}.wopt b{background:#eef2ff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px;flex:none}.wopt.fo{justify-content:center}.wopt.fo svg{max-width:96px}
+.ans{background:#dcfce7;border-radius:10px;padding:6px 12px;font-weight:700}
+.expl{background:#fffbeb;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #fde68a}.expl ul{margin:4px 0;padding-inline-start:20px}
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;text-align:center}.mats p{margin:2px 0;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}.gal svg{width:100%;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
+.nav2{display:flex;gap:8px;justify-content:space-between;margin:14px 0;flex-wrap:wrap}.nav2 .btn{flex:1}
+/* التدريب */
+.setup{padding:18px}.chs{display:flex;flex-wrap:wrap;gap:8px}.ch{background:#f1f5f9;border:2px solid transparent;border-radius:12px;padding:8px 16px;font-weight:700}.ch.on{background:#eef2ff;border-color:var(--b);color:var(--b)}.note{background:#f0f9ff;border-radius:12px;padding:8px 12px;margin-top:14px;font-size:14.5px}
+.qtop{margin:6px 0}.qpb{height:9px;background:#dbe4ff;border-radius:9px;overflow:hidden}.qpb i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--p));border-radius:9px;transition:width .3s}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip2{background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 12px;font-weight:700;font-size:14px}.chip2.fire{background:#fff7ed;border-color:#fdba74;animation:pop .4s}
+.qcard{padding:16px;transition:.2s}.qcard.okc{border-color:#86efac}.qcard.noc{border-color:#fca5a5}
+.qmeta{display:flex;justify-content:space-between;align-items:center}.chip3{background:#eef2ff;color:var(--b);border-radius:99px;padding:1px 12px;font-weight:700;font-size:13.5px}.dd{color:#f59e0b;letter-spacing:2px}
+.qtext{font-size:18.5px;font-weight:700;margin:10px 0}.qfig{background:#f8fafc;border-radius:14px;padding:6px;margin:8px 0;text-align:center;overflow-x:auto;border:1px solid #eef2f7}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #dbe4ff;border-radius:14px;padding:10px 14px;text-align:right;font-weight:700;font-size:17px;transition:.15s}
+.opt:hover:not([disabled]){border-color:var(--b);transform:translateX(-3px);background:#f5f7ff}.opt .ol{flex:none;width:32px;height:32px;border-radius:50%;background:#eef2ff;color:var(--b);display:grid;place-items:center}.opt .ov{flex:1;text-align:center}
+.opt.good{background:#dcfce7;border-color:var(--g);animation:pop .4s}.opt.good .ol{background:var(--g);color:#fff}.opt.bad{background:#fee2e2;border-color:var(--r);animation:shake .4s}.opt.bad .ol{background:var(--r);color:#fff}.opt.dim{opacity:.5}.opt.sel{background:#eef2ff;border-color:var(--b);box-shadow:0 0 0 3px #c7d2fe}.opt[disabled]{cursor:default}
+.opts.fig{grid-template-columns:repeat(2,1fr)}.opts.fig .opt{flex-direction:column;padding:8px;gap:4px}.opts.fig .ov{width:100%}
+@media(min-width:700px){.opts.fig{grid-template-columns:repeat(4,1fr)}}
+.fb{border-radius:14px;padding:10px 14px;margin-top:10px}.fb.ok{background:#f0fdf4;border:2px solid #86efac}.fb.no{background:#fef2f2;border:2px solid #fca5a5}.fbt{font-weight:800;font-size:17px}.gain{background:var(--g);color:#fff;border-radius:99px;padding:0 10px;font-size:14px}
+.hint{background:#fefce8;border:1px solid #fde047;border-radius:12px;padding:6px 12px;margin:8px 0}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pb{width:36px;height:36px;border-radius:10px;border:2px solid #dbe4ff;background:#fff;font-weight:700}.pb.ans{background:#dbeafe}.pb.flg{border-color:var(--o);background:#fff7ed}.pb.cur{border-color:var(--b);box-shadow:0 0 0 3px #c7d2fe}
+.res{padding:20px;text-align:center}.res-e{font-size:60px;animation:pop .6s}.res h1{margin:4px 0 12px;font-size:24px}
+.rtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0}.rtiles div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--sh)}.rtiles b{display:block;font-size:24px;color:var(--b)}.rtiles span{font-size:13px;color:var(--mut)}
+.res .rtiles div{background:#f5f7ff;box-shadow:none}
+.advice{text-align:right;background:#fffbeb;border-radius:14px;padding:6px 14px;margin:10px 0}.advice p{margin:6px 0}
+.rbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.rv{margin:8px 0;overflow:hidden}.rv summary{padding:10px 14px;cursor:pointer;font-weight:700}.rv summary small{color:var(--mut);font-weight:500;margin-inline-start:8px}.rv.ok{border-inline-start:5px solid var(--g)}.rv.no{border-inline-start:5px solid var(--r)}.rvb{padding:0 14px 14px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:12px 0}.srow>span{grid-column:1;grid-row:1}.srow>b{grid-column:2;grid-row:1}.srow .sbar{grid-column:1/-1;grid-row:2}.srow small{grid-column:1/-1;grid-row:3;color:var(--mut);font-size:12px}.sbar{height:12px;background:#eef2ff;border-radius:9px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:9px;transition:width .6s}
+.card{padding:8px 16px}.hrow{display:grid;grid-template-columns:1fr 2fr 50px 50px;gap:6px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.bg{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sh);opacity:.5;filter:grayscale(1)}.bg.on{opacity:1;filter:none;border:2px solid #fde68a;background:#fffbeb}.bg span{font-size:36px;display:block}.bg b{font-size:14.5px}
+.empty{background:#f0fdf4;border-radius:16px;padding:24px;text-align:center;font-weight:700;margin:12px 0}
+.toast{position:fixed;top:-90px;left:50%;transform:translateX(-50%);background:#1f2a44;color:#fff;border-radius:14px;padding:10px 18px;z-index:99;transition:.4s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}.toast.show{top:64px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:98;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(7px)}50%{transform:translateX(-7px)}75%{transform:translateX(4px)}}
+@media(max-width:520px){.rtiles{grid-template-columns:repeat(2,1fr)}body{font-size:15px}.hero h1{font-size:21px}.qtext{font-size:17px}.lbody{padding:4px 12px 14px}.opt{padding:9px 10px}.logo span{font-size:15px}}
+@media print{.hdr,.btn,.nav2{display:none}}
+
+/* ===== الرياضيات بالشكل العربي ===== */
+.pw{display:inline-block;position:relative;white-space:nowrap}
+.pw>sup{font-size:.62em;line-height:0;position:relative;top:-.55em;margin-inline-start:.08em;margin-inline-end:0;font-weight:800}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;line-height:1.25;text-align:center}
+.frac>.fn{border-bottom:2px solid currentColor;padding:0 .3em .04em}
+.frac>.fd{padding:.04em .3em 0}
+.rad{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .15em;direction:rtl}
+.rad .rsv{width:.8em;min-height:1.6em;flex:none;transform:scaleX(-1)}
+.rad .rb{border-top:2px solid currentColor;padding:.1em .3em 0 .3em}
+.rad .rk{font-size:.55em;align-self:flex-start}
+.v-lesson .box,.box{direction:rtl}
+svg.row4,svg.rank,svg.legend,svg.chain,svg.stick,svg.alpha{width:100%;max-width:520px;display:block;margin:6px auto;direction:rtl}
+svg.stick{max-width:420px}
+</style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4f6ef7"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"></head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ===== أدوات عامة ===== */
+const R={
+  int:(a,b)=>Math.floor(Math.random()*(b-a+1))+a,
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},
+  chance:p=>Math.random()<p
+};
+const ltr=s=>`<bdi class="ltr" dir="rtl">${s}</bdi>`; // اسم قديم: صار يعزل النص بالاتجاه العربي (يمين←يسار)
+const pw=(b,e)=>`<span class="pw">${b}<sup>${e}</sup></span>`; // الأس عربي: يلي الأساس جهة اليسار وفوقه
+const fr=(n,d)=>`<span class="frac"><span class="fn">${n}</span><span class="fd">${d}</span></span>`; // بسط فوق خط أفقي فوق مقام
+const RADSVG='<svg class="rsv" viewBox="0 0 18 28" preserveAspectRatio="none"><path d="M16 15 L12.5 13 L8 25 L1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const rt=(x,k)=>`<span class="rad">${k?`<sup class="rk">${k}</sup>`:''}${RADSVG}<span class="rb">${x}</span></span>`; // الجذر العربي: معكوف ثم خط مائل لأعلى اليسار ثم خط أفقي
+const uid=()=>Math.random().toString(36).slice(2,9);
+const COL={blue:'#4f6ef7',orange:'#ff9f1c',green:'#10b981',red:'#ef4444',purple:'#8b5cf6',pink:'#ec4899',teal:'#14b8a6',ink:'#1f2a44',gray:'#94a3b8'};
+const AR_LET=['أ','ب','ج','د','هـ','و'];
+/* ===== SVG ===== */
+const attrs=o=>Object.entries(o).map(([k,v])=>`${k}="${v}"`).join(' ');
+const T=(tag,o,inner)=>inner===undefined?`<${tag} ${attrs(o)}/>`:`<${tag} ${attrs(o)}>${inner}</${tag}>`;
+const rect=(x,y,w,h,o={})=>T('rect',Object.assign({x,y,width:w,height:h},o));
+const circ=(cx,cy,r,o={})=>T('circle',Object.assign({cx,cy,r},o));
+const line=(x1,y1,x2,y2,o={})=>T('line',Object.assign({x1,y1,x2,y2},o));
+const poly=(pts,o={})=>T('polygon',Object.assign({points:pts.map(p=>p.map(v=>+v.toFixed(1)).join(',')).join(' ')},o));
+const text=(x,y,s,o={})=>T('text',Object.assign({x,y,'text-anchor':'middle','dominant-baseline':'central'},o),s);
+const path=(d,o={})=>T('path',Object.assign({d},o));
+const SVG=(w,h,inner,cls='')=>`<svg class="fig ${cls}" viewBox="0 0 ${Math.round(w)} ${Math.round(h)}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const arrowTip=(x,y,ang,sz,color)=>poly([[x,y],[x-sz*Math.cos(ang-.45),y-sz*Math.sin(ang-.45)],[x-sz*Math.cos(ang+.45),y-sz*Math.sin(ang+.45)]],{fill:color});
+const bigArrow=(x,y,color='#94a3b8')=>line(x+12,y,x-8,y,{stroke:color,'stroke-width':4,'stroke-linecap':'round'})+arrowTip(x-14,y,Math.PI,12,color); // سهم نحو اليسار (اتجاه القراءة العربية)
+/* ===== بناء السؤال ===== */
+function mkQ(o){return Object.assign({uid:uid(),kind:'text',diff:1,sub:'',fig:'',exp:'',expFig:'',hint:''},o);} // opts[0] هو الصحيح دائماً، ويُخلط عند العرض
+function numOpts(correct,hints=[]){
+  const out=[correct],set=new Set(out);
+  for(const h of R.shuffle(hints.filter(h=>Number.isFinite(h)))){ if(out.length>=4)break; if(!set.has(h)&&(h>=0||correct<0)){set.add(h);out.push(h);} }
+  let t=0; while(out.length<4&&t++<300){ const v=correct+R.pick([-1,1,-2,2,-3,3,10,-10,5,-5,4,-4]); if(!set.has(v)&&(v>=0||correct<0)){set.add(v);out.push(v);} }
+  return out;
+}
+function numQ(o){
+  const unit=o.unit?' '+o.unit:'';
+  return mkQ(Object.assign({},o,{opts:numOpts(o.ans,o.hints||[]).map(v=>ltr(v)+unit)}));
+}
+/* ===== أدوات الأشكال الشبكية ===== */
+const normC=c=>{const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-mx,p[1]-my,p[2]||0]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);};
+const keyC=c=>normC(c).map(p=>p.join(',')).join(';');
+const TR={
+  id:c=>normC(c),
+  r90:c=>normC(c.map(([x,y,f])=>[-y,x,f])),
+  r180:c=>normC(c.map(([x,y,f])=>[-x,-y,f])),
+  r270:c=>normC(c.map(([x,y,f])=>[y,-x,f])),
+  mH:c=>normC(c.map(([x,y,f])=>[-x,y,f])),
+  mV:c=>normC(c.map(([x,y,f])=>[x,-y,f])),
+  mD1:c=>normC(c.map(([x,y,f])=>[y,x,f])),
+  mD2:c=>normC(c.map(([x,y,f])=>[-y,-x,f]))
+};
+const TR_NAMES=Object.keys(TR);
+function polyG(cells,s,ox,oy,base=COL.blue){return cells.map(([x,y,f])=>rect(ox+x*s+1,oy+y*s+1,s-2,s-2,{fill:f?COL.orange:base,stroke:'#fff','stroke-width':1.5,rx:4})).join('');}
+function polySVG(cells,box=4,s=22){
+  const w=Math.max(...cells.map(c=>c[0]))+1,h=Math.max(...cells.map(c=>c[1]))+1,W=box*s+16;
+  return SVG(W,W,rect(2,2,W-4,W-4,{rx:14,fill:'#f8fafc',stroke:'#cbd5e1','stroke-width':1.5})+polyG(cells,s,(W-w*s)/2,(W-h*s)/2),'osv');
+}
+function flowFig(items,box=4,s=18){ // [{cells,label}]
+  const W=box*s+16,gap=44,n=items.length;let g='';
+  items.forEach((it,i)=>{
+    const x0=(n-1-i)*(W+gap),w=Math.max(...it.cells.map(c=>c[0]))+1,h=Math.max(...it.cells.map(c=>c[1]))+1;
+    g+=rect(x0+2,2,W-4,W-4,{rx:12,fill:'#f8fafc',stroke:'#cbd5e1','stroke-width':1.5})+polyG(it.cells,s,x0+(W-w*s)/2,(W-h*s)/2);
+    if(it.label)g+=text(x0+W/2,W+16,it.label,{'font-size':13,'font-weight':700,fill:COL.ink});
+    if(i<n-1)g+=bigArrow(x0-gap/2,W/2);
+  });
+  return SVG(n*W+(n-1)*gap,W+30,g,'flow');
+}
+
+/* ===== الدرس 1: المتتاليات العددية ===== */
+function seqFig(terms,o={}){ // الحد الأول جهة اليمين والقراءة نحو اليسار
+  const n=terms.length,pitch=78,cw=56,ch=46,pad=12,W=n*pitch-(pitch-cw)+pad*2,H=o.labels?120:ch+pad*2,X=i=>W-pad-cw-i*pitch;let s='';
+  terms.forEach((t,i)=>{const x=X(i),y=pad,q=t==='?',col=o.colors&&o.colors[i];
+    s+=rect(x,y,cw,ch,{rx:12,fill:q?'#fff3dc':(col||'#eef2ff'),stroke:q?COL.orange:'#c7d2fe','stroke-width':q?3:1.5,'stroke-dasharray':q?'6 4':'0'});
+    s+=text(x+cw/2,y+ch/2+1,q?'؟':t,{'font-size':q?26:22,'font-weight':800,fill:q?COL.orange:COL.ink});});
+  if(o.labels)o.labels.forEach((lb,i)=>{if(!lb)return;const x1=X(i)+cw/2,x2=X(i+1)+cw/2,y0=pad+ch+3,cy=y0+44,mx=(x1+x2)/2;
+    s+=path(`M${x1} ${y0} Q ${mx} ${cy} ${x2} ${y0}`,{fill:'none',stroke:COL.purple,'stroke-width':2.2});
+    s+=arrowTip(x2,y0,Math.atan2(y0-cy,x2-mx),9,COL.purple);
+    s+=text(mx,y0+34,lb,{'font-size':16,'font-weight':800,fill:COL.purple});});
+  return SVG(W,H,s,'seq');
+}
+const sg=n=>n<0?'−'+(-n):'+'+n;
+const diffsOf=t=>t.slice(1).map((v,i)=>v-t[i]);
+const SEQ={
+  arith(){const a=R.int(2,30),d=R.int(2,9),t=[0,1,2,3,4].map(i=>a+i*d);return{sub:'arith',terms:t,hide:4,labels:Array(4).fill('+'+d),rule:`الفرق بين كل عددين متتاليين <b>ثابت</b> ويساوي ${ltr(d)}، فنُضيف ${ltr(d)} في كل خطوة.`,hints:[t[4]+d,t[3],t[4]+2*d]};},
+  arith2(){const d=R.pick([-3,-4,-5,-6,-7,6,7,8,9,11,13]),a=d<0?R.int(45,80):R.int(3,20),t=[0,1,2,3,4,5].map(i=>a+i*d),h=R.int(2,4);return{sub:'arith',terms:t,hide:h,labels:Array(5).fill(sg(d)),rule:`الفروق كلها ${ltr(sg(d))}، أي أن المتتالية <b>حسابية</b>${d<0?' متناقصة':''}.`,hints:[t[h]+d,t[h]-d,t[h]+1]};},
+  geo(){const a=R.int(2,4),r=R.pick([2,3]),t=[0,1,2,3,4].map(i=>a*r**i);return{sub:'geo',terms:t,hide:4,labels:Array(4).fill('×'+r),rule:`كل عدد = العدد السابق ${ltr('×'+r)} (نسبة ثابتة)، فهي متتالية <b>هندسية</b>.`,hints:[t[3]+r,t[3]*(r+1),t[3]+t[2]]};},
+  geo2(){const r=R.pick([2,3]),c=R.int(1,3),t=[4,3,2,1,0].map(i=>c*r**i),h=R.pick([3,4]);return{sub:'geo',terms:t,hide:h,labels:Array(4).fill('÷'+r),rule:`كل عدد = السابق ${ltr('÷'+r)}: النسبة ثابتة لكن بالقسمة.`,hints:[t[h]+r,t[h]-r,t[h]*2]};},
+  sq(){const s=R.int(1,6),t=[0,1,2,3,4].map(i=>(s+i)**2);return{sub:'sq',terms:t,hide:4,labels:diffsOf(t).map(v=>'+'+v),rule:`الأعداد <b>مربعات كاملة</b>: ${ltr(Array.from({length:5},(_,i)=>pw(s+i,2)).join('، '))}. (الفروق 3، 5، 7… تزيد بمقدار 2).`,hints:[t[3]+(t[3]-t[2]),t[3]+(s+3)*2,t[4]-1]};},
+  sqc(){const c=R.pick([1,-1,2,3]),s=c<0?2:1,t=[0,1,2,3,4].map(i=>(s+i)**2+c);return{sub:'sq',terms:t,hide:4,labels:diffsOf(t).map(v=>'+'+v),rule:`كل عدد = مربع عدد ${ltr(sg(c))}: ${ltr(Array.from({length:5},(_,i)=>pw(s+i,2)+sg(c)).join('، '))}.`,hints:[t[3]+(t[3]-t[2]),t[4]-c,t[4]+2]};},
+  grow(){const a=R.int(1,10),d0=R.int(2,5),k=R.pick([1,2]),df=[0,1,2,3,4].map(i=>d0+i*k),t=[a];df.forEach(d=>t.push(t[t.length-1]+d));return{sub:'grow',terms:t,hide:5,labels:df.map(d=>'+'+d),rule:`الفروق ${ltr(df.join('، '))} ليست ثابتة لكنها <b>تزيد ${ltr(k)}</b> في كل مرة، فالفرق التالي ${ltr(d0+5*k)}.`,hints:[t[4]+df[4],t[5]+k,t[5]+d0+5*k+1]};},
+  alt(){const m=R.pick([2,3]),n=R.int(1,5),s=R.int(1,4),t=[s];for(let i=0;i<5;i++)t.push(i%2===0?t[i]*m:t[i]+n);const h=R.pick([4,5]);return{sub:'alt',terms:t,hide:h,labels:t.slice(1).map((_,i)=>i%2===0?'×'+m:'+'+n),rule:`تتناوب <b>عمليتان</b>: ${ltr('×'+m)} ثم ${ltr('+'+n)} ثم ${ltr('×'+m)}… بالترتيب.`,hints:[t[h-1]+n,t[h-1]*m+n,t[h-1]+m]};},
+  alt3(){const k=R.pick(['+-','x-','+x']);let t,lb,rule;
+    if(k==='+-'){const a=R.int(5,9),b=R.int(1,4),s=R.int(3,10);t=[s];for(let i=0;i<6;i++)t.push(i%2===0?t[i]+a:t[i]-b);lb=t.slice(1).map((_,i)=>i%2===0?'+'+a:'−'+b);rule=`تتناوب عمليتان: ${ltr('+'+a)} ثم ${ltr('−'+b)}.`;}
+    else if(k==='x-'){const m=R.pick([2,3]),n=R.int(1,4),s=R.int(3,6);t=[s];for(let i=0;i<6;i++)t.push(i%2===0?t[i]*m:t[i]-n);lb=t.slice(1).map((_,i)=>i%2===0?'×'+m:'−'+n);rule=`تتناوب عمليتان: ${ltr('×'+m)} ثم ${ltr('−'+n)}.`;}
+    else{const a=R.int(2,6),m=2,s=R.int(1,4);t=[s];for(let i=0;i<5;i++)t.push(i%2===0?t[i]+a:t[i]*m);lb=t.slice(1).map((_,i)=>i%2===0?'+'+a:'×'+m);rule=`تتناوب عمليتان: ${ltr('+'+a)} ثم ${ltr('×'+m)}.`;}
+    const h=t.length-1;return{sub:'alt',terms:t,hide:h,labels:lb,rule,hints:[t[h-1]+(t[h-1]-t[h-2]),t[h-1]+1,t[h-1]*2]};},
+  inter(){const a=R.int(2,9),p=R.int(2,6),b=R.int(30,60),q=R.pick([-3,-2,4,5,7]),t=[];for(let i=0;i<7;i++)t.push(i%2===0?a+p*(i/2):b+q*((i-1)/2));const h=R.pick([5,6]);const cols=t.map((_,i)=>i%2?'#ffe7c2':'#dbe4ff');return{sub:'inter',terms:t,hide:h,colors:cols,rule:`المتتالية <b>متداخلة</b>: الأعداد في المواضع الفردية (الزرقاء) ${ltr(sg(p))} كل مرة، وفي المواضع الزوجية (البرتقالية) ${ltr(sg(q))} كل مرة. لذلك نقفز فوق عدد في كل خطوة.`,hints:[t[h-1]+p,t[h-1]+q,t[h-2]+(h%2?q:p)]};},
+  dbl(){const c=R.pick([-1,1,2,3]),s=R.int(2,4),t=[s];for(let i=0;i<4;i++)t.push(t[i]*2+c);return{sub:'dbl',terms:t,hide:4,labels:Array(4).fill('×2'+sg(c)),rule:`القاعدة: <b>ضاعف العدد ثم ${c<0?'اطرح':'أضف'} ${ltr(Math.abs(c))}</b> : ${ltr(t[0]+'×2'+sg(c)+'='+t[1])}.`,hints:[t[3]*2,t[3]*2+c+1,t[3]+(t[3]-t[2])*2]};},
+  fib(){const a=R.int(1,5),b=R.int(1,5),t=[a,b];for(let i=2;i<7;i++)t.push(t[i-1]+t[i-2]);const h=R.pick([6,6,5]);return{sub:'fib',terms:t,hide:h,rule:`كل عدد = <b>مجموع العددين السابقين له</b> (نمط فيبوناتشي): ${ltr(t[h-2]+'+'+t[h-1]+'='+t[h])}.`,hints:[t[h-1]+t[h-3],t[h-1]*2,t[h-1]+1]};},
+  tri(){const s=R.int(1,3),t=[0,1,2,3,4].map(i=>(s+i)*(s+i+1)/2);return{sub:'special',terms:t,hide:4,labels:diffsOf(t).map(v=>'+'+v),rule:`الفروق ${ltr(diffsOf(t).join('، '))} تزيد 1 في كل مرة: هذه <b>الأعداد المثلثية</b> (1، 3، 6، 10، 15، 21…).`,hints:[t[3]+(t[3]-t[2]),t[3]+t[2]-t[1],t[4]-1]};},
+  cube(){const s=R.int(1,2),t=[0,1,2,3,4].map(i=>(s+i)**3);return{sub:'special',terms:t,hide:4,rule:`الأعداد <b>مكعبات كاملة</b>: ${ltr(Array.from({length:5},(_,i)=>pw(s+i,3)).join('، '))}.`,hints:[t[3]*2,t[3]+(s+4)**2*3,t[4]-s]};},
+  prime(){const P=[2,3,5,7,11,13,17,19,23,29,31,37,41],s=R.int(0,4),t=P.slice(s,s+6);return{sub:'special',terms:t,hide:5,rule:`أعداد <b>أولية</b> متتالية (لا تقبل القسمة إلا على 1 ونفسها): بعد ${ltr(t[4])} يأتي ${ltr(t[5])}.`,hints:[t[4]+2,t[4]+4,t[4]+6,t[4]+1]};},
+  dgeo(){const a=R.int(1,5),t=[a];let d=1;for(let i=0;i<5;i++){t.push(t[i]+d);d*=2;}return{sub:'grow',terms:t,hide:5,labels:diffsOf(t).map(v=>'+'+v),rule:`الفروق ${ltr(diffsOf(t).join('، '))} <b>تتضاعف</b> في كل مرة (×2)، فالفرق التالي ${ltr(16)}.`,hints:[t[4]+8+1,t[4]+10,t[4]+4]};}
+};
+const SEQ_BY={1:['arith','arith','geo','sq'],2:['arith2','geo2','grow','sqc','alt','tri','cube','fib'],3:['inter','inter','alt3','alt3','dbl','fib','prime','dgeo','sqc']};
+function genSeq(diff){
+  const o=SEQ[R.pick(SEQ_BY[diff])](),ans=o.terms[o.hide];
+  const shown=o.terms.map((v,i)=>i===o.hide?'?':v);
+  const hint={arith:'اكتب الفرق بين كل عددين متتاليين.',geo:'جرّب القسمة: هل النسبة بين الأعداد ثابتة؟',sq:'هل تذكّرك الأعداد بمربعات كاملة؟',grow:'اكتب الفروق ثم اكتب فروق الفروق.',alt:'جرّب عمليتين تتناوبان.',inter:'تخطَّ عدداً واحداً وانظر إلى كل متتالية على حدة.',dbl:'جرّب الضرب ثم أضف أو اطرح عدداً صغيراً.',fib:'هل العدد الثالث يساوي مجموع العددين قبله؟',special:'هل هي أعداد مثلثية أو مكعبات أو أولية؟'}[o.sub]||'';
+  return mkQ({lesson:'seq',sub:o.sub,diff,text:'ما العدد الذي يجب أن يحل محل علامة الاستفهام؟',fig:seqFig(shown,{colors:o.colors}),
+    opts:numOpts(ans,o.hints).map(v=>ltr(v)),exp:`${o.rule}<br>إذن العدد المطلوب هو ${ltr('<b>'+ans+'</b>')}.`,expFig:seqFig(o.terms,{labels:o.labels,colors:o.colors}),hint});
+}
+
+/* ===== الدرس 2: النسبة والتناسب والمسائل ===== */
+function barFig(a,b,k,l1,l2,total){ // الجزء الأول جهة اليمين
+  const n=a+b,w=Math.min(46,480/n),W=n*w+20,X=i=>W-10-(i+1)*w;let s='';
+  for(let i=0;i<n;i++)s+=rect(X(i),34,w-2,40,{rx:6,fill:i<a?'#c7d2fe':'#fed7aa',stroke:i<a?COL.blue:COL.orange,'stroke-width':1.5})+text(X(i)+w/2-1,55,k,{'font-size':13,'font-weight':700,fill:COL.ink});
+  s+=text(W-10-a*w/2,14,`${l1}: ${a} أجزاء`,{'font-size':14,'font-weight':800,fill:COL.blue})+text(W-10-a*w-b*w/2,14,`${l2}: ${b} أجزاء`,{'font-size':14,'font-weight':800,fill:'#d97706'});
+  s+=text(W/2,96,`الجزء الواحد = ${k}  |  الكل = ${total}`,{'font-size':14,fill:COL.ink,'font-weight':700});
+  return SVG(W,112,s,'bar');
+}
+const RAT={
+  unit(){const k=R.int(3,6),u=R.int(2,9),m=R.int(8,15),c=k*u;return numQ({sub:'unit',diff:1,text:`إذا كان ثمن ${k} أقلام ${c} ريالاً، فما ثمن ${m} قلماً بالسعر نفسه؟`,ans:m*u,unit:'ريال',hints:[m*k,m+u,c+m,m*u+u],
+    exp:`سعر القلم الواحد = ${ltr(c+' ÷ '+k+' = '+u)} ريال. ثمن ${m} قلماً = ${ltr(m+' × '+u+' = <b>'+m*u+'</b>')} ريال.`,hint:'احسب سعر الوحدة (القلم الواحد) أولاً.'});},
+  percent(){let n,p;do{n=R.pick([40,60,80,120,150,200,250,300,400,500]);p=R.pick([10,20,25,40,50,60,75,15,30]);}while((n*p)%100);
+    return numQ({sub:'percent',diff:1,text:`في مدرسة ${n} طالباً، ${p}% منهم يشاركون في الإذاعة المدرسية. كم عدد المشاركين؟`,ans:n*p/100,unit:'طالباً',hints:[n-n*p/100,n*p,n/p,p],
+      exp:`${ltr(p+'% من '+n+' = '+n+' × '+fr(p,100)+' = <b>'+(n*p/100)+'</b>')}.`,hint:'النسبة المئوية = جزء من 100.'});},
+  share(){const a=R.int(1,5);let b=R.int(1,5);while(b===a)b=R.int(1,5);const k=R.pick([4,5,6,8,10,12,15,20]),N=(a+b)*k,nm=R.pick([['أحمد','خالد'],['سارة','نورة'],['فهد','ماجد'],['ريم','لينا']]),second=R.chance(.5),ans=(second?b:a)*k;
+    return numQ({sub:'share',diff:2,text:`ربح ${nm[0]} و${nm[1]} معاً ${N} ريالاً، وقسّماه بنسبة ${ltr(a+' : '+b)} على الترتيب. كم نصيب ${nm[second?1:0]}؟`,fig:'',ans,unit:'ريال',hints:[(second?a:b)*k,k,N/2,N-k],
+      exp:`عدد الأجزاء = ${ltr(a+' + '+b+' = '+(a+b))}. الجزء الواحد = ${ltr(N+' ÷ '+(a+b)+' = '+k)}. نصيب ${nm[second?1:0]} = ${ltr((second?b:a)+' × '+k+' = <b>'+ans+'</b>')}.`,expFig:barFig(a,b,k,nm[0],nm[1],N),hint:'اجمع أجزاء النسبة ثم اقسم الكل عليها.'});},
+  discount(){let P,p;do{P=R.pick([100,150,200,250,300,400,500,600]);p=R.pick([10,20,25,30,40,50]);}while((P*p)%100);const d=P*p/100;
+    return numQ({sub:'percent',diff:2,text:`سعر حقيبة ${P} ريالاً، وأُعلن عن خصم ${p}%. كم يصبح سعرها بعد الخصم؟`,ans:P-d,unit:'ريال',hints:[d,P+d,P-p,P-d*2],
+      exp:`قيمة الخصم = ${ltr(P+' × '+p+'% = '+d)}. السعر بعد الخصم = ${ltr(P+' − '+d+' = <b>'+(P-d)+'</b>')} ريال.`,hint:'احسب قيمة الخصم ثم اطرحها.'});},
+  speed1(){const v=R.pick([40,50,60,70,80,90,100,120]),t=R.int(2,5);return numQ({sub:'speed',diff:1,text:`تسير سيارة بسرعة ثابتة ${v} كم/ساعة. كم كيلومتراً تقطع في ${t} ساعات؟`,ans:v*t,unit:'كم',hints:[v+t,v/t,v*t+v,v*(t+1)],exp:`المسافة = السرعة × الزمن = ${ltr(v+' × '+t+' = <b>'+v*t+'</b>')} كم.`,hint:'المسافة = السرعة × الزمن'});},
+  speed2(){const v=R.pick([30,40,45,50,60,75,80]),t=R.int(2,4),m=R.int(2,5)+t,d=v*t,d2=v*m;return numQ({sub:'speed',diff:2,text:`قطع دراج ${d} كم في ${t} ساعات بسرعة ثابتة. كم ساعة يحتاج لقطع ${d2} كم بالسرعة نفسها؟`,ans:m,unit:'ساعة',hints:[d2/t,m+t,m-1,m+1],exp:`السرعة = ${ltr(d+' ÷ '+t+' = '+v)} كم/س. الزمن = ${ltr(d2+' ÷ '+v+' = <b>'+m+'</b>')} ساعات.`,hint:'احسب السرعة أولاً ثم الزمن = المسافة ÷ السرعة'});},
+  meet(){const v1=R.pick([40,50,60,70]),v2=R.pick([30,40,50,80]),t=R.int(2,5),D=(v1+v2)*t;return numQ({sub:'speed',diff:3,text:`تنطلق شاحنتان في وقت واحد نحو بعضهما من مدينتين المسافة بينهما ${D} كم، بسرعتي ${v1} و${v2} كم/س. بعد كم ساعة تلتقيان؟`,ans:t,unit:'ساعة',hints:[D/v1,D/v2,t+1,t-1],exp:`عند التحرك نحو بعض <b>تُجمع السرعتان</b>: ${ltr(v1+' + '+v2+' = '+(v1+v2))} كم/س. الزمن = ${ltr(D+' ÷ '+(v1+v2)+' = <b>'+t+'</b>')} ساعات.`,hint:'عند الاقتراب من بعض تُجمع السرعتان.'});},
+  work(){const [a,b]=R.pick([[6,3],[12,6],[10,15],[4,12],[20,30],[15,10],[12,4]]),ans=a*b/(a+b);return numQ({sub:'work',diff:3,text:`ينجز عامل عملاً في ${a} أيام، وينجزه عامل آخر في ${b} أيام. كم يوماً يحتاجان لإنجازه إذا عملا معاً؟`,ans,unit:'أيام',hints:[(a+b)/2,a+b,a-b>0?a-b:a,Math.max(1,ans+1)],exp:`في اليوم الواحد ينجز الأول ${fr(1,a)} والثاني ${fr(1,b)}، فمعاً ${ltr(fr(1,a)+' + '+fr(1,b)+' = '+fr(a+b,a*b))} من العمل. إذن الزمن = ${ltr(a*b+' ÷ '+(a+b)+' = <b>'+ans+'</b>')} أيام.`,hint:'اجمع ما ينجزانه في اليوم الواحد.'});},
+  avg1(){const m=R.int(10,30),x=R.int(5,40),s=4*m-x;return numQ({sub:'avg',diff:2,text:`متوسط أربعة أعداد يساوي ${m}. فإذا كان مجموع ثلاثة منها ${s} فما العدد الرابع؟`,ans:x,hints:[m,4*m,s-m,x+m],exp:`مجموع الأعداد الأربعة = ${ltr(m+' × 4 = '+4*m)}. العدد الرابع = ${ltr(4*m+' − '+s+' = <b>'+x+'</b>')}.`,hint:'المجموع = المتوسط × العدد.'});},
+  avg2(){const n=R.int(3,5),a=R.int(60,80),k=R.int(1,3),need=a+k*(n+1);return numQ({sub:'avg',diff:3,text:`حصل طالب في ${n} اختبارات على متوسط ${a}. كم درجة يجب أن يحصل عليها في الاختبار التالي ليصبح متوسطه ${a+k}؟`,ans:need,hints:[a+k,a+k*n,(a+k)*2-a,need-k],exp:`المجموع المطلوب لـ ${n+1} اختبارات = ${ltr((n+1)+' × '+(a+k)+' = '+(n+1)*(a+k))}. المجموع الحالي = ${ltr(n+' × '+a+' = '+n*a)}. الدرجة المطلوبة = ${ltr((n+1)*(a+k)+' − '+n*a+' = <b>'+need+'</b>')}.`,hint:'قارن المجموع المطلوب بالمجموع الحالي.'});},
+  age(){const k=R.pick([3,4,5]),son=R.int(6,14),S=(k+1)*son;return numQ({sub:'age',diff:3,text:`عمر الأب ${k} أضعاف عمر ابنه، ومجموع عمريهما ${S} سنة. كم عمر الابن؟`,ans:son,unit:'سنة',hints:[S/k,k*son,S-son,son+k],exp:`الابن جزء واحد والأب ${ltr(k)} أجزاء، فالمجموع ${ltr(k+1)} أجزاء. الجزء = ${ltr(S+' ÷ '+(k+1)+' = <b>'+son+'</b>')} سنة.`,expFig:barFig(1,k,son,'الابن','الأب',S),hint:'ارسم الابن جزءاً واحداً والأب عدة أجزاء.'});},
+  consec(){const m=R.int(6,40),even=R.chance(.4),mm=even?2*R.int(3,20):m,S=3*mm,step=even?2:1,ans=mm+step;return numQ({sub:'consec',diff:even?3:2,text:`مجموع ثلاثة أعداد ${even?'زوجية ':'صحيحة '}متتالية يساوي ${S}. ما أكبر هذه الأعداد؟`,ans,hints:[mm,mm-step,ans+step,S/2],exp:`العدد الأوسط = ${ltr(S+' ÷ 3 = '+mm)}. الأعداد: ${ltr((mm-step)+'، '+mm+'، '+ans)}. الأكبر = <b>${ltr(ans)}</b>.`,hint:'العدد الأوسط = المجموع ÷ 3'});},
+  chain(){const P=R.pick([[[1,2],[1,3],[1,3]],[[1,4],[1,3],[1,2]],[[1,3],[1,2],[1,3]],[[1,5],[1,4],[3,5]]]),W={'1/2':'نصف','1/3':'ثلث','1/4':'ربع','1/5':'خُمس'},M=R.pick([60,120,180,240,300]),x=M*P[2][0]/P[2][1];
+    const f1=P[0].join('/'),f2=P[1].join('/');return numQ({sub:'chain',diff:3,text:`أنفق سلمان ${W[f1]} ما معه من مال، ثم أنفق ${W[f2]} الباقي، فبقي معه ${x} ريالاً. كم كان معه في البداية؟`,ans:M,unit:'ريال',hints:[x*2,x*3,x*4,M+x],
+      exp:`بعد الإنفاق الأول يبقى ${fr(P[0][1]-P[0][0],P[0][1])}، وبعد الثاني يبقى ${fr(P[2][0],P[2][1])} من المبلغ الأصلي (${ltr(fr(P[0][1]-P[0][0],P[0][1])+' × '+fr(P[1][1]-P[1][0],P[1][1]))}). إذن المبلغ = ${ltr(x+' ÷ '+fr(P[2][0],P[2][1])+' = <b>'+M+'</b>')}.`,hint:'اعمل بالعكس: ما الكسر الذي بقي من المبلغ كله؟'});},
+  succ(){let P,p,a,b;do{P=R.pick([200,400,500,800,1000]);p=R.pick([10,20,25,50]);a=P*(100+p)/100;b=a*(100-p)/100;}while(!Number.isInteger(a)||!Number.isInteger(b));
+    return numQ({sub:'percent',diff:3,text:`ارتفع سعر جهاز ثمنه ${P} ريالاً بنسبة ${p}%، ثم انخفض السعر الجديد بنسبة ${p}%. كم أصبح السعر النهائي؟`,ans:b,unit:'ريال',hints:[P,a,P-P*p/100,b+P*p/100],exp:`بعد الارتفاع: ${ltr(P+' + '+P*p/100+' = '+a)}. الخصم الجديد يُحسب من <b>${ltr(a)}</b> لا من ${ltr(P)}: ${ltr(a+' × '+p+'% = '+a*p/100)}. السعر = ${ltr(a+' − '+a*p/100+' = <b>'+b+'</b>')} (لا يعود للسعر الأصلي!).`,hint:'النسبة الثانية تُحسب من السعر الجديد.'});},
+  ratioEq(){const a=R.int(2,5);let b=R.int(2,6);while(b===a)b=R.int(2,6);const m=R.int(2,8),y=b*m,x=a*m;return numQ({sub:'unit',diff:2,text:`إذا كانت النسبة بين س وص هي ${ltr(a+' : '+b)} وكانت ص = ${y}، فما قيمة س؟`,ans:x,hints:[y+a,y-b+a,a*b,y/a],exp:`ص تمثل ${ltr(b)} أجزاء، فالجزء الواحد = ${ltr(y+' ÷ '+b+' = '+m)}. س = ${ltr(a+' × '+m+' = <b>'+x+'</b>')}.`,hint:'احسب قيمة الجزء الواحد أولاً.'});}
+};
+const RAT_BY={1:['unit','percent','speed1','unit'],2:['share','discount','speed2','avg1','consec','ratioEq'],3:['meet','work','avg2','age','chain','succ','consec']};
+const genRatio=d=>RAT[R.pick(RAT_BY[d])]();
+
+/* ===== الدرس 3: المنطق العددي ===== */
+const SHP={c:COL.blue,s:COL.orange,t:COL.green,d:COL.purple};
+function shapeSvg(k,cx,cy,r){
+  const f=SHP[k];
+  if(k==='c')return circ(cx,cy,r,{fill:f});
+  if(k==='s')return rect(cx-r,cy-r,2*r,2*r,{fill:f,rx:3});
+  if(k==='t')return poly([[cx,cy-r-1],[cx+r+2,cy+r],[cx-r-2,cy+r]],{fill:f});
+  return poly([[cx,cy-r-2],[cx+r+2,cy],[cx,cy+r+2],[cx-r-2,cy]],{fill:f});
+}
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24">${shapeSvg(k,12,12,8)}</svg>`;
+function eqRows(rows){ // المعادلة من اليمين لليسار: الطرف الأول جهة اليمين ثم = ثم الناتج جهة اليسار
+  const tw=40,W=Math.max(...rows.map(r=>(r.items.length+2)*tw))+30,H=rows.length*52+10;let s='';
+  rows.forEach((r,ri)=>{const y=30+ri*52;let x=W-24;
+    r.items.forEach(it=>{if(SHP[it])s+=shapeSvg(it,x,y,13);else s+=text(x,y,it,{'font-size':26,'font-weight':800,fill:COL.gray});x-=tw;});
+    s+=text(x,y,'=',{'font-size':26,'font-weight':800,fill:COL.gray});x-=tw;
+    const q=r.res==='?';s+=rect(x-20,y-18,40,36,{rx:9,fill:q?'#fff3dc':'#eef2ff',stroke:q?COL.orange:'#c7d2fe','stroke-width':q?2.5:1.5})+text(x,y+1,q?'؟':r.res,{'font-size':22,'font-weight':800,fill:q?COL.orange:COL.ink});});
+  return SVG(W,H,s,'eq');
+}
+function gridFig(rows,o={}){ // العمود الأول جهة اليمين
+  const cw=62,ch=48,W=rows[0].length*cw+16,H=rows.length*ch+16;let s='';
+  rows.forEach((r,ri)=>r.forEach((v,ci)=>{const q=v==='?',h=v==='h',x=W-8-(ci+1)*cw,y=8+ri*ch;
+    s+=rect(x,y,cw-4,ch-4,{rx:9,fill:q?'#fff3dc':h?'#e2e8f0':(o.lastCol&&ci===r.length-1?'#ecfdf5':'#eef2ff'),stroke:q?COL.orange:h?'#94a3b8':'#c7d2fe','stroke-width':q?3:1.5,'stroke-dasharray':h?'5 4':'0'})+text(x+(cw-4)/2,y+(ch-4)/2+1,q||h?'؟':v,{'font-size':22,'font-weight':800,fill:q?COL.orange:h?'#64748b':COL.ink});}));
+  return SVG(W,H,s,'grid');
+}
+const LOG={
+  sym1(){let A=R.int(1,9),B=R.int(1,9);while(B===A)B=R.int(1,9);const [x,y]=R.shuffle(['c','s','t','d']);
+    return numQ({sub:'sym',diff:1,text:`إذا كانت الأشكال تمثل أعداداً، فما قيمة ${ico(y)}؟`,fig:eqRows([{items:[x,'+',x,'+',x],res:3*A},{items:[x,'+',y],res:A+B}]),ans:B,hints:[A,A+B,3*A,B+1],
+      exp:`من السطر الأول: ثلاثة ${ico(x)} = ${ltr(3*A)} فـ ${ico(x)} = ${ltr(A)}. من الثاني: ${ltr(A+' + '+ico(y)+' = '+(A+B))} فـ ${ico(y)} = ${ltr('<b>'+B+'</b>')}.`,hint:'ابدأ بالسطر الذي فيه شكل واحد فقط.'});},
+  sym2(){const v=R.shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),[A,B,C]=v,[x,y,z]=R.shuffle(['c','s','t']);
+    return numQ({sub:'sym',diff:2,text:`ما قيمة ${ico(z)}؟`,fig:eqRows([{items:[x,'+',x],res:2*A},{items:[x,'+',y],res:A+B},{items:[y,'+',z],res:B+C}]),ans:C,hints:[B,A+B+C,B+C,C+1],
+      exp:`${ico(x)} = ${ltr(2*A+' ÷ 2 = '+A)}، ثم ${ico(y)} = ${ltr((A+B)+' − '+A+' = '+B)}، ثم ${ico(z)} = ${ltr((B+C)+' − '+B+' = <b>'+C+'</b>')}.`,hint:'حلّ سطراً بعد سطر، وعوّض بما عرفته.'});},
+  sym3(){let v;do{v=R.shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3);}while(0);const [A,B,C]=v,[x,y,z]=R.shuffle(['c','s','t']);
+    return numQ({sub:'sym',diff:3,text:`ما قيمة ${ico(x)} + ${ico(y)} + ${ico(z)} ؟`,fig:eqRows([{items:[x,'+',y],res:A+B},{items:[y,'+',z],res:B+C},{items:[x,'+',z],res:A+C}]),ans:A+B+C,hints:[A+B+C+A,(A+B)+(B+C),A+C+B-1,2*(A+B+C)],
+      exp:`اجمع الأسطر الثلاثة: كل شكل يظهر مرتين، فمجموع الأسطر = ${ltr((A+B)+'+'+(B+C)+'+'+(A+C)+' = '+2*(A+B+C))}. إذن المجموع المطلوب = ${ltr(2*(A+B+C)+' ÷ 2 = <b>'+(A+B+C)+'</b>')}. (لا حاجة لمعرفة كل شكل على حدة!)`,hint:'جرّب جمع الأسطر الثلاثة معاً.'});},
+  sym4(){const A=R.int(2,9),B=R.int(1,9),[x,y]=R.shuffle(['c','s','t','d']);
+    return numQ({sub:'sym',diff:3,text:`ما قيمة ${ico(x)}؟`,fig:eqRows([{items:[x,'+',x,'+',y],res:2*A+B},{items:[x,'+',y,'+',y],res:A+2*B}]),ans:A,hints:[B,A+B,(2*A+B+A+2*B)/3,2*A],
+      exp:`بجمع السطرين: ${ltr('3×'+ico(x)+' + 3×'+ico(y)+' = '+(3*A+3*B))} أي أن ${ico(x)} + ${ico(y)} = ${ltr(A+B)}. ومن السطر الأول: ${ico(x)} + (${ico(x)} + ${ico(y)}) = ${ltr(2*A+B)} فـ ${ico(x)} = ${ltr((2*A+B)+' − '+(A+B)+' = <b>'+A+'</b>')}.`,hint:'اجمع السطرين ثم قارن بأحدهما.'});},
+  grid(){
+    const RULES=[{f:(a,b)=>a+b,d:'الأول + الثاني'},{f:(a,b)=>a*b,d:'الأول × الثاني'},{f:(a,b)=>a*b-a,d:'الأول × الثاني − الأول'},{f:(a,b)=>2*a+b,d:'الأول × 2 + الثاني'},{f:(a,b)=>(a+b)*2,d:'(الأول + الثاني) × 2'},{f:(a,b)=>a*b+a,d:'الأول × الثاني + الأول'},{f:(a,b)=>a*b-b,d:'الأول × الثاني − الثاني'},{f:(a,b)=>a*a+b,d:'مربع الأول + الثاني'}];
+    const ru=R.pick(RULES),rows=[];while(rows.length<4){const a=R.int(2,8),b=R.int(2,7);if(rows.some(r=>r[0]===a&&r[1]===b)||a===b)continue;rows.push([a,b,ru.f(a,b)]);}
+    const ans=rows[3][2],show=rows.map((r,i)=>i===3?[r[0],r[1],'?']:r);
+    return numQ({sub:'grid',diff:2,text:'توجد علاقة ثابتة تربط العددين الأول والثاني بالعدد الثالث في كل سطر. ما العدد الناقص؟',fig:gridFig(show,{lastCol:true}),ans,hints:[rows[3][0]+rows[3][1],rows[3][0]*rows[3][1],ans+rows[3][0],ans-1],
+      exp:`بتجربة السطر الأول والثاني نجد أن القاعدة: <b>${ru.d}</b>. نطبقها على السطر الأخير: ${ltr(rows[3][0]+' ، '+rows[3][1]+' ← <b>'+ans+'</b>')}.`,expFig:gridFig(rows,{lastCol:true}),hint:'جرّب الجمع والضرب أولاً على السطر الأول، ثم اختبر على الباقي.'});},
+  magic(){
+    const base=[[2,7,6],[9,5,1],[4,3,8]],m=R.pick([1,1,2,3]),k=R.int(0,6),sum=15*m+3*k;let g=base.map(r=>r.map(v=>v*m+k));
+    if(R.chance(.5))g=g.map(r=>r.slice().reverse());if(R.chance(.5))g=g.slice().reverse();
+    const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],flat=g.flat(),hard=R.chance(.5);
+    for(let tries=0;tries<500;tries++){
+      const hid=new Set();const cnt=hard?3:1;while(hid.size<cnt)hid.add(R.int(0,8));const q=[...hid][0];
+      const known=new Set([0,1,2,3,4,5,6,7,8].filter(i=>!hid.has(i)));
+      if(!lines.some(l=>l.every(i=>known.has(i))))continue;
+      let ch=true;while(ch){ch=false;for(const l of lines){const u=l.filter(i=>!known.has(i));if(u.length===1){known.add(u[0]);ch=true;}}}
+      if(!known.has(q))continue;
+      const rows=[0,1,2].map(r=>[0,1,2].map(c=>{const i=r*3+c;return i===q?'?':hid.has(i)?'h':flat[i];}));
+      const ans=flat[q];
+      return numQ({sub:'magic',diff:hard?3:2,text:'في المربع السحري يكون مجموع كل صف وكل عمود وكل قطر عدداً واحداً ثابتاً. ما قيمة المربع البرتقالي؟'+(hard?' (المربعات الرمادية أعداد مجهولة أيضاً).':''),fig:gridFig(rows),ans,hints:[ans+1,ans-1,sum-ans,flat[4]],
+        exp:`نبحث عن صف أو عمود أو قطر مكتمل لنعرف المجموع الثابت = ${ltr('<b>'+sum+'</b>')}. ثم نكمل خطاً فيه المربع المطلوب: القيمة = <b>${ltr(ans)}</b>. (تذكّر: العدد في المنتصف = المجموع ÷ 3 = ${ltr(sum/3)}).`,expFig:gridFig([0,1,2].map(r=>[0,1,2].map(c=>flat[r*3+c]))),hint:'ابحث أولاً عن خط مكتمل لتعرف المجموع.'});
+    }
+    return LOG.grid();
+  },
+  digits(){let a,b;do{a=R.int(2,9);b=R.int(0,a-1);}while(a-b<1);const S=a+b,D=9*(a-b),n=10*a+b;
+    return numQ({sub:'digits',diff:3,text:`عدد مكوّن من رقمين، مجموع رقميه ${S}. وإذا بدّلنا موضعي الرقمين نقص العدد بمقدار ${D}. ما هذا العدد؟`,ans:n,hints:[10*b+a,S*9,10*(a-1)+b+1,n+9],
+      exp:`ليكن العدد ${ltr('10×أ + ب')}. عند التبديل يتغير بمقدار ${ltr('9×(أ − ب)')} = ${ltr(D)} فـ أ − ب = ${ltr(a-b)}. ومع أ + ب = ${ltr(S)} نجد أ = ${ltr(a)} وب = ${ltr(b)}. العدد = <b>${ltr(n)}</b>.`,hint:'تبديل الرقمين يغيّر العدد بمقدار 9 × (الفرق بين الرقمين).'});},
+  op(){const sym=R.pick(['⊕','⊗','★','◆']),
+    ops=[{d:'أ ⊗ ب = 2أ + ب',f:(a,b)=>2*a+b},{d:'أ ⊗ ب = أ × ب − أ',f:(a,b)=>a*b-a},{d:'أ ⊗ ب = '+pw('أ',2)+' − ب',f:(a,b)=>a*a-b},{d:'أ ⊗ ب = أ × ب + 1',f:(a,b)=>a*b+1},{d:'أ ⊗ ب = 3أ − ب',f:(a,b)=>3*a-b}];
+    const o=R.pick(ops),nested=R.chance(.5),dstr=o.d.replace(/⊗/g,sym);let a=R.int(3,7),b=R.int(1,3),c=R.int(1,4),v1=o.f(a,b);
+    if(!nested){return numQ({sub:'op',diff:2,text:`عُرّفت العملية ${sym} بحيث: ${ltr(dstr)}. ما قيمة ${ltr(a+' '+sym+' '+b)}؟`,ans:v1,hints:[a+b,a*b,v1+1,v1-1],exp:`نعوّض أ = ${ltr(a)} وب = ${ltr(b)} في القاعدة: <b>${ltr(v1)}</b>.`,hint:'عوّض مباشرة في القاعدة.'});}
+    const v2=o.f(v1,c);return numQ({sub:'op',diff:3,text:`عُرّفت العملية ${sym} بحيث: ${ltr(dstr)}. ما قيمة ${ltr('('+a+' '+sym+' '+b+') '+sym+' '+c)}؟`,ans:v2,hints:[o.f(a,o.f(b,c)),v1,v2+1,o.f(c,v1)],exp:`نحسب ما بين القوسين أولاً: ${ltr(a+' '+sym+' '+b+' = '+v1)}. ثم ${ltr(v1+' '+sym+' '+c+' = <b>'+v2+'</b>')}.`,hint:'ابدأ بما بين القوسين.'});}
+};
+const LOG_BY={1:['sym1','sym1','grid'],2:['sym2','grid','magic','op','sym1'],3:['sym3','sym4','magic','digits','op']};
+const genLogic=d=>LOG[R.pick(LOG_BY[d])]();
+
+/* ===== الدرس 4: تدوير الأشكال والانعكاس ===== */
+function randShape(n){
+  for(let t=0;t<500;t++){
+    let c=[[R.int(0,3),R.int(0,3)]];
+    while(c.length<n){const [x,y]=R.pick(c),[dx,dy]=R.pick([[1,0],[-1,0],[0,1],[0,-1]]),nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>3||ny>3||c.some(p=>p[0]===nx&&p[1]===ny))continue;c.push([nx,ny]);}
+    const m=R.int(0,n-1);c=normC(c.map((p,i)=>[p[0],p[1],i===m?1:0]));
+    if(new Set(TR_NAMES.map(k=>keyC(TR[k](c)))).size===8&&Math.max(...c.map(p=>p[0]))<4&&Math.max(...c.map(p=>p[1]))<4)return c;
+  }
+  return normC([[0,0,0],[0,1,0],[0,2,0],[1,2,1],[2,2,0]]);
+}
+const TNAME={id:'الأصل',r90:'تدوير 90° مع عقارب الساعة',r180:'تدوير 180°',r270:'تدوير 90° عكس عقارب الساعة',mH:'انعكاس يمين/يسار',mV:'انعكاس أعلى/أسفل',mD1:'مدوّر ومنعكس',mD2:'مدوّر ومنعكس'};
+function shapeQ(o,base,ansName,distNames,txt,steps){
+  const ans=TR[ansName](base),dist=R.shuffle(distNames).slice(0,3).map(k=>TR[k](base));
+  const flow=[{cells:base,label:'الشكل'}].concat(steps.map(([k,l])=>({cells:TR[k](base),label:l})));
+  return mkQ(Object.assign({lesson:'rot',kind:'fig',text:txt,fig:polySVG(base,4,24),opts:[ans,...dist].map(c=>polySVG(c)),expFig:flowFig(flow)},o));
+}
+function genRot(diff){
+  const n=diff===3?6:5,base=randShape(n),others=k=>TR_NAMES.filter(x=>x!=='id'&&x!==k);
+  const type=R.pick(diff===1?['rot','rot','mir']:diff===2?['rot','mir','mir','odd']:['combo','combo','odd','rot']);
+  if(type==='rot'){
+    const a=diff===1?R.pick(['r90','r180']):R.pick(['r90','r180','r270']);
+    return shapeQ({sub:'rot',diff,hint:'ثبّت نظرك على المربع البرتقالي وتتبّع حركته.',exp:`${TNAME[a]}: نتتبع المربع البرتقالي وبقية الأذرع، والشكل لا يُقلب (لا ينعكس) عند التدوير. الخيارات الأخرى إما مدوّرة بزاوية مختلفة أو <b>منعكسة</b>.`},
+      base,a,others(a),`دُوِّر الشكل التالي: ${TNAME[a]}. أي الخيارات يمثل الشكل الناتج؟`,[[a,TNAME[a]]]);}
+  if(type==='mir'){
+    const side=R.pick(['mH','mV']);
+    return shapeQ({sub:'mir',diff,hint:'تخيّل مرآة؛ ما كان قرب المرآة يبقى قريباً منها.',exp:`المرآة ${side==='mH'?'الرأسية على اليمين تقلب الشكل يميناً بيسار':'الأفقية تحت الشكل تقلبه أعلى بأسفل'}: يبقى البعد عن المرآة كما هو. المربع البرتقالي ينتقل إلى الجهة المقابلة.`},
+      base,side,others(side),side==='mH'?'وُضعت مرآة رأسية على يمين الشكل. أي الخيارات يمثل صورته في المرآة؟':'وُضعت مرآة أفقية أسفل الشكل. أي الخيارات يمثل صورته في المرآة؟',[[side,TNAME[side]]]);}
+  if(type==='combo'){
+    const r=R.pick(['r90','r270']),m=R.pick(['mH','mV']),res=m==='mH'?TR.mH(TR[r](base)):TR.mV(TR[r](base)),mid=TR[r](base);
+    const ansC=res,pool=[TR[r](base),TR[m](base),TR.mH(mid)===res?TR.mV(mid):TR.mH(mid),TR.r180(base),TR[r==='r90'?'r270':'r90'](base)].filter(c=>keyC(c)!==keyC(ansC));
+    const uniq=[];pool.forEach(c=>{if(!uniq.some(u=>keyC(u)===keyC(c)))uniq.push(c);});
+    return mkQ({lesson:'rot',sub:'combo',diff,kind:'fig',text:`دُوِّر الشكل ${TNAME[r]}، ثم وُضعت مرآة ${m==='mH'?'رأسية على يمينه':'أفقية تحته'}. أي الخيارات يمثل النتيجة النهائية؟`,fig:polySVG(base,4,24),opts:[ansC,...uniq.slice(0,3)].map(c=>polySVG(c)),
+      exp:`نُنفّذ الخطوتين بالترتيب: أولاً ${TNAME[r]}، ثم الانعكاس. تغيير الترتيب قد يعطي شكلاً مختلفاً!`,expFig:flowFig([{cells:base,label:'الأصل'},{cells:mid,label:TNAME[r].replace(' مع عقارب الساعة','').replace(' عكس عقارب الساعة',' ↺')},{cells:ansC,label:'بعد المرآة'}]),hint:'نفّذ الخطوة الأولى وارسمها، ثم الثانية.'});}
+  // odd one out
+  const rots=R.shuffle(['id','r90','r180','r270']).slice(0,3),mir=R.pick(['mH','mV','mD1','mD2']);
+  return mkQ({lesson:'rot',sub:'odd',diff,kind:'fig',text:'ثلاثة من الأشكال التالية متطابقة (يمكن الحصول على أحدها من الآخر بالتدوير فقط)، والرابع <b>مختلف</b> لأنه منعكس. أيها المختلف؟',opts:[TR[mir](base),...rots.map(k=>TR[k](base))].map(c=>polySVG(c)),
+    exp:`ثلاثة أشكال تحافظ على «اتجاه الالتفاف» نفسه عند التدوير، أما الشكل المختلف فهو صورة مرآة للبقية؛ لا يمكن أن يتطابق معها مهما دوّرناه.`,expFig:flowFig([{cells:base,label:'الأصل'},{cells:TR[mir](base),label:'صورة المرآة'}]),hint:'تتبّع المربع البرتقالي واتجاه الذراع الطويلة، ولا تنخدع بالدوران.'});
+}
+
+/* ===== الدرس 5: عدّ المكعبات والمجسمات ===== */
+const ISO={blue:['#c7d2fe','#818cf8','#4f46e5'],red:['#fecaca','#f87171','#dc2626']};
+function isoSvg(cubes,s=26,pal=ISO.blue,extra=''){
+  const a=s*.866,b=s*.5,P=(x,y,z)=>[(x-y)*a,(x+y)*b-z*s];
+  const order=cubes.slice().sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])||p[2]-q[2]),polys=[];let xs=[],ys=[];
+  order.forEach(([x,y,z])=>{
+    const top=[P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)],right=[P(x+1,y,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x+1,y,z+1)],left=[P(x,y+1,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x,y+1,z+1)];
+    [top,right,left].forEach(f=>f.forEach(p=>{xs.push(p[0]);ys.push(p[1]);}));polys.push([top,left,right]);});
+  const mx=Math.min(...xs)-10,my=Math.min(...ys)-10,W=Math.max(...xs)-mx+10,H=Math.max(...ys)-my+10;
+  const sh=p=>[p[0]-mx,p[1]-my];let g='';
+  polys.forEach(([t,l,r])=>{[[t,pal[0]],[l,pal[1]],[r,pal[2]]].forEach(([f,c])=>g+=poly(f.map(sh),{fill:c,stroke:'#1e1b4b','stroke-width':1.4,'stroke-linejoin':'round'}));});
+  return SVG(W,H,g+extra,'iso');
+}
+function heightMap(maxH,minT,maxT){
+  for(let t=0;t<2000;t++){const h=[[0,0,0],[0,0,0],[0,0,0]];
+    for(let x=0;x<3;x++)for(let y=0;y<3;y++){const lim=Math.min(x>0?h[x-1][y]:maxH,y>0?h[x][y-1]:maxH);h[x][y]=R.int(0,lim);}
+    const tot=h.flat().reduce((a,b)=>a+b,0);if(h[0][0]>=2&&tot>=minT&&tot<=maxT)return h;}
+  return [[3,2,1],[2,1,0],[1,0,0]];
+}
+const cubesOf=h=>{const c=[];for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<h[x][y];z++)c.push([x,y,z]);return c;};
+function topFig(h,label){ // أعمدة x، صفوف y
+  const s=54;let g='';
+  for(let y=0;y<3;y++)for(let x=0;x<3;x++)g+=rect(10+x*s,10+y*s,s-4,s-4,{rx:9,fill:h[x][y]?'#eef2ff':'#f1f5f9',stroke:h[x][y]?'#a5b4fc':'#e2e8f0','stroke-width':1.5})+text(10+x*s+(s-4)/2,10+y*s+(s-4)/2+1,h[x][y]||'',{'font-size':24,'font-weight':800,fill:COL.ink});
+  g+=text(10+1.5*s-2,3*s+34,label,{'font-size':14,'font-weight':800,fill:COL.orange});
+  return SVG(3*s+20,3*s+48,g,'top');
+}
+function genCubes(diff){
+  const type=R.pick(diff===1?['count','count','base']:diff===2?['count','front','complete','paint3']:['front','complete','paint','paint']);
+  if(type==='count'||type==='base'){
+    const h=heightMap(diff===1?2:3,6,diff===1?10:16),tot=h.flat().reduce((a,b)=>a+b,0),cols=h.flat().filter(v=>v>0).length,isBase=type==='base';
+    const ans=isBase?cols:tot;
+    return numQ({sub:isBase?'base':'count',diff,text:isBase?'مجسم مصمت (لا فراغات فيه) مبني من مكعبات متطابقة. كم مكعباً يلامس الأرض (في الطبقة السفلى)؟':'مجسم مصمت (لا فراغات فيه) مبني من مكعبات متطابقة. كم عدد المكعبات التي استُخدمت في بنائه؟ (قد تختفي بعض المكعبات خلف غيرها)',fig:isoSvg(cubesOf(h)),ans,hints:isBase?[cols+1,cols-1,tot,cols+2]:[tot+1,tot-1,tot+3,cols*2,Math.max(1,tot-2)],
+      exp:isBase?`نعدّ الأعمدة التي لها قاعدة على الأرض (كل عمود له مكعب سفلي واحد): <b>${ltr(cols)}</b>.`:`نعدّ <b>عمودًا عمودًا</b> بالنظر إلى ارتفاع كل عمود (من الأعلى المرئي إلى الأرض). الارتفاعات من الأعلى: ${ltr(h.flat().filter(v=>v>0).join(' + '))} = <b>${ltr(tot)}</b>.`,expFig:topFig(h,'الأرقام = ارتفاع كل عمود'),hint:'عُدّ كل عمود وحده وافترض أن ما تحت الوجه العلوي مصمت.'});
+  }
+  if(type==='front'){
+    const h=heightMap(3,7,16),front=R.chance(.5),sil=front?[0,1,2].map(x=>Math.max(...h[x])):[0,1,2].map(y=>Math.max(h[0][y],h[1][y],h[2][y])),ans=sil.reduce((a,b)=>a+b,0);
+    let g='';sil.forEach((v,i)=>{for(let z=0;z<v;z++)g+=rect(10+i*40,10+(3-1-z)*40,36,36,{rx:6,fill:'#c7d2fe',stroke:COL.blue,'stroke-width':1.5});});
+    // المنظر من اليمين: نقرأ الصفوف من الأعلى إلى الأسفل، لذلك نعكس الترتيب ليتوافق مع النظر من اليمين
+    return numQ({sub:'view',diff,text:`الأرقام في الشكل تمثل <b>عدد المكعبات</b> فوق كل مربع عند النظر من الأعلى. كم مربعاً تشاهده عند النظر إلى المجسم ${front?'من الأمام (من أسفل الصورة)':'من الجانب الأيمن'}؟`,
+      fig:topFig(h,front?'↑ اتجاه النظر من الأمام':'اتجاه النظر من اليمين ←'),ans,hints:[ans+1,ans-1,h.flat().reduce((a,b)=>a+b,0),front?h.flat().filter(v=>v>0).length:ans+2],
+      exp:`في المنظر ${front?'الأمامي':'الجانبي'} نرى من كل ${front?'عمود (رأسياً)':'صف (أفقياً)'} <b>أطول برج</b> فقط. الأطوال: ${ltr(sil.join(' + '))} = <b>${ltr(ans)}</b>.`,expFig:SVG(150,130,g,'sil'),hint:'ما يُرى هو أطول برج في كل خط نظر.'});
+  }
+  if(type==='complete'){
+    const h=heightMap(3,8,18),tot=h.flat().reduce((a,b)=>a+b,0),ans=27-tot;
+    return numQ({sub:'complete',diff,text:'نريد إكمال هذا المجسم ليصبح مكعباً كبيراً ضلعه 3 وحدات (3×3×3) دون فراغات. كم مكعباً صغيراً نحتاج إضافته؟',fig:isoSvg(cubesOf(h)),ans,hints:[tot,27-tot+1,27-tot-1,18-tot>0?18-tot:ans+2],
+      exp:`المكعب الكبير 3×3×3 يحتاج ${ltr('3×3×3 = 27')} مكعباً. الموجود: ${ltr(tot)}. الناقص = ${ltr('27 − '+tot+' = <b>'+ans+'</b>')}.`,expFig:topFig(h,'ارتفاع كل عمود (الحد الأقصى 3)'),hint:'احسب مكعب 27 ثم اطرح الموجود.'});
+  }
+  // المكعب الملوّن
+  const n=R.pick(diff===2?[3]:[3,4,5]),k=R.pick([3,2,1,0]),ans=[0,6*(n-2)**2,12*(n-2),8][k],nameK=k===0?'بلا أي وجه ملوّن':`${k===1?'وجه واحد':k===2?'وجهان':'ثلاثة أوجه'} ملوّنة بالضبط`;
+  const all=[];for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<n;z++)all.push([x,y,z]);
+  const formulas=`<table class="tbl"><tr><th>عدد الأوجه الملوّنة</th><th>موضعه</th><th>العدد</th></tr><tr><td>3</td><td>الزوايا</td><td>${ltr(8)}</td></tr><tr><td>2</td><td>الحروف (دون الزوايا)</td><td>${ltr('12×('+n+'−2) = '+12*(n-2))}</td></tr><tr><td>1</td><td>مراكز الأوجه</td><td>${ltr('6 × '+pw('('+n+'−2)',2)+' = '+6*(n-2)**2)}</td></tr><tr><td>0</td><td>الداخل</td><td>${ltr(pw('('+n+'−2)',3)+' = '+(n-2)**3)}</td></tr></table>`;
+  return numQ({sub:'paint',diff,text:`مكعب ضلعه ${n} وحدات طُلي من الخارج بالكامل باللون الأحمر، ثم قُطّع إلى ${ltr(n**3)} مكعباً صغيراً متطابقاً. كم مكعباً صغيراً يكون ${nameK}؟`,fig:isoSvg(all,n>3?20:24,ISO.red),ans,hints:[8,12*(n-2),6*(n-2)**2,(n-2)**3,ans+2].filter(v=>v!==ans),
+    exp:`نصنّف المكعبات الصغيرة حسب موضعها: ${formulas}الإجابة: <b>${ltr(ans)}</b>.`,hint:'الزوايا 8 دائماً؛ الحروف تُعدّ بعد حذف الزوايا؛ والمراكز تُعدّ بعد حذف الحروف.'});
+}
+
+/* ===== الدرس 6: الطي والقص ===== */
+const PS=100; // حجم الورقة في الرسم
+function holesG(holes,r=6){return holes.map(([x,y])=>circ(x*PS,y*PS,r,{fill:'#334155',stroke:'#fff','stroke-width':1.5})).join('');}
+function paperPanel(ox,oy,reg,dash,holes,label,tri){
+  let g=`<g transform="translate(${ox},${oy})">`+rect(0,0,PS,PS,{rx:4,fill:'none',stroke:'#e2e8f0','stroke-dasharray':'3 3'});
+  if(tri)g+=poly([[0,0],[0,PS],[PS,PS]],{fill:'#fff7d6',stroke:'#d97706','stroke-width':2});
+  else g+=rect(reg[0]*PS,reg[1]*PS,(reg[2]-reg[0])*PS,(reg[3]-reg[1])*PS,{fill:'#fff7d6',stroke:'#d97706','stroke-width':2});
+  (dash||[]).forEach(d=>g+=line(d[0]*PS,d[1]*PS,d[2]*PS,d[3]*PS,{stroke:COL.red,'stroke-width':2.5,'stroke-dasharray':'6 4'}));
+  g+=holesG(holes)+text(PS/2,PS+20,label,{'font-size':13,'font-weight':700,fill:COL.ink})+'</g>';return g;
+}
+function foldScene(){ // يعيد وصف الطيات والمناطق
+  return null;
+}
+function genFold(diff){
+  const type=diff===1?'one':diff===2?R.pick(['one','one','diag','two']):R.pick(['two','two','diag','one']);
+  let folds=[],regs=[[0,0,1,1]],tri=false;
+  if(type==='one'){const ax=R.pick(['v','h']),keep=R.pick(['lo','hi']);folds=[{ax,keep}];}
+  else if(type==='two'){const a1=R.pick(['v','h']),a2=a1==='v'?'h':'v';folds=[{ax:a1,keep:R.pick(['lo','hi'])},{ax:a2,keep:R.pick(['lo','hi'])}];}
+  else{folds=[{ax:'d',keep:'lo'}];tri=true;}
+  const lines=[];
+  if(!tri){folds.forEach(f=>{const r=regs[regs.length-1],mx=(r[0]+r[2])/2,my=(r[1]+r[3])/2,nr=r.slice();
+    if(f.ax==='v'){lines.push({ax:'v',c:mx,reg:r.slice()});if(f.keep==='hi')nr[0]=mx;else nr[2]=mx;}else{lines.push({ax:'h',c:my,reg:r.slice()});if(f.keep==='hi')nr[1]=my;else nr[3]=my;}
+    regs.push(nr);});}
+  const fin=regs[regs.length-1],nH=diff===3?2:1;let holes=[];
+  if(tri){const c=[[.25,.5],[.25,.75],[.5,.75],[.25,.9]].map(p=>p);holes=R.shuffle([[.2,.5],[.2,.75],[.4,.75],[.2,.9],[.4,.9],[.6,.9]]).slice(0,nH);}
+  else{const fr=[.25,.5,.75];const pts=[];fr.forEach(a=>fr.forEach(b=>pts.push([fin[0]+a*(fin[2]-fin[0]),fin[1]+b*(fin[3]-fin[1])])));holes=R.shuffle(pts).slice(0,nH);}
+  // فكّ الطيّ
+  const stages=[holes];let cur=holes;
+  if(tri){cur=cur.concat(cur.map(([x,y])=>[y,x]));stages.push(cur);}
+  else for(let i=lines.length-1;i>=0;i--){const L=lines[i];cur=cur.concat(cur.map(([x,y])=>L.ax==='v'?[2*L.c-x,y]:[x,2*L.c-y]));stages.push(cur);}
+  const ans=cur;
+  const k=hs=>hs.map(([x,y])=>[Math.round(x*100)/100,Math.round(y*100)/100].join(',')).sort().join(';');
+  // مشتتات
+  const cand=[];
+  cand.push(holes); // بلا انعكاس
+  if(!tri){
+    let w=holes;for(let i=lines.length-1;i>=0;i--){const L=lines[i];w=w.concat(w.map(([x,y])=>L.ax==='v'?[x,2*L.c-y]:[2*L.c-x,y]));}cand.push(w); // انعكاس بمحور خاطئ
+    let one=holes.concat(holes.map(([x,y])=>[1-x,y]));cand.push(one);
+    let two=one.concat(one.map(([x,y])=>[x,1-y]));cand.push(two);
+    cand.push(ans.map(([x,y])=>[1-x,1-y]).slice(0,Math.max(2,holes.length)*(lines.length>1?2:1)));
+  }else{cand.push(holes.concat(holes.map(([x,y])=>[1-y,1-x])));cand.push(holes.concat(holes.map(([x,y])=>[1-x,y])));cand.push(holes.concat(holes.map(([x,y])=>[x,1-y])));cand.push(holes.concat(holes.map(([x,y])=>[x,y]).map(([x,y])=>[1-x,1-y])));}
+  const seen=new Set([k(ans)]),dist=[];
+  R.shuffle(cand).forEach(c=>{const kk=k(c);if(!seen.has(kk)){seen.add(kk);dist.push(c);}});
+  let guard=0;while(dist.length<3&&guard++<50){const c=ans.map(([x,y])=>[x,y]);c.splice(R.int(0,c.length-1),1);const kk=k(c);if(c.length&&!seen.has(kk)){seen.add(kk);dist.push(c);}else{const e=ans.concat([[R.pick([.25,.5,.75]),R.pick([.25,.75])]]);const k2=k(e);if(!seen.has(k2)){seen.add(k2);dist.push(e);}}}
+  const optSvg=hs=>SVG(PS+16,PS+16,`<g transform="translate(8,8)">`+rect(0,0,PS,PS,{rx:6,fill:'#fff7d6',stroke:'#d97706','stroke-width':2})+holesG(hs)+`</g>`,'osv');
+  const dirTxt=f=>f.ax==='v'?(f.keep==='hi'?'اطوِ الجهة اليسرى فوق اليمنى':'اطوِ الجهة اليمنى فوق اليسرى'):(f.keep==='hi'?'اطوِ الجزء العلوي إلى الأسفل':'اطوِ الجزء السفلي إلى الأعلى');
+  // رسم السؤال
+  let panels='',x=0;const lbl=['الورقة','بعد الطية 1','بعد الطية 2'];
+  if(tri){panels=paperPanel(PS+70,6,[0,0,1,1],[[0,0,1,1]],[],'الورقة',false)+bigArrow(PS+40,PS/2+6)+paperPanel(10,6,null,[],holes,'بعد طيها قطرياً ثم ثقبها',true);}
+  else{const n=folds.length;
+    for(let i=0;i<=n;i++){const dash=i<n?[lines[i].ax==='v'?[lines[i].c,lines[i].reg[1],lines[i].c,lines[i].reg[3]]:[lines[i].reg[0],lines[i].c,lines[i].reg[2],lines[i].c]]:[];
+      const X=10+(n-i)*(PS+44);panels+=paperPanel(X,6,regs[i],dash,i===n?holes:[],i===n?'بعد الطيّ والثقب':lbl[i]);if(i<n)panels+=bigArrow(X-22,PS/2+6);}}
+  const nPan=tri?2:folds.length+1,figW=nPan*(PS+44)+4;
+  const steps=tri?'اطوِ الورقة على القطر (الخط الأحمر) فيصبح مثلثاً، ثم اثقبها مرة واحدة.':folds.map((f,i)=>`${i+1}) ${dirTxt(f)}`).join('، ثم ')+'، ثم اثقب الورقة المطوية كما في الرسم.';
+  // شرح: الفك
+  let ex='',ex0=tri?[]:null;
+  const stg=stages.length;let eg='',ei=0;
+  if(tri){eg=paperPanel(PS+70,6,null,[],holes,'المثلث المثقوب',true)+bigArrow(PS+40,PS/2+6)+paperPanel(10,6,[0,0,1,1],[[0,0,1,1]],ans,'بعد الفك',false);}
+  else{const n=folds.length;for(let i=0;i<=n;i++){const ri=n-i,dash=i<n?[lines[n-1-i].ax==='v'?[lines[n-1-i].c,lines[n-1-i].reg[1],lines[n-1-i].c,lines[n-1-i].reg[3]]:[lines[n-1-i].reg[0],lines[n-1-i].c,lines[n-1-i].reg[2],lines[n-1-i].c]]:[];
+    const X=10+(n-i)*(PS+44);eg+=paperPanel(X,6,regs[ri],dash,stages[i],i===0?'المطوية':`بعد فك الطية ${n-i+1}`);if(i<n)eg+=bigArrow(X-22,PS/2+6);}}
+  const expFig=SVG(figW,PS+34,eg,'fold');
+  return mkQ({lesson:'fold',sub:tri?'diag':(folds.length===2?'two':'one'),diff,kind:'fig',text:`${steps} كيف تبدو الورقة بعد فتحها كاملة؟`,fig:SVG(figW,PS+34,panels,'fold'),opts:[ans,...dist.slice(0,3)].map(optSvg),
+    exp:tri?'الطيّ على القطر يعمل كمرآة قطرية: كل ثقب يظهر له ثقب ثانٍ بالتبادل بين الموضع الأفقي والرأسي (تبادل الإحداثيين) بالنسبة للقطر.':`<b>نفكّ الطيّات بعكس ترتيبها</b>: آخر طية نفكها أولاً. عند فك كل طية يظهر لكل ثقب <b>ثقب مقابل</b> على الجهة الأخرى من خط الطي وعلى البعد نفسه منه. النتيجة ${ltr(ans.length)} ثقوب.`,expFig,hint:tri?'القطر مرآة؛ كل ثقب له صورة على الجهة الأخرى منه.':'ابدأ بفك آخر طية، وكل ثقب يُنتج ثقباً مقابلاً له.'});
+}
+
+/* ===== الدرس 7: المصفوفات الشكلية ===== */
+function glyph(sh,fi,cnt,cx,cy,S=1){
+  const pos={1:[[0,0]],2:[[-13,0],[13,0]],3:[[0,-12],[-14,10],[14,10]]}[cnt],r=cnt===1?17*S:cnt===2?10*S:9*S;let g='';
+  const fill=['#fff',COL.gray+'',COL.ink][fi],stroke=COL.ink;
+  pos.forEach(([dx,dy])=>{const x=cx+dx*S,y=cy+dy*S,o={fill:['#fff','#cbd5e1','#1f2a44'][fi],stroke,'stroke-width':2};
+    if(sh===0)g+=circ(x,y,r,o);else if(sh===1)g+=rect(x-r,y-r,2*r,2*r,Object.assign({rx:2},o));else g+=poly([[x,y-r-1],[x+r+2,y+r],[x-r-2,y+r]],Object.assign({'stroke-linejoin':'round'},o));});
+  return g;
+}
+const RULE_D={const:'ثابتة في المصفوفة كلها',row:'ثابتة داخل الصف الواحد وتتغير من صف لآخر',col:'ثابتة في العمود الواحد وتتغير على امتداد الصف',latin:'يظهر كل نوع مرة واحدة فقط في كل صف وفي كل عمود'};
+function genMatrix(diff){
+  const attrs=['shape','fill','count'],kinds=diff===1?['latin','const','const']:diff===2?R.shuffle(['latin','row','const']).slice(0,3).map((k,i)=>i===2?'const':k):R.shuffle(['latin','row','col']);
+  const rk=diff===1?{shape:'latin',fill:R.pick(['const','row']),count:'const'}:diff===2?(()=>{const a=R.shuffle(attrs);const m={};m[a[0]]=R.pick(['latin','row','col']);m[a[1]]=R.pick(['row','col']);m[a[2]]='const';return m;})():(()=>{const a=R.shuffle(attrs),ks=R.shuffle(['latin','row','col']);const m={};a.forEach((x,i)=>m[x]=ks[i]);return m;})();
+  const off={shape:R.int(0,2),fill:R.int(0,2),count:R.int(0,2)},perm={shape:R.shuffle([0,1,2]),fill:R.shuffle([0,1,2]),count:R.shuffle([0,1,2])};
+  const val=(a,r,c)=>{const k=rk[a],o=off[a];const v=k==='const'?o:k==='row'?(r+o):k==='col'?(c+o):(r+c+o);return perm[a][v%3];};
+  const cell=(r,c)=>({sh:val('shape',r,c),fi:val('fill',r,c),cn:val('count',r,c)+1});
+  const cs=70;let g='';
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=8+(2-c)*cs,y=8+r*cs;g+=rect(x,y,cs-4,cs-4,{rx:10,fill:'#fff',stroke:'#cbd5e1','stroke-width':1.5});
+    if(r===2&&c===2)g+=rect(x,y,cs-4,cs-4,{rx:10,fill:'#fff3dc',stroke:COL.orange,'stroke-width':3,'stroke-dasharray':'6 4'})+text(x+(cs-4)/2,y+(cs-4)/2,'؟',{'font-size':30,'font-weight':800,fill:COL.orange});
+    else{const ce=cell(r,c);g+=glyph(ce.sh,ce.fi,ce.cn,x+(cs-4)/2,y+(cs-4)/2);}}
+  const fig=SVG(3*cs+16,3*cs+16,g,'matrix');
+  const A=cell(2,2),mk=ce=>SVG(86,86,rect(3,3,80,80,{rx:12,fill:'#f8fafc',stroke:'#cbd5e1','stroke-width':1.5})+glyph(ce.sh,ce.fi,ce.cn,43,43,1.05),'osv');
+  const variants=[A];const seen=new Set([JSON.stringify(A)]);
+  const tryAdd=ce=>{const k=JSON.stringify(ce);if(!seen.has(k)){seen.add(k);variants.push(ce);}};
+  tryAdd({sh:(A.sh+1)%3,fi:A.fi,cn:A.cn});tryAdd({sh:A.sh,fi:(A.fi+1)%3,cn:A.cn});tryAdd({sh:A.sh,fi:A.fi,cn:A.cn%3+1});tryAdd({sh:(A.sh+2)%3,fi:(A.fi+2)%3,cn:A.cn});tryAdd({sh:A.sh,fi:(A.fi+2)%3,cn:(A.cn+1)%3+1});
+  const full=g.replace(/<rect[^>]*stroke-dasharray="6 4"[^>]*\/>.*?<\/text>/,'');
+  const ansG=(()=>{let s=full;const x=8,y=8+2*cs;s+=rect(x,y,cs-4,cs-4,{rx:10,fill:'#ecfdf5',stroke:COL.green,'stroke-width':3})+glyph(A.sh,A.fi,A.cn,x+(cs-4)/2,y+(cs-4)/2);return s;})();
+  const nm={shape:'الشكل',fill:'التظليل',count:'العدد'};
+  const lines=attrs.map(a=>`<li><b>${nm[a]}:</b> ${RULE_D[rk[a]]}.</li>`).join('');
+  return mkQ({lesson:'matrix',sub:'matrix',diff,kind:'fig',text:'ما الشكل المناسب لإكمال المصفوفة (المربع البرتقالي)؟',fig,opts:variants.slice(0,4).map(mk),exp:`نحلل كل خاصية على حدة:<ul>${lines}</ul>نطبق القواعد على الخلية الأخيرة فنحصل على الشكل الصحيح (الأخضر).`,expFig:SVG(3*cs+16,3*cs+16,ansG,'matrix'),hint:'افحص خاصية واحدة في كل مرة: الشكل، ثم التظليل، ثم العدد، واستبعد الخيارات.'});
+}
+
+/* ===== الدرس 8: شبكات المكعب ===== */
+function netFaces(cells){ // يعيد معرّف الوجه لكل خلية بالتدحرج
+  const idx=new Map(cells.map((c,i)=>[c[0]+','+c[1],i])),res=Array(cells.length).fill(-1);
+  const roll=(o,d)=>d==='r'?{b:o.r,r:o.t,t:o.l,l:o.b,f:o.f,k:o.k}:d==='l'?{b:o.l,l:o.t,t:o.r,r:o.b,f:o.f,k:o.k}:d==='d'?{b:o.f,f:o.t,t:o.k,k:o.b,l:o.l,r:o.r}:{b:o.k,k:o.t,t:o.f,f:o.b,l:o.l,r:o.r};
+  const go=(i,o)=>{res[i]=o.b;[['r',1,0],['l',-1,0],['d',0,1],['u',0,-1]].forEach(([d,dx,dy])=>{const j=idx.get((cells[i][0]+dx)+','+(cells[i][1]+dy));if(j!==undefined&&res[j]===-1)go(j,roll(o,d));});};
+  go(0,{b:0,t:1,l:2,r:3,f:4,k:5});return res;
+}
+const isNet=c=>new Set(netFaces(c)).size===6;
+function allHexo(){
+  let cur=new Map([[keyC([[0,0]]),[[0,0]]]]);
+  for(let n=1;n<6;n++){const nx=new Map();cur.forEach(c=>c.forEach(([x,y])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const p=[x+dx,y+dy];if(c.some(q=>q[0]===p[0]&&q[1]===p[1]))return;const nc=normC(c.concat([p]));nx.set(keyC(nc),nc);})));cur=nx;}
+  return [...cur.values()];
+}
+const HEX=allHexo(),NETS=HEX.filter(isNet),NONETS=HEX.filter(c=>!isNet(c)&&Math.max(...c.map(p=>p[0]))<5&&Math.max(...c.map(p=>p[1]))<5);
+const canon=c=>TR_NAMES.map(k=>keyC(TR[k](c))).sort()[0];
+const dims=c=>[Math.max(...c.map(p=>p[0]))+1,Math.max(...c.map(p=>p[1]))+1];
+function netSvg(cells,o={}){ // o.colors o.labels o.red o.size
+  const s=o.size||22,box=o.box||5,W=box*s+16,[w,h]=dims(cells),ox=(W-w*s)/2,oy=(W-h*s)/2;let g=o.noFrame?'':rect(2,2,W-4,W-4,{rx:14,fill:'#f8fafc',stroke:'#cbd5e1','stroke-width':1.5});
+  cells.forEach((c,i)=>{g+=rect(ox+c[0]*s+1,oy+c[1]*s+1,s-2,s-2,{rx:3,fill:o.colors?o.colors[i]:COL.blue,stroke:o.red&&o.red.includes(i)?COL.red:'#fff','stroke-width':o.red&&o.red.includes(i)?3.5:1.5});
+    if(o.labels)g+=text(ox+c[0]*s+s/2,oy+c[1]*s+s/2+1,o.labels[i],{'font-size':s*.6,'font-weight':800,fill:'#fff'});});
+  return SVG(W,W,g,o.cls||'osv');
+}
+const PAIRC=[COL.blue,COL.orange,COL.green];
+function colored(cells,extra={}){
+  const f=netFaces(cells),cnt={};f.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  return netSvg(cells,Object.assign({colors:f.map(x=>PAIRC[x>>1]),red:f.map((x,i)=>cnt[x]>1?i:-1).filter(i=>i>=0),cls:'netbig',size:28},extra));
+}
+function randTrans(c){return TR[R.pick(TR_NAMES)](c);}
+function nearMiss(c){ // شبكة غير صالحة قريبة من صالحة
+  for(let t=0;t<200;t++){const rm=R.int(0,5),rest=c.filter((_,i)=>i!==rm),[x,y]=R.pick(rest),[dx,dy]=R.pick([[1,0],[-1,0],[0,1],[0,-1]]),p=[x+dx,y+dy];
+    if(rest.some(q=>q[0]===p[0]&&q[1]===p[1]))continue;const nc=normC(rest.concat([p]));
+    // اتصال
+    const seen=new Set([0]),st=[0];while(st.length){const i=st.pop();nc.forEach((q,j)=>{if(!seen.has(j)&&Math.abs(q[0]-nc[i][0])+Math.abs(q[1]-nc[i][1])===1){seen.add(j);st.push(j);}});}
+    if(seen.size===6&&!isNet(nc)&&Math.max(...dims(nc))<=5)return nc;}
+  return R.pick(NONETS);
+}
+function distinctSet(list){const seen=new Set(),out=[];list.forEach(c=>{const k=canon(c);if(!seen.has(k)){seen.add(k);out.push(c);}});return out;}
+function genNet(diff){
+  const type=R.pick(diff===1?['valid','valid','valid']:diff===2?['valid','notnet','opp']:['notnet','opp','opp','valid']);
+  if(type==='valid'){
+    const good=randTrans(R.pick(NETS)),bads=diff===1?R.shuffle(NONETS).slice(0,30):Array.from({length:30},()=>nearMiss(good));
+    const set=distinctSet(bads).filter(b=>canon(b)!==canon(good)).slice(0,3);
+    return mkQ({lesson:'net',sub:'valid',diff,kind:'fig',text:'أي الشبكات التالية يمكن طيّها لتكوين <b>مكعب</b> كامل (بلا تراكب وبلا فراغ)؟',opts:[good,...set].map(c=>netSvg(c)),
+      exp:'في الشبكة الصحيحة تكون الأوجه الستة مختلفة عند الطي. الشكل الملوّن يوضح الأزواج المتقابلة بلون واحد: كل لون يظهر مرتين فقط (وجهان متقابلان). في الشبكات الخاطئة يتراكب وجهان أو أكثر ويبقى فراغ.',expFig:colored(good),hint:'ابحث عن مربعات 2×2 (مرفوضة)، وعن صف طويل (5 فأكثر مرفوض).'});}
+  if(type==='notnet'){
+    const goods=distinctSet(R.shuffle(NETS).map(randTrans)).slice(0,3),bad=nearMiss(goods[0]);
+    return mkQ({lesson:'net',sub:'notnet',diff,kind:'fig',text:'ثلاث من الشبكات التالية تُكوّن مكعباً عند طيها، وواحدة فقط <b>لا</b> تكوّنه. أيها هي؟',opts:[bad,...goods].map(c=>netSvg(c)),
+      exp:'نختبر كل شبكة: الشبكة المعطوبة يتراكب فيها وجهان على الوجه نفسه (المحاطان بالأحمر في الرسم) فلا تُغلق كمكعب.',expFig:colored(bad),hint:'جرّب إيجاد وجهين سيقعان فوق بعضهما عند الطي.'});}
+  const cells=randTrans(R.pick(NETS)),lab=R.shuffle(AR_LET),f=netFaces(cells),q=R.int(0,5),oppI=f.findIndex(x=>x===(f[q]^1));
+  const others=[0,1,2,3,4,5].filter(i=>i!==q&&i!==oppI);
+  return mkQ({lesson:'net',sub:'opp',diff,kind:'text',text:`تُطوى هذه الشبكة لتكوّن مكعباً. أي حرف يقع على الوجه <b>المقابل</b> للوجه الذي عليه الحرف «${lab[q]}»؟`,fig:netSvg(cells,{labels:lab,cls:'netbig',size:30}),
+    opts:[lab[oppI],...R.shuffle(others).slice(0,3).map(i=>lab[i])],exp:`نتتبّع الطي: الوجهان المتقابلان يفصل بينهما <b>وجه واحد</b> في الصف المستقيم، أو يقعان في ركني «سلّم» متقابلين. هنا الوجه المقابل لـ «${lab[q]}» هو «${lab[oppI]}». (الأوجه المتقابلة لُوّنت بلون واحد في الرسم).`,
+    expFig:netSvg(cells,{labels:lab,colors:f.map(x=>PAIRC[x>>1]),cls:'netbig',size:30}),hint:'الوجهان اللذان يفصل بينهما وجه واحد في خط مستقيم متقابلان.'});
+}
+
+/* ===== تعريف دروس الوحدة الأولى ===== */
+const MATH_LESSONS=[
+ {id:'seq',n:1,title:'المتتاليات العددية',icon:'🔢',blurb:'اكتشف القاعدة المخفية: فروق، نسب، مربعات، فيبوناتشي، ومتتاليات متداخلة.',gen:genSeq,subs:{arith:'متتالية حسابية',geo:'متتالية هندسية',sq:'مربعات',grow:'فروق متزايدة',alt:'عمليتان متناوبتان',inter:'متتاليتان متداخلتان',dbl:'ضعف ± ثابت',fib:'فيبوناتشي',special:'مثلثية/مكعبات/أولية'}},
+ {id:'ratio',n:2,title:'النسبة والتناسب والمسائل',icon:'⚖️',blurb:'نسب، نسب مئوية، سرعة وعمل، متوسطات، وأعمار بنماذج الأجزاء.',gen:genRatio,subs:{unit:'سعر الوحدة والتناسب',percent:'النسبة المئوية والخصم',share:'التقسيم بنسبة',speed:'السرعة والمسافة والزمن',work:'مسائل العمل',avg:'المتوسط الحسابي',age:'مسائل الأعمار',consec:'أعداد متتالية',chain:'كسور متتابعة'}},
+ {id:'logic',n:3,title:'المنطق العددي',icon:'🧮',blurb:'رموز تمثل أعداداً، جداول لها قاعدة، مربعات سحرية، وعمليات مُعرَّفة.',gen:genLogic,subs:{sym:'معادلات الرموز',grid:'جداول وقواعد',magic:'المربع السحري',digits:'ألغاز الأرقام',op:'العمليات المُعرَّفة'}},
+ {id:'rot',n:4,title:'التدوير والانعكاس',icon:'🔄',blurb:'تدوير الأشكال ذهنياً وتمييز الانعكاس عن التدوير بالحيلة الذهبية.',gen:genRot,subs:{rot:'التدوير',mir:'الانعكاس في مرآة',combo:'تدوير ثم انعكاس',odd:'الشكل المختلف'}},
+ {id:'cubes',n:5,title:'المكعبات والمجسمات',icon:'🧊',blurb:'عدّ المكعبات المخفية، المناظر الأمامية والجانبية، والمكعب الملوّن.',gen:genCubes,subs:{count:'عدّ المكعبات',base:'مكعبات القاعدة',view:'المناظر',complete:'إكمال المكعب',paint:'المكعب الملوّن'}},
+ {id:'fold',n:6,title:'الطي والقص',icon:'📄',blurb:'ثقب ورقة مطوية ثم تخيّلها مفتوحة: اعكس الثقوب بعكس ترتيب الطي.',gen:genFold,subs:{one:'طية واحدة',two:'طيتان',diag:'طي قطري'}},
+ {id:'matrix',n:7,title:'المصفوفات الشكلية',icon:'🔳',blurb:'اقرأ الخصائص واحدة واحدة (شكل، تظليل، عدد) واستنتج الخلية الناقصة.',gen:genMatrix,subs:{matrix:'مصفوفة 3×3'}},
+ {id:'net',n:8,title:'شبكات المكعب',icon:'📦',blurb:'أي شبكة تُطوى مكعباً؟ وأي وجه يقابل أي وجه؟ مع قواعد سريعة.',gen:genNet,subs:{valid:'اختر الشبكة الصحيحة',notnet:'اكتشف الشبكة الخاطئة',opp:'الوجه المقابل'}}
+];
+
+/* ===== الشروح التعليمية ===== */
+const box=(k,t,h)=>`<div class="box ${k}"><div class="bt">${t}</div>${h}</div>`;
+const steps=a=>`<ol class="steps">${a.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>`;
+const chip=s=>`<span class="chip">${s}</span>`;
+const fig=(svg,cap)=>`<figure>${svg}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const stepper=a=>`<div class="stepper">${a.map((s,i)=>`<div class="st${i?' hid':''}">${s}</div>`).join('')}<button class="btn small" data-act="step">الخطوة التالية ⟵</button></div>`;
+function workedEx(q){
+  const order=R.shuffle(q.opts.map((_,i)=>i)),L=['أ','ب','ج','د'],ci=order.indexOf(0);
+  const opts=order.map((o,i)=>`<div class="wopt ${q.kind==='fig'?'fo':''}"><b>${L[i]}</b>${q.opts[o]}</div>`).join('');
+  return `<div class="exq"><p>${q.text}</p>${q.fig?fig(q.fig):''}<div class="wopts">${opts}</div>`+stepper([`<div class="expl">${q.exp}</div>${q.expFig?fig(q.expFig):''}`,`<div class="ans">✅ الإجابة الصحيحة: <b>${L[ci]}</b></div>`]).replace('الخطوة التالية','اكشف الحل')+`</div>`;
+}
+const miniMat=fn=>{let g='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){const v=fn(r,c)%3;g+=rect(4+(2-c)*38,4+r*38,36,36,{rx:6,fill:'#fff',stroke:'#cbd5e1'})+glyph(v,v===1?1:0,1,4+(2-c)*38+18,4+r*38+18,.62);}return SVG(126,126,g,'mini');};
+const LEARN={
+seq:()=>[
+ {t:'ما المطلوب منك؟',icon:'🎯',c:'#4f6ef7',html:`<p>في أسئلة المتتاليات توجد <b>قاعدة سرية</b> تنتقل بها من عدد إلى الذي يليه. مهمتك: اكتشاف القاعدة ثم تطبيقها على العدد الناقص.</p>${fig(seqFig([3,7,11,15,'?'],{labels:['+4','+4','+4','+4']}),'القاعدة هنا: نُضيف 4 في كل مرة، فالناقص 19')}${box('rule','🧠 الأسئلة الثلاثة الأولى التي تسألها لنفسك',steps(['هل <b>الفرق</b> بين كل عددين متتاليين ثابت؟ (جمع/طرح)','هل <b>النسبة</b> ثابتة؟ (ضرب/قسمة)','هل <b>الفروق نفسها</b> تتغير بانتظام؟ (فروق الفروق)']))}`},
+ {t:'خريطة الأنماط الشائعة',icon:'🗺️',c:'#8b5cf6',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>النمط</th><th>مثال</th><th>علامة تعرّفه</th></tr>
+  <tr><td>حسابية</td><td>${ltr('5، 9، 13، 17')}</td><td>الفروق ثابتة (+4)</td></tr>
+  <tr><td>هندسية</td><td>${ltr('3، 6، 12، 24')}</td><td>النسبة ثابتة (×2)</td></tr>
+  <tr><td>فروق متزايدة</td><td>${ltr('2، 3، 5، 8، 12')}</td><td>الفروق 1، 2، 3، 4</td></tr>
+  <tr><td>مربعات</td><td>${ltr('4، 9، 16، 25')}</td><td>الفروق فردية 5، 7، 9</td></tr>
+  <tr><td>مثلثية</td><td>${ltr('1، 3، 6، 10، 15')}</td><td>الفروق 2، 3، 4، 5</td></tr>
+  <tr><td>فيبوناتشي</td><td>${ltr('2، 3، 5، 8، 13')}</td><td>العدد = مجموع السابقين</td></tr>
+  <tr><td>عمليتان متناوبتان</td><td>${ltr('2، 6، 3، 9، 6')}</td><td>×3 ثم −3 بالتناوب</td></tr>
+  <tr><td>متداخلة</td><td>${ltr('4، 50، 7، 47، 10')}</td><td>قفزة واحدة تعطي نمطاً واضحاً</td></tr></table></div>${box('tip','💡 احفظ هذه الأعداد','مربعات: 1، 4، 9، 16، 25، 36، 49، 64، 81، 100 &nbsp;|&nbsp; مكعبات: 1، 8، 27، 64، 125 &nbsp;|&nbsp; أولية: 2، 3، 5، 7، 11، 13، 17، 19، 23')}`},
+ {t:'طريقة الحل خطوة بخطوة',icon:'🪜',c:'#10b981',html:`<p>مثال: ما العدد الناقص؟ ${ltr('5، 6، 8، 11، 15، ؟')}</p>`+stepper([fig(seqFig([5,6,8,11,15,'?'])),`<p>نكتب <b>الفروق</b>: ${ltr('+1، +2، +3، +4')} ليست ثابتة.</p>${fig(seqFig([5,6,8,11,15,'?'],{labels:['+1','+2','+3','+4','']}))}`,`<p>لكنها <b>تزيد 1</b> في كل مرة! فالفرق التالي <b>+5</b>.</p>`,`<p>العدد الناقص = ${ltr('15 + 5 = <b>20</b>')} ✅</p>${fig(seqFig([5,6,8,11,15,20],{labels:['+1','+2','+3','+4','+5']}))}`])+box('rule','📝 خلاصة الطريقة',steps(['اكتب الفروق تحت المتتالية','إن لم تثبت فاكتب «فروق الفروق» أو جرّب القسمة','إن اختلط الأمر فابحث عن <b>نمطين متداخلين</b> (تخطَّ عدداً)','طبّق القاعدة على <b>كل</b> الحدود للتأكد']))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ 1: الاكتفاء بأول فرق','قد يكون أول فرقين متساويين مصادفة. تأكد من القاعدة على الحدود كلها قبل أن تجيب.')+box('trap','فخ 2: المتتالية المتداخلة','إذا بدت الأعداد «تقفز» (صغير كبير صغير كبير) فاقرأ الأعداد الفردية وحدها والزوجية وحدها.')+box('trap','فخ 3: الخيارات المصنوعة بعناية','الخيارات تتضمن نتيجة الفرق الخاطئ أو العملية الخاطئة. لا تختر أول رقم يشبه ما حسبت؛ راجع القاعدة.')+box('tip','⏱️ للسرعة','لا يجوز أن تقضي أكثر من دقيقة في سؤال متتالية. إن لم تظهر القاعدة بعد 3 فروق/نسب، علّم السؤال وانتقل.')}
+],
+ratio:()=>[
+ {t:'النسبة بالرسم',icon:'🍰',c:'#4f6ef7',html:`<p>أسهل طريقة لحل مسائل النسبة هي <b>رسم شريط مقسّم إلى أجزاء متساوية</b>. مثال: ربح 600 ريال يُقسم بنسبة ${ltr('3 : 2')}.</p>${fig(barFig(3,2,120,'أحمد','خالد',600))}${steps(['عدد الأجزاء = 3 + 2 = <b>5</b>','قيمة الجزء الواحد = 600 ÷ 5 = <b>120</b>','نصيب أحمد = 3 × 120 = <b>360</b>، ونصيب خالد = 2 × 120 = <b>240</b>'])}${box('rule','⭐ القاعدة الذهبية','لا تقسم الكل على الأعداد مباشرة. <b>اجمع الأجزاء أولاً</b> ثم اقسم لتعرف الجزء الواحد.')}`},
+ {t:'أدواتك السريعة',icon:'🧰',c:'#10b981',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>الموضوع</th><th>العلاقة</th></tr>
+  <tr><td>المسافة</td><td>المسافة = السرعة × الزمن</td></tr>
+  <tr><td>سرعتان نحو بعض</td><td>السرعة المشتركة = ${ltr('س1 + س2')}</td></tr>
+  <tr><td>العمل معاً</td><td>معدل اليوم = ${ltr(fr(1,'أ')+' + '+fr(1,'ب'))}</td></tr>
+  <tr><td>المتوسط</td><td>المجموع = المتوسط × العدد</td></tr>
+  <tr><td>النسبة المئوية</td><td>${ltr('جزء = الكل × '+fr('النسبة',100))}</td></tr></table></div>${box('tip','⚡ نسب ذهنية سريعة',`${ltr('10%')} = القسمة على 10 &nbsp;|&nbsp; ${ltr('50%')} = النصف &nbsp;|&nbsp; ${ltr('25%')} = الربع &nbsp;|&nbsp; ${ltr('20%')} = الخمس &nbsp;|&nbsp; ${ltr('75%')} = ثلاثة أرباع`)}`},
+ {t:'مثال محلول: العمل المشترك',icon:'👷',c:'#f59e0b',html:workedEx(RAT.work())},
+ {t:'مثال محلول: الجزء الواحد',icon:'👨‍👦',c:'#8b5cf6',html:workedEx(RAT.age())},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الزيادة ثم النقص بالنسبة نفسها','زيادة 20% ثم خفض 20% <b>لا</b> تعيد السعر الأصلي! لأن النسبة الثانية تُحسب من السعر الجديد.')+box('trap','فخ الوحدات','انتبه: دقائق أم ساعات؟ كيلومتر أم متر؟ وحّد الوحدات قبل الحساب.')+box('trap','فخ «الكل والجزء»','في «ربع الباقي» الكسر يُحسب من <b>الباقي</b> وليس من المبلغ كله.')+box('tip','✅ تحقق سريع','أعد الجواب في نص المسألة: هل يعطي المعطيات نفسها؟')}
+],
+logic:()=>[
+ {t:'الرموز والأعداد',icon:'🔣',c:'#4f6ef7',html:`<p>كل شكل يخفي عدداً ثابتاً. نبدأ من السطر الذي فيه <b>شكل واحد فقط</b> ثم نعوّض.</p>${fig(eqRows([{items:['c','+','c','+','c'],res:15},{items:['c','+','s'],res:9},{items:['s','+','s','+','c'],res:'?'}]))}`+stepper(['من السطر الأول: ثلاث دوائر = 15 ← الدائرة = <b>5</b>.','من الثاني: 5 + المربع = 9 ← المربع = <b>4</b>.','من الثالث: المربع + المربع + الدائرة = 4 + 4 + 5 = <b>13</b> ✅'])+box('rule','📌 القاعدة','لا تحاول حل كل شيء. اسأل: <b>ما المطلوب بالضبط؟</b> أحياناً يُحل بجمع الأسطر دون معرفة كل رمز.')},
+ {t:'حيلة جمع الأسطر',icon:'➕',c:'#f59e0b',html:workedEx(LOG.sym3())},
+ {t:'جداول لها قاعدة',icon:'📋',c:'#10b981',html:`<p>في كل سطر عددان يعطيان الثالث بقاعدة ثابتة. <b>اختبر القاعدة على سطرين على الأقل</b>.</p>${box('rule','العلاقات الأكثر ظهوراً',`<ul><li>${ltr('أ + ب')}، ${ltr('أ × ب')}، ${ltr('أ × ب − أ')}</li><li>${ltr('2أ + ب')}، ${ltr('(أ + ب) × 2')}</li><li>${ltr(pw('أ',2)+' + ب')}</li></ul>`)}${workedEx(LOG.grid())}`},
+ {t:'المربع السحري',icon:'✨',c:'#8b5cf6',html:`<p>مجموع كل صف وعمود وقطر <b>ثابت</b>. والعدد الأوسط = المجموع ÷ 3.</p>${fig(gridFig([[8,1,6],[3,5,7],[4,9,2]]),'المجموع الثابت 15، والأوسط 5')}${box('tip','💡 أسرع طريقة','ابحث عن خط (صف/عمود/قطر) مكتمل لتعرف المجموع، ثم أكمل الخط الذي فيه المجهول.')}`},
+ {t:'العمليات المُعرَّفة والألغاز',icon:'🧩',c:'#ec4899',html:`<p>عندما تُعطى عملية جديدة مثل ${ltr('أ ⊗ ب = 2أ + ب')} فهي مجرد <b>وصفة للتعويض</b>.</p>${workedEx(LOG.op())}${box('trap','⚠️ فخ','في العمليات المتداخلة ابدأ دائماً بما بين القوسين، وتذكّر أن العملية غالباً ليست تبديلية (أ ⊗ ب ≠ ب ⊗ أ).')}`}
+],
+rot:()=>{const b=randShape(5);return[
+ {t:'التدوير ليس الانعكاس!',icon:'🔄',c:'#4f6ef7',html:`<p><b>التدوير</b> = أدر الورقة بيدك، فيبقى الشكل نفسه. <b>الانعكاس</b> = انظر إليه في المرآة، فيصبح «اليد اليمنى يسرى».</p>${fig(flowFig([{cells:b,label:'الأصل'},{cells:TR.r90(b),label:'تدوير 90°'},{cells:TR.mH(b),label:'انعكاس'}]))}${box('rule','🔑 الفرق الجوهري','مهما دوّرت الشكل لا يتحول إلى صورة مرآته. إن وجدت شكلين لا يتطابقان مهما دوّرتهما فأحدهما انعكاس.')}`},
+ {t:'كيف أدوّر ذهنياً؟',icon:'🧠',c:'#10b981',html:`<p>لا تدوّر الشكل كله دفعة واحدة. <b>ثبّت عينك على المربع البرتقالي</b> (الخلية المميزة) وتتبّعه.</p>${fig(flowFig([{cells:b,label:'0°'},{cells:TR.r90(b),label:'90° ↻'},{cells:TR.r180(b),label:'180°'},{cells:TR.r270(b),label:'270° ↻'}],4,15))}${steps(['90° مع عقارب الساعة: ما كان في الأعلى يذهب إلى <b>اليمين</b>.','180°: ما كان في الأعلى يذهب إلى <b>الأسفل</b> وما في اليمين إلى اليسار.','270° مع العقارب = 90° <b>عكس</b> العقارب.','أدر الورقة في يدك أو أمِل رأسك إن سُمح لك بذلك!'])}`},
+ {t:'المرآة',icon:'🪞',c:'#f59e0b',html:`<p>المرآة تُبقي <b>بُعد كل مربع عنها</b> كما هو.</p>${fig(flowFig([{cells:b,label:'الشكل'},{cells:TR.mH(b),label:'مرآة يمين'},{cells:TR.mV(b),label:'مرآة تحت'}],4,15))}${box('tip','💡 حيلة','المرآة اليمنى/اليسرى تقلب اليمين باليسار فقط، والمرآة العلوية/السفلية تقلب الأعلى بالأسفل فقط.')}`},
+ {t:'مثال محلول',icon:'✏️',c:'#8b5cf6',html:workedEx(genRot(2))},
+ {t:'فخاخ',icon:'⚠️',c:'#ef4444',html:box('trap','خلط 90° مع 270°','تأكد من الاتجاه: مع عقارب الساعة أم عكسها؟ كثير من الخيارات هي الاتجاه المعاكس تماماً.')+box('trap','مشتتات الانعكاس','أحد الخيارات دائماً <b>انعكاس</b> للصحيح. تحقق من الذراع الطويلة ومكان المربع البرتقالي.')+box('trap','التدوير ثم الانعكاس ليس الانعكاس ثم التدوير دائماً','نفّذ الخطوات بالترتيب المذكور حرفياً، وارسم كل مرحلة.')}
+];},
+cubes:()=>{const h=[[3,2,1],[2,1,0],[1,0,0]];return[
+ {t:'كيف تقرأ المجسم؟',icon:'👁️',c:'#4f6ef7',html:`<p>المجسم <b>مصمت</b>: لا فراغات تحت المكعبات. فإذا رأيت وجهاً علوياً فتحته مكعبات حتى الأرض.</p>${fig(isoSvg(cubesOf(h)),'عدد المكعبات الكلي = 3+2+1+2+1+1 = 10')}${box('rule','📌 قاعدة العدّ','عُدّ <b>عموداً عموداً</b> (كم مكعباً في كل برج)، ثم اجمع. لا تحاول عدّ المكعبات المرئية فقط.')}`},
+ {t:'الأرقام فوق المربعات',icon:'🔢',c:'#10b981',html:`<p>كثيراً ما يُعطى «المنظر العلوي» وعليه أرقام: كل رقم = عدد المكعبات في ذلك البرج.</p>${fig(topFig(h,'الأرقام = ارتفاع الأبراج'))}${steps(['عدد المكعبات الكلي = مجموع الأرقام','المنظر الأمامي = أطول برج في كل <b>عمود</b>','المنظر الجانبي = أطول برج في كل <b>صف</b>'])}`},
+ {t:'المناظر: ماذا أرى؟',icon:'🔭',c:'#f59e0b',html:workedEx(genCubes(2).sub==='view'?genCubes(2):(()=>{let q;do{q=genCubes(2);}while(q.sub!=='view');return q;})())+box('tip','💡 فكرة','من الأمام لا ترى إلا أطول برج في كل عمود؛ الأبراج الأقصر خلفه مخفية.')},
+ {t:'المكعب الملوّن',icon:'🎨',c:'#ef4444',html:`<p>مكعب ضلعه ${ltr('ن')} طُلي من الخارج ثم قُطّع إلى مكعبات صغيرة. صنّفها حسب موضعها:</p>${fig(isoSvg((()=>{const a=[];for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++)a.push([x,y,z]);return a;})(),22,ISO.red),'مثال: ن = 3 (27 مكعباً)')}<div class="tbl-wrap"><table class="tbl"><tr><th>الأوجه الملوّنة</th><th>الموضع</th><th>العدد</th><th>عند ن = 3</th></tr><tr><td>3</td><td>الزوايا</td><td>8</td><td>8</td></tr><tr><td>2</td><td>الحروف</td><td>${ltr('12 × (ن−2)')}</td><td>12</td></tr><tr><td>1</td><td>مراكز الأوجه</td><td>${ltr('6 × '+pw('(ن−2)',2))}</td><td>6</td></tr><tr><td>0</td><td>الداخل</td><td>${ltr(pw('(ن−2)',3))}</td><td>1</td></tr></table></div>${box('tip','✅ تحقق','المجموع يجب أن يساوي '+pw('ن',3)+': 8+12+6+1 = 27.')}`},
+ {t:'فخاخ',icon:'⚠️',c:'#ef4444',html:box('trap','عدّ المرئي فقط','المكعبات المخفية خلف الأبراج الأعلى تُحسب أيضاً.')+box('trap','نسيان أن المجسم مصمت','إذا لم يُذكر فراغ فكل برج ممتلئ حتى الأرض.')+box('trap','خلط الأمام بالجانب','ارسم سهم اتجاه النظر وحدّد: أعمدة أم صفوف؟')}
+];},
+fold:()=>[
+ {t:'الطي = مرآة',icon:'📄',c:'#4f6ef7',html:`<p>خط الطي يعمل <b>كمرآة</b>: كل ما يُثقب في الطبقة العليا يُثقب في الطبقة المخفية أيضاً، فيظهر لكل ثقب <b>صورة معاكسة</b> عند الفتح.</p>${box('rule','القاعدة الذهبية','لا تفتح الورقة كلها دفعة واحدة. <b>افتح الطيّات بعكس ترتيبها</b>: آخر طية طويتها هي أول طية تفتحها.')}`},
+ {t:'مثال: طية واحدة',icon:'1️⃣',c:'#10b981',html:workedEx((()=>{let q;do{q=genFold(1);}while(q.sub!=='one');return q;})())},
+ {t:'مثال: طيتان',icon:'2️⃣',c:'#f59e0b',html:workedEx((()=>{let q;do{q=genFold(3);}while(q.sub!=='two');return q;})())+box('tip','💡 عدّ الثقوب','طية = ضعف الثقوب. طيتان = أربعة أضعاف عدد الثقوب (إن لم يكن الثقب على خط الطي).')},
+ {t:'الطي القطري',icon:'◢',c:'#8b5cf6',html:`<p>عند الطي على القطر يعمل القطر كمرآة مائلة: الثقب يقابله ثقب <b>على الجهة الأخرى من القطر</b> وعلى البعد نفسه منه.</p>${workedEx((()=>{let q;do{q=genFold(2);}while(q.sub!=='diag');return q;})())}`},
+ {t:'فخاخ',icon:'⚠️',c:'#ef4444',html:box('trap','فتح الطيات بنفس الترتيب','الخطأ الأشهر! افتح بالعكس: آخر طية أولاً.')+box('trap','نسيان نصف الثقوب','بعد كل فتح يتضاعف عدد الثقوب. عدّ ثقوبك قبل الاختيار.')+box('trap','انعكاس بمحور خاطئ','الثقب ينعكس حول <b>خط الطي نفسه</b> لا حول مركز الورقة.')}
+],
+matrix:()=>[
+ {t:'ما هي المصفوفة الشكلية؟',icon:'🔳',c:'#4f6ef7',html:`<p>جدول 3×3 فيه 8 خلايا مرسومة وخلية ناقصة. القواعد تعمل على <b>الصفوف</b> أو <b>الأعمدة</b> أو <b>الاثنين</b>.</p>${workedEx(genMatrix(1))}`},
+ {t:'اقرأ الخصائص واحدة واحدة',icon:'🔍',c:'#10b981',html:`<p>كل خلية لها عدة خصائص: <b>الشكل</b> (دائرة/مربع/مثلث)، <b>التظليل</b> (فارغ/رمادي/ممتلئ)، <b>العدد</b> (1/2/3). حلّل كل خاصية بمعزل عن الباقي.</p>${steps(['ركّز على الشكل فقط: ما القاعدة؟','ثم التظليل فقط','ثم العدد فقط','اجمع النتائج وابحث عن الخيار المطابق'])}`},
+ {t:'أنواع القواعد',icon:'🧬',c:'#f59e0b',html:`<div class="mats"><div>${miniMat(()=>0)}<p><b>ثابتة</b><br>لا تتغير</p></div><div>${miniMat(r=>r)}<p><b>صفّية</b><br>تتغير من صف لصف</p></div><div>${miniMat((r,c)=>c)}<p><b>عمودية</b><br>تتغير عبر الصف</p></div><div>${miniMat((r,c)=>r+c)}<p><b>لاتينية</b><br>كل نوع مرة في كل صف وعمود</p></div></div>`},
+ {t:'مثال متقدّم',icon:'🚀',c:'#8b5cf6',html:workedEx(genMatrix(3))},
+ {t:'فخاخ واستراتيجية',icon:'⚠️',c:'#ef4444',html:box('rule','⚡ الحذف السريع','انظر في الخيارات: أي خيار يخالف خاصية واحدة أكيدة يسقط. غالباً يبقى خيار واحد قبل أن تحلل كل شيء.')+box('trap','فخ الخاصية المتسللة','قد تتغير خاصية لا تتوقعها (مثل العدد). لا تكتفِ بالشكل والتظليل.')+box('trap','فخ الصف فقط','بعض القواعد في الأعمدة وليس الصفوف؛ اختبر الاتجاهين.')}
+],
+net:()=>{const reps=[];const seen=new Set();NETS.forEach(c=>{const k=canon(c);if(!seen.has(k)){seen.add(k);reps.push(c);}});const good=R.pick(NETS);return[
+ {t:'ما هي شبكة المكعب؟',icon:'📦',c:'#4f6ef7',html:`<p>الشبكة 6 مربعات متصلة، تُطوى لتصنع مكعباً. في الرسم أوجه <b>متقابلة بنفس اللون</b>:</p>${fig(colored(good),'كل لون يظهر مرتين: هما وجهان متقابلان')}${box('rule','✅ شرط الصحة','عند الطي لا يقع وجهان فوق بعضهما. إذا تكرر وجه واحد (تراكب) فالشبكة <b>خاطئة</b>.')}`},
+ {t:'الشبكات الإحدى عشرة',icon:'🧩',c:'#10b981',html:`<p>يوجد بالضبط <b>11 شكلاً</b> مختلفاً لشبكة المكعب (مع إمكان تدويرها وقلبها):</p><div class="gal">${reps.map(c=>netSvg(c,{size:15,box:5,noFrame:true,cls:'gal-i'})).join('')}</div>`},
+ {t:'قواعد سريعة',icon:'⚡',c:'#f59e0b',html:box('rule','1) صف من 4','أي صف من 4 مربعات مع مربع فوقه ومربع تحته (بأي موضع) = <b>شبكة صحيحة</b> دائماً.')+box('trap','2) ممنوع','مربعات 2×2 متجاورة = شبكة <b>خاطئة</b>. صف من 5 فأكثر = خاطئة.')+box('tip','3) حيلة الوجه المقابل','في خط مستقيم، الوجهان اللذان يفصل بينهما <b>وجه واحد</b> متقابلان (الأول والثالث، الثاني والرابع).')},
+ {t:'مثال: الوجه المقابل',icon:'🔤',c:'#8b5cf6',html:workedEx((()=>{let q;do{q=genNet(2);}while(q.sub!=='opp');return q;})())},
+ {t:'مثال: اختر الشبكة الصحيحة',icon:'✔️',c:'#ec4899',html:workedEx((()=>{let q;do{q=genNet(2);}while(q.sub!=='valid');return q;})())+box('trap','⚠️ فخ','الشبكات الخاطئة تكون قريبة جداً من الصحيحة (مربع واحد في غير مكانه). تتبع الطي بعناية.')}
+];}
+};
+
+/* ===== الوحدة الرابعة: المرونة العقلية ===== */
+const AL=['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+const NAMES=['سعد','فيصل','نايف','ماجد','خالد','بدر','تركي','سلمان','فهد','عمر','ياسر','هاني'];
+function alphaFig(){ // الأبجدية الهجائية: الأول جهة اليمين
+  const cw=42,ch=50,W=7*cw+12,H=4*ch+10;let s='';
+  AL.forEach((l,i)=>{const r=Math.floor(i/7),c=i%7,x=W-6-(c+1)*cw,y=5+r*ch;
+    s+=rect(x+1,y+1,cw-3,ch-3,{rx:8,fill:'#eef2ff',stroke:'#c7d2fe'})+text(x+cw/2,y+17,l,{'font-size':20,'font-weight':800,fill:COL.ink})+text(x+cw/2,y+37,i+1,{'font-size':14,'font-weight':700,fill:COL.purple});});
+  return SVG(W,H,s,'alpha');
+}
+const letOpts=(ans,c)=>{const o=[ans];for(const x of c){if(o.length<4&&!o.includes(x))o.push(x);}let k=1;while(o.length<4){const x=AL[(AL.indexOf(ans)+k*(k%2?1:-1)*Math.ceil(k/2)+56)%28];if(!o.includes(x))o.push(x);k++;}return o;};
+const letStr=a=>a.map(i=>AL[i]).join(' ');
+/* ---- 1) القاعدة المتغيّرة ---- */
+const RULE={
+ cyc(d){let cy;do{cy=Array.from({length:3},()=>R.int(d===2?1:-3,d===2?5:6)).filter(x=>x!==0);}while(cy.length<3||(cy[0]===cy[1]&&cy[1]===cy[2]));
+  const s=R.int(d===2?3:12,d===2?15:25),t=[s];for(let i=0;i<6;i++)t.push(t[i]+cy[i%3]);const h=R.pick([5,6]);
+  return{sub:'cyc',terms:t,hide:h,labels:t.slice(1).map((_,i)=>sg(cy[i%3])),rule:`الفروق تتكرر في <b>دورة من ثلاثة</b>: ${ltr(cy.map(sg).join('، '))} ثم تعود من البداية. لا تتوقع فرقاً ثابتاً!`,hints:[t[h-1]+cy[(h)%3],t[h-1]+cy[(h+1)%3],t[h-1]+cy[(h-1)%3],t[h-1]+1]};},
+ ops(){const m=R.pick([2,3]),a=R.int(1,5),b=R.int(1,3),ops=[{l:'×'+m,f:x=>x*m},{l:'+'+a,f:x=>x+a},{l:'−'+b,f:x=>x-b}],s=R.int(2,5),t=[s];for(let i=0;i<6;i++)t.push(ops[i%3].f(t[i]));const h=6;
+  return{sub:'ops',terms:t,hide:h,labels:t.slice(1).map((_,i)=>ops[i%3].l),rule:`ثلاث عمليات تتكرر بالترتيب: ${ltr(ops.map(o=>o.l).join('، '))}، ثم نعيد الدورة.`,hints:[t[h-1]+a,t[h-1]*m,t[h-1]-b,t[h-1]+m]};}
+};
+function ruleNum(d){const o=RULE[d===3&&R.chance(.5)?'ops':'cyc'](d),ans=o.terms[o.hide];
+  return mkQ({lesson:'rule',sub:o.sub,diff:d,text:'ما العدد الذي يجب أن يحل محل علامة الاستفهام؟ (القاعدة ليست عملية واحدة ثابتة)',fig:seqFig(o.terms.map((v,i)=>i===o.hide?'?':v)),opts:numOpts(ans,o.hints),exp:`${o.rule}<br>إذن العدد المطلوب = <b>${ltr(ans)}</b>.`,expFig:seqFig(o.terms,{labels:o.labels}),hint:'اكتب الفروق أو العمليات بين الحدود، وابحث عن نمط يتكرر كل عدة خطوات.'});}
+function ruleLet(d){
+  const mixed=R.chance(.55);
+  if(mixed){const p=R.int(0,10),q=R.int(1,3),n0=R.int(2,9),r=d===3?R.pick([3,4,5]):R.int(2,4),geo=d===3&&R.chance(.4),terms=[],cols=[];
+    const lv=i=>AL[(p+q*i)%28],nv=i=>geo?n0*2**i:n0+r*i;
+    for(let i=0;i<3;i++){terms.push(lv(i));cols.push('#dbe4ff');terms.push(nv(i));cols.push('#ffe7c2');}
+    const h=R.pick([4,5]),ans=terms[h],shown=terms.map((v,i)=>i===h?'?':v);
+    const opts=h===4?letOpts(ans,R.shuffle([AL[(p+q*2+1)%28],AL[(p+q*2-1+28)%28],AL[(p+q*3)%28],AL[(p+q*2+q+1)%28]])):numOpts(ans,[ans+1,ans-1,geo?ans+n0:ans+r+1,ans*2]).map(v=>ltr(v));
+    return mkQ({lesson:'rule',sub:'letnum',diff:d,text:'متتالية تتناوب فيها الحروف والأعداد، وكل نوع له قاعدته الخاصة. ما الحد الناقص؟',fig:seqFig(shown,{colors:cols}),opts,
+      exp:`نفصل المتتالية إلى <b>متتاليتين</b>: الحروف (الزرقاء) تتقدم ${ltr(q)} في ترتيب الأبجدية في كل مرة، والأعداد (البرتقالية) ${geo?'تتضاعف':'تزيد '+ltr(r)} في كل مرة. الحد الناقص: <b>${ltr(ans)}</b>.`,expFig:seqFig(terms,{colors:cols}),hint:'انظر إلى الحروف وحدها ثم الأعداد وحدها، وارجع إلى ترتيب الأبجدية.',figExtra:alphaFig()});}
+  const p=R.int(0,6),cy=R.pick([[1,2],[2,1],[1,3],[3,1]]),idx=[p];for(let i=0;i<6;i++)idx.push(idx[i]+cy[i%2]);const h=R.pick([5,6]),ans=AL[idx[h]%28];
+  const terms=idx.map(i=>AL[i%28]),opts=letOpts(ans,R.shuffle([AL[(idx[h]+1)%28],AL[(idx[h]-1+28)%28],AL[(idx[h]+2)%28],AL[(idx[h-1]+cy[0])%28]]));
+  return mkQ({lesson:'rule',sub:'letcyc',diff:d,text:'ما الحرف الناقص في المتتالية؟ (الأبجدية: أ ب ت ث ج ح خ د …)',fig:seqFig(terms.map((v,i)=>i===h?'?':v)),opts,exp:`نعدّ عدد المواضع بين كل حرفين في الأبجدية: ${ltr(idx.slice(1).map((v,i)=>v-idx[i]).join('، '))}، أي يتناوب القفز بين ${ltr(cy[0])} و${ltr(cy[1])}. الحرف الناقص: <b>${ans}</b>.`,expFig:seqFig(terms,{labels:idx.slice(1).map((v,i)=>'+'+(v-idx[i]))}),hint:'عُدّ المسافات بين الحروف على شريط الأبجدية.'});
+}
+const genRule=d=>d===1?ruleNum(2):R.chance(.6)?ruleNum(d):ruleLet(d);
+/* ---- 2) الدخيل ---- */
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
+const isSq=n=>Number.isInteger(Math.sqrt(n));
+const dsum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+const PRED=[{n:'عدد زوجي',f:x=>x%2===0,l:1},{n:'من مضاعفات 3',f:x=>x%3===0,l:1},{n:'من مضاعفات 5',f:x=>x%5===0,l:1},{n:'عدد مكوّن من رقم واحد',f:x=>x<10,l:1},{n:'عدد أولي',f:isPrime,l:2},{n:'مربع كامل',f:isSq,l:2},{n:'مجموع رقميه عدد زوجي',f:x=>dsum(x)%2===0,l:3},{n:'من مضاعفات 7',f:x=>x%7===0,l:3}];
+function oddNum(d){
+  for(let t=0;t<5000;t++){
+    const ps=PRED.filter(p=>p.l<=d),P=R.pick(ps.filter(p=>p.l>=Math.max(1,d-1))),set=new Set();while(set.size<4)set.add(R.int(2,d===1?30:64));const nums=[...set];
+    const cnt=P.f?nums.filter(P.f).length:0;if(cnt!==1&&cnt!==3)continue;
+    if(PRED.some(q=>q!==P&&[1,3].includes(nums.filter(q.f).length)))continue;
+    const odd=cnt===1?nums.find(P.f):nums.find(x=>!P.f(x));
+    return mkQ({lesson:'odd',sub:'oddnum',diff:d,text:'أي الأعداد التالية يختلف عن بقية الأعداد في خاصية تجمع الثلاثة الآخرين؟',opts:[ltr(odd),...nums.filter(x=>x!==odd).map(x=>ltr(x))],
+      exp:`الخاصية المشتركة: «${P.n}». ${cnt===3?`ثلاثة أعداد (${ltr(nums.filter(P.f).join('، '))}) تحققها`:`عدد واحد فقط (${ltr(odd)}) يحققها`}، فالمختلف هو <b>${ltr(odd)}</b>.`,hint:'جرّب خصائص مختلفة: زوجي/فردي، مضاعفات، أولي، مربع كامل، مجموع الأرقام…'});}
+  return oddNum(Math.max(1,d-1));
+}
+function glyphBox(ce,hl){return rect(3,3,80,80,{rx:12,fill:'#f8fafc',stroke:hl?COL.red:'#cbd5e1','stroke-width':hl?4:1.5})+glyph(ce.sh,ce.fi,ce.cn,43,43,1.05);}
+function oddShape(d){
+  const attrs=['sh','fi','cn'];
+  for(let t=0;t<2000;t++){
+    const A=R.pick(d===1?['sh','fi']:attrs),v=R.int(0,2),w=(v+R.int(1,2))%3,items=[0,1,2,3].map(()=>({})),oi=R.int(0,3);
+    let okAll=true;
+    attrs.forEach(a=>{
+      if(a===A){items.forEach((it,i)=>it[a]=i===oi?w:v);}
+      else if(d===1){const c=R.int(0,2);items.forEach(it=>it[a]=c);}
+      else{const vals=items.map(()=>R.int(0,2)),c={};vals.forEach(x=>c[x]=(c[x]||0)+1);if(Object.values(c).includes(3)){okAll=false;}items.forEach((it,i)=>it[a]=vals[i]);}
+    });
+    if(!okAll)continue;
+    const ces=items.map(it=>({sh:it.sh,fi:it.fi,cn:it.cn+1})),keys=new Set(ces.map(c=>JSON.stringify(c)));if(keys.size<4)continue;
+    const nm={sh:'الشكل',fi:'التظليل',cn:'العدد'}[A],order=[oi,...[0,1,2,3].filter(i=>i!==oi)];
+    const mk=ce=>SVG(86,86,glyphBox(ce,false),'osv');
+    const row=SVG(4*92,92,ces.map((c,i)=>`<g transform="translate(${(3-i)*92},0)">${glyphBox(c,i===oi)}</g>`).join(''),'row4');
+    return mkQ({lesson:'odd',sub:'oddshape',diff:d,kind:'fig',text:'ثلاثة من الأشكال تشترك في خاصية واحدة ويختلف عنها شكل رابع. أيها الشكل المختلف؟',opts:order.map(i=>mk(ces[i])),
+      exp:`الخاصية الحاسمة هي «<b>${nm}</b>»: ثلاثة أشكال تتفق فيها، والشكل المحاط بالأحمر يختلف. أما الخصائص الأخرى فتتنوع بين الأشكال الأربعة فلا تصلح معياراً.`,expFig:row,hint:'افحص الخصائص واحدة واحدة: الشكل، التظليل، العدد. أي خاصية تقسم الأشكال إلى 3 مقابل 1؟'});}
+  return oddNum(d);
+}
+const genOdd=d=>d===1?R.pick([()=>oddNum(1),()=>oddShape(1)])():R.chance(.5)?oddNum(d):oddShape(d);
+/* ---- 3) الشيفرات ---- */
+function genCode(d){
+  const t=R.pick(d===1?['val','between','val']:d===2?['val','shift','between','val2']:['shift','shift','dec','val2']);
+  const idxs=()=>R.shuffle([...Array(28).keys()]);
+  if(t==='val'){const w=idxs().slice(0,3),ans=w.reduce((a,i)=>a+i+1,0);
+    return numQ({lesson:'code',sub:'val',diff:d,text:`قيمة كل حرف هي ترتيبه في الأبجدية (أ = 1، ب = 2، ت = 3 …). ما مجموع قيم الحروف: ${ltr(letStr(w))} ؟`,fig:alphaFig(),ans,hints:[ans+1,ans-1,ans-3,w.reduce((a,i)=>a+i,0)],
+      exp:`نكتب قيمة كل حرف من الشريط: ${ltr(w.map(i=>AL[i]+' = '+(i+1)).join('، '))}. المجموع = ${ltr(w.map(i=>i+1).join(' + ')+' = <b>'+ans+'</b>')}.`,hint:'عُدّ ترتيب كل حرف من بداية الأبجدية (أ = 1).'});}
+  if(t==='between'){const a=R.int(0,10),b=R.int(a+4,27),ans=b-a-1;
+    return numQ({lesson:'code',sub:'between',diff:d,text:`كم حرفاً يقع <b>بين</b> الحرفين «${AL[a]}» و«${AL[b]}» في ترتيب الأبجدية (دون احتسابهما)؟`,fig:alphaFig(),ans,hints:[ans+1,ans+2,ans-1,b-a],exp:`ترتيب «${AL[a]}» ${ltr(a+1)} وترتيب «${AL[b]}» ${ltr(b+1)}. الحروف بينهما = ${ltr((b+1)+' − '+(a+1)+' − 1 = <b>'+ans+'</b>')}.`,hint:'اطرح الترتيبين ثم انقص 1 لأننا لا نحسب الحرفين نفسيهما.'});}
+  if(t==='val2'){const a=R.int(1,10),b=R.int(1,14),s=a+b;
+    return mkQ({lesson:'code',sub:'val',diff:d,text:`قيمة كل حرف هي ترتيبه في الأبجدية. أي حرف قيمته تساوي <b>مجموع</b> قيمتي «${AL[a-1]}» و«${AL[b-1]}»؟`,fig:alphaFig(),opts:[AL[s-1],...R.shuffle([AL[s],AL[s-2]||AL[s+2],AL[(s+3)%28],AL[(s+5)%28]].filter(x=>x!==AL[s-1])).slice(0,3)],
+      exp:`${ltr(a+' + '+b+' = '+s)}، والحرف الذي ترتيبه ${ltr(s)} هو «<b>${AL[s-1]}</b>».`,hint:'اجمع قيمتي الحرفين ثم ابحث عن الحرف صاحب هذا الترتيب.'});}
+  const k=R.int(1,4)*R.pick([1,-1]),enc=w=>w.map(i=>(i+k+28)%28),w1=idxs().slice(0,3),w2=idxs().slice(0,3),c1=enc(w1),c2=enc(w2);
+  const dirTxt=k>0?`إلى الأمام ${Math.abs(k)}`:`إلى الخلف ${Math.abs(k)}`;
+  if(t==='shift'){const ans=letStr(c2),dist=[letStr(w2.map(i=>(i+k+(k>0?1:-1)+28)%28)),letStr(w2.map(i=>(i-k+28)%28)),letStr(c2.slice().reverse()),letStr(w2.map(i=>(i+k+(k>0?-1:1)+28)%28))].filter(x=>x!==ans);
+    return mkQ({lesson:'code',sub:'shift',diff:d,text:`في شيفرة معيّنة تُشفَّر الكلمة ${ltr(letStr(w1))} إلى ${ltr(letStr(c1))}. بالقاعدة نفسها، كيف تُشفَّر ${ltr(letStr(w2))} ؟`,fig:alphaFig(),opts:[ltr(ans),...[...new Set(dist)].slice(0,3).map(ltr)],
+      exp:`نقارن الحرف الأول: ${ltr(AL[w1[0]]+' ← '+AL[c1[0]])} أي أن كل حرف يتحرك <b>${dirTxt}</b> مواضع في الأبجدية. نطبقها على ${ltr(letStr(w2))} فنحصل على <b>${ltr(ans)}</b>.`,hint:'اعرف كم موضعاً وفي أي اتجاه تحرّك الحرف الأول، ثم طبّقه على الباقي.'});}
+  const ans=letStr(w2),dist=[letStr(c2),letStr(w2.map(i=>(i-k+28+(k>0?1:-1))%28)),letStr(w2.slice().reverse()),letStr(w2.map(i=>(i-2*k+28)%28))].filter(x=>x!==ans);
+  return mkQ({lesson:'code',sub:'dec',diff:d,text:`في شيفرة معيّنة تُشفَّر الكلمة ${ltr(letStr(w1))} إلى ${ltr(letStr(c1))}. ما الكلمة الأصلية التي شُفّرت إلى ${ltr(letStr(c2))} ؟`,fig:alphaFig(),opts:[ltr(ans),...[...new Set(dist)].slice(0,3).map(ltr)],
+    exp:`التشفير يحرّك كل حرف <b>${dirTxt}</b>، ولفك التشفير نتحرك <b>بالاتجاه المعاكس</b> بالمقدار نفسه. الكلمة الأصلية: <b>${ltr(ans)}</b>.`,hint:'فكّ التشفير = الحركة بالاتجاه المعاكس.'});
+}
+/* ---- 4) أعواد الثقاب ---- */
+const SEG7={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
+const SEGMAP={};Object.entries(SEG7).forEach(([d,s])=>SEGMAP[s]=+d);
+const norm7=a=>[...a].sort().join('');
+const SYMNAME=['العدد الأول','العلامة','العدد الثاني','الناتج'];
+const eqOf=st=>{const a=SEGMAP[norm7(st[0])],o=norm7(st[1])==='h'?'−':norm7(st[1])==='hv'?'+':null,b=SEGMAP[norm7(st[2])],c=SEGMAP[norm7(st[3])];return[a,o,b,c];};
+const symOk=(i,set)=>i===1?['h','hv'].includes(norm7(set)):SEGMAP[norm7(set)]!==undefined;
+const eqTrue=st=>{const [a,o,b,c]=eqOf(st);return a!==undefined&&b!==undefined&&c!==undefined&&o&&(o==='+'?a+b===c:a-b===c);};
+const eqText=st=>{const [a,o,b,c]=eqOf(st);return `${a} ${o} ${b} = ${c}`;};
+function stateOf(a,o,b,c){return[SEG7[a],o==='+'?'hv':'h',SEG7[b],SEG7[c]];}
+function moves(st){
+  const out=[],U=i=>i===1?'hv':'abcdefg';
+  for(let i=0;i<4;i++)for(const s of st[i]){
+    for(let j=0;j<4;j++)for(const t of U(j)){
+      if(i===j&&t===s)continue;
+      const ns=st.map(x=>x);const ri=[...st[i]].filter(c=>c!==s).join('');ns[i]=ri;
+      if(ns[j].includes(t)&&!(i===j))continue;
+      const base=ns[j];if(i===j){if(ri.includes(t))continue;ns[j]=ri+t;}else ns[j]=base+t;
+      if(![0,1,2,3].every(k=>symOk(k,ns[k])))continue;
+      out.push({st:ns.map(norm7),i,s,j,t});
+    }}
+  const seen=new Set();return out.filter(m=>{const k=m.st.join('|');if(seen.has(k)||k===st.map(norm7).join('|'))return false;seen.add(k);return true;});
+}
+function stickFig(st,mark){
+  const SW=64,W=4*SW+SW*.7+24,H=130,ox=i=>W-12-(i+1)*SW+(i>=3?-SW*.7+SW:0);
+  // مواضع من اليمين: العدد الأول، العلامة، العدد الثاني، (=)، الناتج
+  const pos=[W-12-SW,W-12-2*SW,W-12-3*SW,0,0];pos[3]=W-12-4*SW;/*=*/pos[4]=W-12-5*SW+0;
+  const slotX=[pos[0],pos[1],pos[2],W-12-5*SW];const eqX=W-12-4*SW;
+  const G={a:[8,0,40,8],b:[48,6,8,40],c:[48,54,8,40],d:[8,92,40,8],e:[0,54,8,40],f:[0,6,8,40],g:[8,46,40,8],h:[8,46,40,8],v:[24,26,8,40]};
+  const stick=(x,y,k,o={})=>{const [a,b,c,d]=G[k],hor=c>d;return rect(x+a,y+b,c,d,Object.assign({rx:4,fill:'#e2a95a',stroke:'#8a5a1f','stroke-width':1.5},o))+circ(hor?x+a+5:x+a+4,hor?y+b+4:y+b+5,3.4,{fill:'#e11d48'});};
+  let g='';const y0=14;
+  [0,1,2,3].forEach(i=>{const x=slotX[i];for(const k of st[i])g+=stick(x,y0,k,mark&&mark.i===i&&mark.s===k?{fill:'#fecaca',stroke:COL.red,'stroke-dasharray':'4 3'}:{});
+    if(mark&&mark.j===i){const [a,b,c,d]=G[mark.t];g+=rect(x+a-2,y0+b-2,c+4,d+4,{rx:5,fill:'none',stroke:COL.green,'stroke-width':3,'stroke-dasharray':'5 3'});}});
+  g+=rect(eqX+8,y0+34,40,8,{rx:4,fill:'#c9ad82',stroke:'#8a5a1f','stroke-width':1.5})+rect(eqX+8,y0+58,40,8,{rx:4,fill:'#c9ad82',stroke:'#8a5a1f','stroke-width':1.5});
+  return SVG(W,H,g,'stick');
+}
+function genStick(d){
+  for(let t=0;t<3000;t++){
+    const a=R.int(0,9),b=R.int(0,9),op=R.pick(['+','−']),c=op==='+'?a+b:a-b;if(c<0||c>9)continue;
+    const good=stateOf(a,op,b,c),r1=moves(good).filter(m=>!eqTrue(m.st));if(!r1.length)continue;
+    const bad=R.pick(r1).st,r2=moves(bad),sol=r2.filter(m=>eqTrue(m.st));if(sol.length!==1)continue;
+    const S=sol[0],ans=eqText(S.st),falseNear=[...new Set(r2.filter(m=>!eqTrue(m.st)).map(m=>eqText(m.st)))];
+    const valid=[];for(let x=0;x<10;x++)for(let y=0;y<10;y++)for(const o of ['+','−']){const z=o==='+'?x+y:x-y;if(z>=0&&z<10)valid.push(eqText(stateOf(x,o,y,z)));}
+    const reach=new Set(r2.map(m=>eqText(m.st))),farValid=R.shuffle(valid.filter(v=>v!==ans&&!reach.has(v)&&v!==eqText(bad)));
+    const rnd=()=>{const x=R.int(0,9),y=R.int(0,9),z=R.int(0,9);return `${x} ${R.pick(['+','−'])} ${y} = ${z}`;};
+    let dist=[];
+    if(d===1){while(dist.length<3){const e=rnd(),[x,o,y,z]=e.split(' ').filter(v=>v!=='=');const ev=o==='+'?+x+ +y===+z:+x-+y===+z;if(!ev&&e!==ans&&!dist.includes(e)&&e!==eqText(bad))dist.push(e);}}
+    else if(d===2){dist=R.shuffle(falseNear).slice(0,2).concat(farValid.slice(0,3)).slice(0,3);while(dist.length<3){const e=rnd();if(!dist.includes(e)&&e!==ans)dist.push(e);}}
+    else{dist=farValid.slice(0,2).concat(R.shuffle(falseNear).slice(0,3)).slice(0,3);while(dist.length<3){const e=rnd();if(!dist.includes(e)&&e!==ans)dist.push(e);}}
+    if(new Set([ans,...dist]).size<4)continue;
+    const mv=`ننقل عوداً من <b>${SYMNAME[S.i]}</b> ${S.i===S.j?'إلى موضع آخر فيه':`إلى <b>${SYMNAME[S.j]}</b>`} (العود الأحمر يُرفع، والإطار الأخضر هو مكانه الجديد).`;
+    return mkQ({lesson:'stick',sub:S.i===S.j?'inside':(S.i===1||S.j===1)?'op':'between',diff:d,text:'المعادلة في الرسم <b>خاطئة</b>. بنقل <b>عود ثقاب واحد فقط</b> (دون إضافة أو حذف) تصبح صحيحة. أي الخيارات هي المعادلة الصحيحة الناتجة؟ (الأعداد من رقم واحد، وتُقرأ المعادلة من اليمين لليسار)',fig:stickFig(bad),
+      opts:[ltr(ans),...dist.map(ltr)],exp:`المعادلة الحالية: ${ltr(eqText(bad))} وهي خاطئة. ${mv} فتصبح ${ltr('<b>'+ans+'</b>')} ✔.`,expFig:stickFig(bad,S),hint:'جرّب تحويل علامة (+ إلى − أو العكس)، أو تغيير رقم إلى رقم يشبهه بإضافة/نزع عود.'});
+  }
+  return genStick(1);
+}
+/* ---- 5) ألغاز الترتيب والاستنتاج ---- */
+const CMP=[{h:'أطول',l:'أقصر',w:'الطول'},{h:'أثقل',l:'أخف',w:'الوزن'},{h:'أسرع',l:'أبطأ',w:'السرعة'},{h:'أكبر سناً',l:'أصغر سناً',w:'العمر'}];
+function rankFig(names,w){
+  const bw=66,W=names.length*bw+16,H=150;let s='';
+  names.forEach((n,i)=>{const h=100-i*(70/(names.length-1)),x=W-8-(i+1)*bw;s+=rect(x+4,H-30-h,bw-8,h,{rx:8,fill:['#818cf8','#a5b4fc','#c7d2fe','#dbe4ff','#eef2ff'][Math.min(i,4)],stroke:COL.blue})+text(x+bw/2,H-30-h/2,i+1,{'font-size':20,'font-weight':800,fill:COL.ink})+text(x+bw/2,H-12,n,{'font-size':14,'font-weight':800,fill:COL.ink});});
+  return SVG(W,H,s,'rank');
+}
+function genOrder(d){
+  const n=d===3?5:4,names=R.shuffle(NAMES).slice(0,n),cm=R.pick(CMP);
+  const st=names.slice(0,-1).map((x,i)=>{const hi=x,lo=names[i+1];return d===1||R.chance(.5)?`${hi} ${cm.h} من ${lo}`:`${lo} ${cm.l} من ${hi}`;});
+  const stm=R.shuffle(st);
+  let qi,qtxt;
+  if(d===1){qi=R.pick([0,n-1]);qtxt=qi===0?`من هو ${cm.h} الجميع؟`:`من هو ${cm.l} الجميع؟`;}
+  else if(d===2){qi=R.pick([0,n-1,1,2]);qtxt=qi===0?`من هو ${cm.h} الجميع؟`:qi===n-1?`من هو ${cm.l} الجميع؟`:`من يأتي في المرتبة ${['','الثانية','الثالثة'][qi]} إذا رتّبنا من الأعلى (الأكثر ${cm.w}) إلى الأدنى؟`;}
+  else{qi=R.pick([1,2,3]);qtxt=`من يأتي في المرتبة ${['','الثانية','الثالثة','الرابعة'][qi]} إذا رتّبنا من الأعلى (الأكثر ${cm.w}) إلى الأدنى؟`;}
+  const ans=names[qi],others=R.shuffle(names.filter(x=>x!==ans)).slice(0,3);
+  return mkQ({lesson:'order',sub:d===3?'rank5':'rank4',diff:d,text:`${stm.join('، ')}. ${qtxt}`,opts:[ans,...others],exp:`نرتّب الجميع من الأعلى إلى الأدنى بربط العبارات معاً (السلسلة): ${ltr(names.join(' ← '))}. لذلك الجواب: <b>${ans}</b>. (لاحظ أن «${cm.l}» تعني عكس «${cm.h}»، فنقلب العبارة قبل الربط).`,expFig:rankFig(names,cm.w),hint:'حوّل كل العبارات إلى صيغة واحدة (الأعلى ثم الأدنى) ثم اربطها في سلسلة.'});
+}
+/* ---- 6) الرموز المتبدلة والعمل بالعكس ---- */
+const OPS={'+':{n:'الجمع',f:(a,b)=>a+b},'−':{n:'الطرح',f:(a,b)=>a-b},'×':{n:'الضرب',f:(a,b)=>a*b},'÷':{n:'القسمة',f:(a,b)=>a/b}};
+const SYMS=['★','◆','●','▲'],SCOL=[COL.orange,COL.blue,COL.green,COL.purple];
+function legendFig(map){ // map: [{sym,op}]
+  const cw=118,W=map.length*cw+10,H=64;let s='';
+  map.forEach((m,i)=>{const x=W-5-(i+1)*cw;s+=rect(x+3,5,cw-8,54,{rx:14,fill:'#f8fafc',stroke:'#cbd5e1','stroke-width':1.5})+text(x+cw-40,32,m.sym,{'font-size':28,fill:SCOL[SYMS.indexOf(m.sym)]})+text(x+cw-62,32,'=',{'font-size':20,'font-weight':800,fill:COL.gray})+text(x+38,32,OPS[m.op].n,{'font-size':16,'font-weight':800,fill:COL.ink});});
+  return SVG(W,H,s,'legend');
+}
+function genSwap(d){
+  const k=d===3?3:d===2?2:1,syms=R.shuffle(SYMS).slice(0,k),opsL=R.shuffle(Object.keys(OPS)).slice(0,k);
+  for(let t=0;t<3000;t++){
+    let v=R.int(2,12),expr=String(v),cur=v;const steps=[];let ok=true;
+    for(let i=0;i<k;i++){const op=opsL[i];let b=R.int(2,9);if(op==='÷'){const divs=[2,3,4,5,6].filter(x=>cur%x===0);if(!divs.length){ok=false;break;}b=R.pick(divs);}
+      const r=OPS[op].f(cur,b);if(!Number.isInteger(r)||r<0||r>150){ok=false;break;}
+      steps.push(`${cur} ${syms[i]} ${b} = ${cur} ${op} ${b} = ${r}`);expr=`(${expr} ${syms[i]} ${b})`;cur=r;}
+    if(!ok)continue;
+    const exprShow=k>1?expr.slice(1,-1):expr;
+    const map=syms.map((s,i)=>({sym:s,op:opsL[i]}));
+    return numQ({lesson:'swap',sub:'swap',diff:d,text:`في هذه المسألة يُستعمل كل رمز بمعنى مختلف عمّا تعرف (انظر الجدول). ما قيمة: ${ltr(exprShow)} ؟ (نحسب من الداخل إلى الخارج)`,fig:legendFig(map),ans:cur,hints:[cur+1,cur-1,cur+2,Math.abs(cur-3)],
+      exp:`نترجم كل رمز إلى معناه الحقيقي ثم نحسب خطوة بخطوة:<br>${steps.map(s=>ltr(s)).join('<br>')}<br>الناتج النهائي: <b>${ltr(cur)}</b>.`,hint:'ترجم كل رمز إلى عملية حسابية قبل أن تبدأ الحساب.'});
+  }
+  return genSwap(1);
+}
+function opChain(items,rev){ // سلسلة من اليمين لليسار (أو عكسها للحل)
+  const bw=84,gap=34,n=items.length,W=n*bw+(n-1)*gap+10;let s='';
+  items.forEach((it,i)=>{const x=rev?5+i*(bw+gap):W-5-(i+1)*bw-i*gap,q=it==='؟';
+    s+=rect(x,8,bw,46,{rx:12,fill:q?'#fff3dc':/^[×÷+−]/.test(it)?'#eef2ff':'#ecfdf5',stroke:q?COL.orange:'#c7d2fe','stroke-width':q?3:1.5,'stroke-dasharray':q?'6 4':'0'})+text(x+bw/2,32,it,{'font-size':21,'font-weight':800,fill:q?COL.orange:COL.ink});
+    if(i<n-1){const ax=rev?x+bw+gap/2:x-gap/2;s+=line(ax-(rev?10:-10),31,ax+(rev?10:-10),31,{stroke:COL.gray,'stroke-width':3,'stroke-linecap':'round'})+arrowTip(ax+(rev?12:-12),31,rev?0:Math.PI,9,COL.gray);}});
+  return SVG(W,62,s,'chain');
+}
+function genBack(d){
+  const k=d===1?2:d===2?2:3;
+  for(let t=0;t<2000;t++){
+    const x=R.int(2,20),ops=[];let cur=x,ok=true;
+    for(let i=0;i<k;i++){const kind=R.pick(d===3?['×','+','−','÷','×']:['×','+','−']);let b=R.int(2,7);
+      if(kind==='÷'){const dv=[2,3,4,5].filter(q=>cur%q===0);if(!dv.length){ok=false;break;}b=R.pick(dv);}
+      const nx=kind==='×'?cur*b:kind==='+'?cur+b:kind==='−'?cur-b:cur/b;if(nx<1||nx>150||!Number.isInteger(nx)){ok=false;break;}
+      ops.push({kind,b});cur=nx;}
+    if(!ok||ops.every(o=>o.kind==='+')||ops.length<k)continue;
+    const who=R.pick(NAMES),words=ops.map(o=>({'×':`ضربه في ${o.b}`,'+':`أضاف إليه ${o.b}`,'−':`طرح منه ${o.b}`,'÷':`قسمه على ${o.b}`}[o.kind]));
+    const inv=ops.slice().reverse(),back=[];let c=cur;inv.forEach(o=>{const p=o.kind==='×'?c/o.b:o.kind==='+'?c-o.b:o.kind==='−'?c+o.b:c*o.b;back.push(`${c} ${({'×':'÷','+':'−','−':'+','÷':'×'})[o.kind]} ${o.b} = ${p}`);c=p;});
+    return numQ({lesson:'swap',sub:'back',diff:d,text:`فكّر ${who} في عدد، ثم ${words.join('، ثم ')}، فكان الناتج ${cur}. ما العدد الذي فكّر فيه؟`,fig:opChain(['؟',...ops.map(o=>o.kind+o.b),String(cur)]),ans:x,hints:[x+1,x-1,cur-ops[0].b,cur],
+      exp:`نعمل <b>بالعكس</b>: نبدأ من الناتج ${ltr(cur)} ونعكس كل عملية بترتيب معاكس (الجمع ↔ الطرح، الضرب ↔ القسمة):<br>${back.map(s=>ltr(s)).join('<br>')}<br>العدد الأصلي: <b>${ltr(x)}</b>.`,expFig:opChain([String(cur),...ops.slice().reverse().map(o=>({'×':'÷','+':'−','−':'+','÷':'×'})[o.kind]+o.b),String(x)],true),hint:'ابدأ من الناتج واعكس كل عملية بدءاً من الأخيرة.'});
+  }
+  return genBack(1);
+}
+const genSwapBack=d=>R.chance(.5)?genSwap(d):genBack(d);
+const FLEX_LESSONS=[
+ {id:'rule',n:1,title:'القاعدة المتغيّرة',icon:'🔀',blurb:'متتاليات لا تسير على عملية واحدة: دورات فروق، عمليات متناوبة، وحروف مع أعداد.',gen:genRule,subs:{cyc:'دورة الفروق',ops:'دورة العمليات',letnum:'حروف وأعداد',letcyc:'قفزات الحروف'}},
+ {id:'odd',n:2,title:'الدخيل والتصنيف',icon:'🎯',blurb:'اكتشف العنصر المختلف: أعداد بخصائص مخفية وأشكال بخصائص متعددة.',gen:genOdd,subs:{oddnum:'عدد دخيل',oddshape:'شكل دخيل'}},
+ {id:'code',n:3,title:'الشيفرات والحروف',icon:'🔐',blurb:'قيم الحروف، التشفير بالإزاحة، وفك الشيفرة على شريط الأبجدية.',gen:genCode,subs:{val:'قيم الحروف',between:'الحروف بين حرفين',shift:'تشفير بالإزاحة',dec:'فك التشفير'}},
+ {id:'stick',n:4,title:'أعواد الثقاب',icon:'🔥',blurb:'انقل عوداً واحداً لتصحيح معادلة: خروج من التفكير المألوف إلى حلول بديلة.',gen:genStick,subs:{op:'تغيير العلامة',between:'نقل بين رقمين',inside:'تعديل رقم واحد'}},
+ {id:'order',n:5,title:'ألغاز الترتيب والاستنتاج',icon:'📏',blurb:'من الأطول؟ من الثالث؟ اربط العبارات بسلسلة واحدة وقلب العبارات المعاكسة.',gen:genOrder,subs:{rank4:'ترتيب 4 أشخاص',rank5:'ترتيب 5 أشخاص'}},
+ {id:'swap',n:6,title:'الرموز المتبدلة والعمل بالعكس',icon:'🔁',blurb:'رموز بمعانٍ جديدة، وألغاز «فكّرت في عدد» تُحل بالرجوع من النهاية للبداية.',gen:genSwapBack,subs:{swap:'رموز بمعانٍ جديدة',back:'العمل بالعكس'}}
+];
+
+/* ===== شروح وحدة المرونة العقلية ===== */
+Object.assign(LEARN,{
+rule:()=>[
+ {t:'ما المرونة في المتتاليات؟',icon:'🔀',c:'#ec4899',html:`<p>في المتتاليات العادية تتكرر عملية واحدة. أما هنا فالقاعدة <b>تتبدّل</b> وتعود في دورة. إن جرّبتَ فرقاً ثابتاً ولم ينجح، فلا تُصرّ عليه: غيّر زاوية النظر.</p>${box('tip','🔑 أسئلة تفتح لك الباب','هل الفروق نفسها لها نمط؟ هل العمليات تتناوب؟ هل في المتتالية <b>متتاليتان</b> متداخلتان؟')}${fig(seqFig([3,5,4,7,9,8,11],{labels:['+2','−1','+3','+2','−1','+3']}),'الفروق تدور: +٢ ثم −١ ثم +٣ ثم تعود')}`},
+ {t:'ثلاث طرق للكشف',icon:'🧭',c:'#8b5cf6',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>العلامة</th><th>ماذا تفعل؟</th></tr><tr><td>الفروق غير ثابتة</td><td>اكتب الفروق واطلب نمطاً فيها (تتكرر كل ٢ أو ٣)</td></tr><tr><td>تتبدّل الزيادة والنقصان</td><td>ابحث عن عمليات متناوبة (×٢ ثم +٣ …)</td></tr><tr><td>حروف وأعداد معاً</td><td>افصلها إلى متتاليتين، لكلٍ قاعدتها</td></tr><tr><td>حروف فقط</td><td>عُدّ المسافات على شريط الأبجدية</td></tr></table></div>${box('rule','📏 شريط الأبجدية','أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي — ٢٨ حرفاً. اكتب أرقامها فوقها عند الحاجة.')}`},
+ {t:'مثال محلول: دورة الفروق',icon:'🔁',c:'#10b981',html:workedEx(ruleNum(2))},
+ {t:'مثال محلول: حروف وأعداد',icon:'🔤',c:'#f59e0b',html:workedEx(ruleLet(2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الفرقين الأولين','قد يتساوى أول فرقين مصادفة. تحقق من <b>ثلاثة فروق على الأقل</b> قبل أن تثق بالقاعدة.')+box('trap','فخ الحروف','لا تنسَ أن الأبجدية الهجائية ليست ترتيب «أبجد هوز». استعمل الشريط المرسوم.')}
+],
+odd:()=>[
+ {t:'ابحث عن الخاصية المخفية',icon:'🎯',c:'#ec4899',html:`<p>ثلاثة عناصر تشترك في خاصية، والرابع يخرج عنها. مهمتك اكتشاف <b>الخاصية</b> لا مجرد الشعور بأن أحدها غريب.</p>${box('tip','🧪 قائمة الفحص للأعداد','زوجي/فردي — من مضاعفات ٣ أو ٥ أو ٧ — أولي — مربع كامل — رقم واحد أم رقمان — مجموع الأرقام.')}${box('tip','🔷 قائمة الفحص للأشكال','الشكل نفسه — التظليل — العدد. جرّبها <b>واحدة واحدة</b>.')}`},
+ {t:'اختبار ٣ مقابل ١',icon:'⚖️',c:'#8b5cf6',html:`<p>الخاصية الصحيحة تقسّم العناصر إلى <b>٣ مقابل ١</b> بالضبط. إن قسّمتها ٢ مقابل ٢ فهي خاصية لا تصلح، جرّب غيرها.</p>${box('rule','مثال','الأعداد ٩ ، ١٥ ، ٢١ ، ٢٢: الخاصية «من مضاعفات ٣» تجمع ٩ و١٥ و٢١، فالدخيل ٢٢.')}`},
+ {t:'مثال محلول: عدد دخيل',icon:'🔢',c:'#10b981',html:workedEx(oddNum(2))},
+ {t:'مثال محلول: شكل دخيل',icon:'🔷',c:'#f59e0b',html:workedEx(oddShape(2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الخاصية الأولى','أول خاصية تخطر ببالك قد تقسّم العناصر ٢ مقابل ٢. لا تتوقف عندها.')+box('trap','فخ الشكل الغريب','الشكل الأغرب بصرياً قد لا يكون الدخيل: العبرة بالخاصية المشتركة.')}
+],
+code:()=>[
+ {t:'الحروف أعداد',icon:'🔐',c:'#ec4899',html:`<p>لكل حرف ترتيب في الأبجدية: أ = ١، ب = ٢ … ي = ٢٨. أسئلة الشيفرات تحوّل الحروف إلى أعداد أو تحرّكها على الشريط.</p>${fig(alphaFig(),'الشريط: الترتيب تحت كل حرف')}`},
+ {t:'التشفير بالإزاحة',icon:'➡️',c:'#8b5cf6',html:`<p>في شيفرة الإزاحة يتحرك كل حرف <b>العدد نفسه من المواضع</b> في الاتجاه نفسه. قارن الحرف الأول قبل التشفير وبعده لتعرف الإزاحة، ثم طبّقها.</p>${box('tip','فك الشيفرة','نتحرك بالاتجاه <b>المعاكس</b> بالمقدار نفسه.')}${box('rule','الحروف بين حرفين','ترتيب الأكبر − ترتيب الأصغر − ١.')}`},
+ {t:'مثال محلول: إزاحة',icon:'🔁',c:'#10b981',html:workedEx((()=>{let q;do{q=genCode(2);}while(q.sub!=='shift');return q;})())},
+ {t:'مثال محلول: قيم الحروف',icon:'➕',c:'#f59e0b',html:workedEx((()=>{let q;do{q=genCode(1);}while(q.sub!=='val');return q;})())},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ عدّ الحرفين','«بين حرفين» لا تشمل الحرفين نفسيهما، فاطرح ١.')+box('trap','فخ الاتجاه','تأكد هل الإزاحة للأمام (نحو ي) أم للخلف (نحو أ).')}
+],
+stick:()=>[
+ {t:'فكرة أعواد الثقاب',icon:'🔥',c:'#ec4899',html:`<p>المعادلة خاطئة، وعليك نقل <b>عود واحد فقط</b> لتصبح صحيحة. العود قد يتحول من رقم إلى آخر أو من علامة إلى أخرى. لا يُضاف ولا يُحذف عود.</p>${box('tip','تقرأ المعادلة من اليمين لليسار','العدد الأول ثم العلامة ثم العدد الثاني ثم الناتج.')}`},
+ {t:'كم عوداً في كل رقم؟',icon:'🔢',c:'#8b5cf6',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>الرقم</th><th>الأعواد</th><th>الرقم</th><th>الأعواد</th></tr><tr><td>٠</td><td>٦</td><td>٥</td><td>٥</td></tr><tr><td>١</td><td>٢</td><td>٦</td><td>٦</td></tr><tr><td>٢</td><td>٥</td><td>٧</td><td>٣</td></tr><tr><td>٣</td><td>٥</td><td>٨</td><td>٧</td></tr><tr><td>٤</td><td>٤</td><td>٩</td><td>٦</td></tr></table></div>${box('rule','تحويلات بنقل عود واحد داخل الرقم','٦ ↔ ٩ ↔ ٠ (نقل عود) و٢ ↔ ٣ و٣ ↔ ٥. ومع سحب عود: ٨ → ٦/٩/٠ ، ٩ → ٣/٥ ، ٧ ← ١.')}`},
+ {t:'مثال محلول',icon:'🧩',c:'#10b981',html:workedEx(genStick(1))},
+ {t:'مثال أصعب',icon:'🚀',c:'#f59e0b',html:workedEx(genStick(2))},
+ {t:'استراتيجية',icon:'🧠',c:'#ef4444',html:box('rule','١) غيّر العلامة','جرّب +‏ ← −‏ بنقل عود من/إلى العلامة.')+box('rule','٢) عدّل رقماً واحداً','حوّل رقماً بنقل عود داخله.')+box('rule','٣) انقل بين رقمين','خذ عوداً من رقم وأضفه إلى آخر.')}
+],
+order:()=>[
+ {t:'اربط العبارات بسلسلة',icon:'📏',c:'#ec4899',html:`<p>كل عبارة تعطيك حلقة صغيرة. اجمعها في <b>سلسلة واحدة</b> من الأعلى إلى الأدنى.</p>${fig(rankFig(['سعد','فهد','خالد','عمر'],'الطول'),'سعد أطول من فهد، فهد أطول من خالد، خالد أطول من عمر')}`},
+ {t:'اقلب العبارات المعاكسة',icon:'🔄',c:'#8b5cf6',html:box('rule','قاعدة القلب','«أ أقصر من ب» تعني «ب أطول من أ». اجعل كل العبارات بصيغة واحدة قبل الربط.')+box('tip','الترتيب من الأعلى','المرتبة الأولى هي الأكثر (الأطول/الأثقل/الأسرع)، والأخيرة الأقل.')},
+ {t:'مثال محلول',icon:'🧩',c:'#10b981',html:workedEx(genOrder(2))},
+ {t:'مثال بخمسة أشخاص',icon:'🚀',c:'#f59e0b',html:workedEx(genOrder(3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ «أكبر» و«أصغر»','تأكد من اتجاه السؤال: الأعلى أم الأدنى؟')+box('trap','فخ عدّ المرتبة','المرتبة الثانية من الأعلى ليست الثانية من الأدنى.')}
+],
+swap:()=>[
+ {t:'رموز بمعانٍ جديدة',icon:'🔁',c:'#ec4899',html:`<p>تُعطى رموز مثل ★ و◆ وكل رمز يعني عملية (جمع، طرح، ضرب، قسمة). <b>ترجمها أولاً</b> ثم احسب.</p>${fig(legendFig([{sym:'★',op:'×'},{sym:'◆',op:'−'}]),'مثال لجدول المعاني')}`},
+ {t:'العمل بالعكس',icon:'⏪',c:'#8b5cf6',html:`<p>«فكّر في عدد، ضربه في ٣ ثم أضاف ٤ فصار ١٩». لا تخمّن: ابدأ من الناتج واعكس كل عملية بترتيب معاكس.</p>${fig(opChain(['؟','×٣','+٤','١٩']),'السلسلة الأصلية')}${box('rule','العكس','+ ↔ − و × ↔ ÷. ونبدأ بآخر عملية.')}`},
+ {t:'مثال محلول: رموز',icon:'★',c:'#10b981',html:workedEx(genSwap(2))},
+ {t:'مثال محلول: بالعكس',icon:'⏪',c:'#f59e0b',html:workedEx(genBack(2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ ترتيب العكس','تبدأ بعكس <b>آخر</b> عملية لا أولها.')+box('trap','فخ الرمز','قد يعني الرمز في هذه المسألة عكس ما يعنيه في المسألة السابقة.')}
+]
+});
+
+/* ===== الوحدات ===== */
+const UNITS=[
+ {id:'math',title:'الاستدلال الرياضي والمكاني',icon:'📐',color:'#4f6ef7',grad:'linear-gradient(135deg,#4f6ef7,#8b5cf6)',ready:true,lessons:MATH_LESSONS,desc:'متتاليات، نسبة وتناسب، منطق عددي، تدوير، مكعبات، طي، مصفوفات، شبكات.'},
+ {id:'sci',title:'الاستدلال العلمي والميكانيكي',icon:'⚙️',color:'#10b981',grad:'linear-gradient(135deg,#10b981,#14b8a6)',ready:false,lessons:[],desc:'الروافع والبكرات والتروس، القوى والاتزان، الكهرباء البسيطة، تصميم التجارب وقراءة الرسوم.'},
+ {id:'lang',title:'الاستدلال اللغوي وفهم المقروء',icon:'📖',color:'#f59e0b',grad:'linear-gradient(135deg,#f59e0b,#ef4444)',ready:false,lessons:[],desc:'التناظر اللفظي، إكمال الجمل، الاستنتاج، الفكرة الرئيسة، ترتيب الجمل.'},
+ {id:'flex',title:'المرونة العقلية',icon:'🧩',color:'#ec4899',grad:'linear-gradient(135deg,#ec4899,#8b5cf6)',ready:true,lessons:FLEX_LESSONS,desc:'قواعد تتبدّل، الخروج من الحل المألوف، ألغاز منطقية، تعدّد الحلول.'}
+];
+const ALL_LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>Object.assign({unit:u},l)));
+const lessonOf=id=>ALL_LESSONS.find(l=>l.id===id);
+const unitOf=id=>UNITS.find(u=>u.id===id);
+const LVL_NAMES=['مستكشف','متدرب','محلّل','بارع','نابغة','خبير','عبقري','أسطورة'];
+/* ===== التخزين ===== */
+const LS_KEY='mawhiba-l2-ref-v1';
+const defDB=()=>({points:0,streak:0,lastDay:'',stats:{},errors:[],history:[],badges:{},learned:{},stars:{},fixed:0,rushBest:0,settings:{sound:true}});
+let MEM=null;
+function loadDB(){try{const s=localStorage.getItem(LS_KEY);if(s)return Object.assign(defDB(),JSON.parse(s));}catch(e){}return MEM||defDB();}
+let DB=loadDB();
+function save(){MEM=DB;try{localStorage.setItem(LS_KEY,JSON.stringify(DB));}catch(e){}}
+const dayKey=()=>new Date().toISOString().slice(0,10);
+/* ===== الصوت ===== */
+let AC=null;
+function initAudio(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
+function tone(f,t0,d,type='sine',v=.12){if(!DB.settings.sound||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const SFX={ok(){tone(660,0,.14);tone(880,.1,.22);},bad(){tone(220,0,.25,'sawtooth',.08);tone(165,.12,.3,'sawtooth',.07);},click(){tone(520,0,.05,'triangle',.06);},tick(){tone(900,0,.05,'square',.04);},
+  win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3,'triangle',.13));},level(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.25,'triangle',.12));},hint(){tone(700,0,.1,'sine',.08);tone(500,.08,.12,'sine',.08);}};
+/* ===== أدوات واجهة ===== */
+const $=s=>document.querySelector(s);
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const fmtT=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function toast(msg){const d=document.createElement('div');d.className='toast';d.innerHTML=msg;document.body.appendChild(d);setTimeout(()=>d.classList.add('show'),20);setTimeout(()=>{d.classList.remove('show');setTimeout(()=>d.remove(),400);},3200);}
+function confetti(){const c=['#4f6ef7','#ff9f1c','#10b981','#ec4899','#8b5cf6','#ef4444'];for(let i=0;i<48;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${Math.random()*100}vw;background:${R.pick(c)};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(e);setTimeout(()=>e.remove(),4000);}}
+const lvlOf=p=>Math.floor(Math.sqrt(p/60))+1;
+function lvlInfo(){const L=lvlOf(DB.points),lo=60*(L-1)**2,hi=60*L**2;return{L,name:LVL_NAMES[Math.min(L-1,LVL_NAMES.length-1)],pct:Math.round(100*(DB.points-lo)/(hi-lo)),next:hi-DB.points};}
+function addPoints(n){const b=lvlOf(DB.points);DB.points=Math.max(0,DB.points+n);const a=lvlOf(DB.points);if(a>b){SFX.level();setTimeout(()=>toast(`🎉 ترقّيت إلى المستوى ${a}: <b>${LVL_NAMES[Math.min(a-1,LVL_NAMES.length-1)]}</b>`),400);confetti();}}
+/* ===== الإحصاءات ===== */
+function stat(lid){return DB.stats[lid]||(DB.stats[lid]={a:0,c:0,t:0,d:{1:[0,0],2:[0,0],3:[0,0]},s:{},fw:0});}
+function record(q,ok,t){
+  const s=stat(q.lesson);s.a++;if(ok)s.c++;s.t+=t;const d=s.d[q.diff]||(s.d[q.diff]=[0,0]);d[0]++;if(ok)d[1]++;
+  const b=s.s[q.sub]||(s.s[q.sub]=[0,0]);b[0]++;if(ok)b[1]++;if(!ok&&t<6000)s.fw++;
+}
+function pushError(q){if(DB.errors.some(e=>e.uid===q.uid))return;DB.errors.unshift({uid:q.uid,lesson:q.lesson,ts:Date.now(),q});DB.errors=DB.errors.slice(0,80);}
+const subName=(lid,sub)=>(lessonOf(lid)&&lessonOf(lid).subs[sub])||sub;
+function totals(){let a=0,c=0,t=0,fw=0;Object.values(DB.stats).forEach(s=>{a+=s.a;c+=s.c;t+=s.t;fw+=s.fw;});return{a,c,t,fw};}
+function suggestions(){
+  const out=[],T=totals();
+  const L=ALL_LESSONS.filter(l=>l.unit.ready);
+  const never=L.filter(l=>!stat(l.id).a);
+  if(!T.a)return[{icon:'🚀',text:'ابدأ بقراءة شرح أول درس ثم حلّ 10 أسئلة. بعدها ستظهر لك هنا تحليلات مخصصة.',act:'go',v:'lesson',id:L[0].id,label:'ابدأ الدرس الأول'}];
+  L.filter(l=>stat(l.id).a>=5&&pct(stat(l.id).c,stat(l.id).a)<60).sort((x,y)=>pct(stat(x.id).c,stat(x.id).a)-pct(stat(y.id).c,stat(y.id).a)).slice(0,2).forEach(l=>out.push({icon:'🎯',text:`دقتك في «${l.title}» ${pct(stat(l.id).c,stat(l.id).a)}% فقط. أعد قراءة الشرح ثم تدرّب بمستوى سهل.`,act:'go',v:'lesson',id:l.id,label:'راجع الشرح'}));
+  const weak=[];L.forEach(l=>Object.entries(stat(l.id).s).forEach(([k,v])=>{if(v[0]>=4&&pct(v[1],v[0])<50)weak.push({l,k,p:pct(v[1],v[0])});}));
+  weak.sort((a,b)=>a.p-b.p).slice(0,2).forEach(w=>out.push({icon:'🔎',text:`نمط «${subName(w.l.id,w.k)}» في درس ${w.l.title} يحتاج مراجعة (${w.p}% صحيحاً).`,act:'setup',id:w.l.id,label:'تدرّب عليه'}));
+  L.filter(l=>{const s=stat(l.id);return s.a>=5&&pct(s.c,s.a)>=70&&s.t/s.a>50000;}).slice(0,1).forEach(l=>out.push({icon:'⏱️',text:`إجاباتك في «${l.title}» صحيحة لكنها بطيئة (متوسط ${Math.round(stat(l.id).t/stat(l.id).a/1000)} ثانية). جرّب سباق السرعة لتدريب الأداء.`,act:'rush',label:'سباق السرعة'}));
+  if(T.a>=10&&T.fw/T.a>.12)out.push({icon:'🐇',text:'لديك أخطاء كثيرة سببها السرعة (إجابة خاطئة في أقل من 6 ثوانٍ). اقرأ السؤال والخيارات كلها قبل الاختيار.'});
+  const d3=[0,0],d1=[0,0];Object.values(DB.stats).forEach(s=>{d3[0]+=s.d[3][0];d3[1]+=s.d[3][1];d1[0]+=s.d[1][0];d1[1]+=s.d[1][1];});
+  if(d1[0]>=8&&pct(d1[1],d1[0])>=85&&d3[0]<5)out.push({icon:'🧗',text:'أتقنتَ المستوى السهل! جرّب المستوى الصعب لرفع قدراتك.',act:'mixed',diff:3,label:'تحدٍّ صعب'});
+  if(never.length&&out.length<4)out.push({icon:'🧭',text:`لم تجرب بعد: ${never.slice(0,3).map(l=>l.title).join('، ')}.`,act:'go',v:'unit',id:never[0].unit.id,label:'افتح الدروس'});
+  if(DB.errors.length>=3&&out.length<4)out.push({icon:'📕',text:`في دفتر أخطائك ${DB.errors.length} سؤالاً. تصحيحها أسرع طريق للتحسن.`,act:'errors',label:'صحّح أخطاءك'});
+  if(!out.length)out.push({icon:'🏆',text:'أداؤك ممتاز! اختبر نفسك الآن بالاختبار التجريبي الكامل.',act:'mock',label:'اختبار تجريبي'});
+  return out.slice(0,4);
+}
+/* ===== الإنجازات ===== */
+const BADGES=[
+ {id:'first',icon:'🌱',t:'أول إجابة صحيحة',f:c=>c.totalC>=1},{id:'ten',icon:'🔟',t:'100 إجابة صحيحة',f:c=>c.totalC>=100},
+ {id:'s5',icon:'🔥',t:'سلسلة 5 إجابات متتالية',f:c=>c.best>=5},{id:'s10',icon:'⚡',t:'سلسلة 10 إجابات متتالية',f:c=>c.best>=10},
+ {id:'perfect',icon:'💯',t:'جلسة كاملة بلا أخطاء (8 أسئلة فأكثر)',f:c=>c.n>=8&&c.c===c.n},
+ {id:'learn',icon:'📚',t:'قرأت شرح كل الدروس',f:()=>UNITS.filter(u=>u.ready).flatMap(u=>u.lessons).every(l=>DB.learned[l.id])},
+ {id:'mock',icon:'📝',t:'أنجزت اختباراً تجريبياً',f:c=>c.mode==='mock'},{id:'mock80',icon:'🎓',t:'اختبار تجريبي ≥ 80%',f:c=>c.mode==='mock'&&pct(c.c,c.n)>=80},
+ {id:'rush',icon:'🏎️',t:'سباق: 15 إجابة صحيحة',f:c=>c.mode==='rush'&&c.c>=15},{id:'fix',icon:'🩹',t:'صحّحت 5 أخطاء من دفترك',f:()=>DB.fixed>=5},
+ {id:'p500',icon:'⭐',t:'500 نقطة',f:()=>DB.points>=500},{id:'p2000',icon:'🌟',t:'2000 نقطة',f:()=>DB.points>=2000},
+ {id:'d3',icon:'📅',t:'تدرّبت 3 أيام متتالية',f:()=>DB.streak>=3},{id:'stars',icon:'🏅',t:'3 نجوم في 4 دروس',f:()=>Object.values(DB.stars).filter(s=>s>=3).length>=4}
+];
+function checkBadges(ctx){ctx.totalC=totals().c;BADGES.forEach(b=>{if(!DB.badges[b.id]&&b.f(ctx)){DB.badges[b.id]=Date.now();setTimeout(()=>toast(`${b.icon} إنجاز جديد: <b>${b.t}</b>`),900);}});}
+
+/* ===== جلسة الأسئلة ===== */
+let LASTU='math';
+let S=null,TIMER=null,VIEW={name:'home'};
+const LET=['أ','ب','ج','د','هـ'];
+const BASE_PTS={1:10,2:15,3:20};
+function newSession(o){
+  S=Object.assign({mode:'practice',unitId:LASTU,lessonId:null,diff:'auto',total:10,qs:[],i:0,log:[],pts:0,streak:0,best:0,startTs:Date.now(),lives:3,curDiff:1,used:new Set(),
+    locked:false,hint:false,q:null,order:[],qStart:Date.now(),limit:0,picks:[],orders:[],flags:new Set(),spent:[],wrongRun:0,okRun:0,finished:false},o);
+  if(S.mode==='mock'||S.mode==='errors'){S.total=S.qs.length;S.orders=S.qs.map(q=>R.shuffle(q.opts.map((_,i)=>i)));S.picks=S.qs.map(()=>null);S.spent=S.qs.map(()=>0);}
+  loadQ();startTimer();VIEW={name:'quiz'};render();window.scrollTo(0,0);
+}
+function genOne(L,d){
+  for(let t=0;t<40;t++){let q;try{q=L.gen(d);}catch(e){continue;}const sig=q.text+q.fig+q.opts[0];if(S&&S.used.has(sig))continue;if(S)S.used.add(sig);q.lesson=L.id;q.diff=d;return q;}
+  const q=L.gen(d);q.lesson=L.id;q.diff=d;return q;
+}
+function loadQ(){
+  if(S.mode==='mock'||S.mode==='errors'){S.q=S.qs[S.i];S.order=S.orders[S.i];}
+  else{const U=unitOf(S.unitId),L=S.lessonId?lessonOf(S.lessonId):R.pick(U.lessons),d=S.diff==='auto'?S.curDiff:S.diff;S.q=genOne(L,d);S.order=R.shuffle(S.q.opts.map((_,i)=>i));}
+  S.locked=false;S.hint=false;S.qStart=Date.now();
+}
+function startTimer(){clearInterval(TIMER);TIMER=setInterval(tick,250);}
+function stopTimer(){clearInterval(TIMER);TIMER=null;}
+let lastSec=-1;
+function tick(){
+  if(!S||S.finished||VIEW.name!=='quiz')return;
+  const el=$('#tm'),now=Date.now();
+  if(S.limit){const rem=S.limit-(now-S.startTs);if(el)el.textContent=fmtT(rem);const b=$('#tbar');if(b)b.style.width=Math.max(0,100*rem/S.limit)+'%';
+    const sec=Math.ceil(rem/1000);if(sec<=10&&sec>0&&sec!==lastSec){lastSec=sec;SFX.tick();}
+    if(rem<=0){finish();}}
+  else if(el)el.textContent=fmtT(now-S.qStart);
+}
+function curSpent(){return S.spent[S.i]+(Date.now()-S.qStart);}
+function pick(di){
+  if(!S||S.finished)return;
+  if(S.mode==='mock'){S.picks[S.i]=di;SFX.click();render();return;}
+  if(S.locked)return;S.locked=true;
+  const q=S.q,ok=S.order[di]===0,t=Date.now()-S.qStart;
+  let pts=0;
+  if(ok){S.okRun++;S.wrongRun=0;S.streak++;S.best=Math.max(S.best,S.streak);pts=S.hint?Math.ceil(BASE_PTS[q.diff]/2):BASE_PTS[q.diff]+(t<20000?5:0)+Math.min(S.streak,5)*2;
+    if(S.mode==='rush')pts=10;
+    SFX.ok();}
+  else{S.streak=0;S.wrongRun++;S.okRun=0;SFX.bad();if(S.mode==='rush')S.lives--;}
+  S.pts+=pts;addPoints(pts);
+  S.log.push({q,ok,t,hint:S.hint,picked:S.order[di]});
+  record(q,ok,t);
+  if(S.mode==='errors'){if(ok){DB.errors=DB.errors.filter(e=>e.uid!==q.uid);DB.fixed++;}}
+  else if(!ok)pushError(q);
+  if(S.diff==='auto'){if(S.okRun>=2){S.curDiff=Math.min(3,S.curDiff+1);S.okRun=0;}if(S.wrongRun>=2){S.curDiff=Math.max(1,S.curDiff-1);S.wrongRun=0;}}
+  save();S.lastPts=pts;S.lastOk=ok;render();
+  if(S.mode==='rush'){if(S.lives<=0){setTimeout(finish,900);}else setTimeout(()=>{if(S&&!S.finished&&S.locked)next();},ok?650:1300);}
+}
+function next(){
+  if(!S||S.finished)return;
+  if(S.mode==='mock'){S.spent[S.i]+=Date.now()-S.qStart;}
+  if(S.i+1>=S.total){finish();return;}
+  S.i++;loadQ();render();window.scrollTo(0,0);
+}
+function jump(i){if(!S||S.mode!=='mock')return;S.spent[S.i]+=Date.now()-S.qStart;S.i=i;loadQ();render();window.scrollTo(0,0);}
+function finish(){
+  if(!S||S.finished)return;S.finished=true;stopTimer();
+  if(S.mode==='mock'){
+    S.spent[S.i]+=Date.now()-S.qStart;
+    S.qs.forEach((q,i)=>{const p=S.picks[i],ok=p!==null&&S.orders[i][p]===0;S.log.push({q,ok,t:S.spent[i],hint:false,picked:p===null?null:S.orders[i][p],skipped:p===null});record(q,ok,S.spent[i]);if(!ok)pushError(q);if(ok){const pt=BASE_PTS[q.diff];S.pts+=pt;addPoints(pt);}});
+  }
+  const n=S.log.length,c=S.log.filter(l=>l.ok).length,tt=S.log.reduce((a,l)=>a+l.t,0);
+  S.sum={n,c,acc:pct(c,n),avg:n?tt/n:0,dur:Date.now()-S.startTs};
+  const day=dayKey();if(DB.lastDay!==day){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);DB.streak=DB.lastDay===y?DB.streak+1:1;DB.lastDay=day;}
+  DB.history.unshift({ts:Date.now(),mode:S.mode,lid:S.lessonId,n,c,pts:S.pts});DB.history=DB.history.slice(0,30);
+  if(S.mode==='practice'&&S.lessonId&&n>=8){const st=S.sum.acc>=90?3:S.sum.acc>=70?2:S.sum.acc>=50?1:0;DB.stars[S.lessonId]=Math.max(DB.stars[S.lessonId]||0,st);}
+  if(S.mode==='rush')DB.rushBest=Math.max(DB.rushBest,c);
+  checkBadges({n,c,mode:S.mode,best:S.best});save();
+  if(S.sum.acc>=80&&n>=5){SFX.win();confetti();}else SFX.click();
+  VIEW={name:'result'};render();window.scrollTo(0,0);
+}
+function leaveQuiz(){if(S&&!S.finished){stopTimer();S.finished=true;}S=null;}
+/* ===== بنّاؤو الشاشات ===== */
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function header(){const li=lvlInfo();return `<header class="hdr"><button class="logo" data-act="home">🎓 <span>مرجع موهبة <small>المستوى الثاني</small></span></button>
+ <div class="hst"><span class="pill" title="المستوى">🏅 ${li.L}</span><span class="pill" title="النقاط">⭐ ${DB.points}</span><span class="pill" title="أيام متتالية">🔥 ${DB.streak}</span><button class="pill btn-i" data-act="snd" title="الصوت">${DB.settings.sound?'🔊':'🔇'}</button></div></header>`;}
+function backBar(act,label,extra=''){return `<div class="bar"><button class="back" data-act="${act}" ${extra}>→ ${label}</button></div>`;}
+const VIEWS={};
+VIEWS.home=()=>{
+  const li=lvlInfo(),T=totals(),sg=suggestions()[0];
+  return `<section class="hero"><div class="hero-t"><h1>مرجعك للتفوق في مقياس موهبة</h1><p>المستوى الثاني • سادس ابتدائي، أول متوسط، ثاني متوسط</p></div>
+  <div class="lvl"><div class="lvl-n"><b>المستوى ${li.L}</b> — ${li.name}</div><div class="lvl-bar"><i style="width:${li.pct}%"></i></div><small>تبقّى ${li.next} نقطة للمستوى التالي</small></div>
+  <div class="tiles"><div><b>${T.a}</b><span>سؤال حللته</span></div><div><b>${pct(T.c,T.a)}%</b><span>دقة الإجابات</span></div><div><b>${DB.errors.length}</b><span>في دفتر الأخطاء</span></div></div></section>
+  <details class="about"><summary>📌 ماذا تعرف عن الاختبار؟</summary><div class="about-b"><ul><li>اسمه الرسمي: <b>مقياس موهبة للقدرات العقلية المتعددة</b>، ويُطبَّق رقمياً (على الحاسب).</li><li>في المستوى الثاني <b>96 سؤالاً</b> بصيغة الاختيار من متعدد، موزعة على أربعة محاور.</li><li>يقيس <b>قدرتك على التفكير</b> وليس حفظك للمنهج؛ لذلك التدريب على أنماط الأسئلة يصنع فرقاً كبيراً.</li><li>المحاور: الاستدلال الرياضي والمكاني، الاستدلال العلمي والميكانيكي، الاستدلال اللغوي وفهم المقروء، المرونة العقلية.</li></ul><small>المرجع تدريبي ولا يعبّر عن الأسئلة الفعلية.</small></div></details>
+  ${sg?`<div class="sug"><span class="si">${sg.icon}</span><div>${sg.text}</div>${sg.label?`<button class="btn small" data-act="${sg.act}" ${sg.v?`data-v="${sg.v}"`:''} ${sg.id?`data-id="${sg.id}"`:''} ${sg.lid?`data-id="${sg.lid}"`:''} ${sg.diff?`data-diff="${sg.diff}"`:''}>${sg.label}</button>`:''}</div>`:''}
+  <h2 class="sec">المحاور الأربعة</h2><div class="units">${UNITS.map(u=>{const done=u.lessons.filter(l=>DB.learned[l.id]).length;return `<button class="ucard ${u.ready?'':'soon'}" style="--g:${u.grad}" data-act="go" data-v="${u.ready?'unit':'soon'}" data-id="${u.id}"><span class="ui">${u.icon}</span><b>${u.title}</b><small>${u.desc}</small>${u.ready?`<span class="up">${done}/${u.lessons.length} دروس مقروءة</span>`:'<span class="up">قريباً</span>'}</button>`;}).join('')}</div>
+  <h2 class="sec">أدواتك</h2><div class="tools"><button data-act="go" data-v="errors">📕<b>دفتر الأخطاء</b><small>${DB.errors.length} سؤال</small></button><button data-act="go" data-v="stats">📊<b>إحصاءاتي</b><small>تحليل وتوصيات</small></button><button data-act="go" data-v="badges">🏆<b>إنجازاتي</b><small>${Object.keys(DB.badges).length}/${BADGES.length}</small></button><button data-act="go" data-v="guide">🧭<b>دليل التفوق</b><small>استراتيجيات الاختبار</small></button></div>`;
+};
+VIEWS.soon=()=>{const u=unitOf(VIEW.id);return backBar('home','الرئيسية')+`<div class="soon-c" style="--g:${u.grad}"><div class="ui big">${u.icon}</div><h2>${u.title}</h2><p>${u.desc}</p><p class="muted">هذه الوحدة قيد الإعداد وستُضاف بنفس الأسلوب: شرح مصوَّر، أسئلة متجددة، إحصاء وتوصيات.<br>ابدأ الآن بوحدة الاستدلال الرياضي والمكاني!</p><button class="btn" data-act="go" data-v="unit" data-id="math">انتقل إلى الوحدة الأولى</button></div>`;};
+VIEWS.unit=()=>{
+  const u=unitOf(VIEW.id||LASTU);LASTU=u.id;const sg=suggestions().slice(0,2);
+  return backBar('home','الرئيسية')+`<section class="uhero" style="--g:${u.grad}"><span class="ui">${u.icon}</span><div><h1>${u.title}</h1><p>${u.desc}</p></div></section>
+  <h2 class="sec">الدروس</h2><div class="lessons">${u.lessons.map(l=>{const s=stat(l.id),acc=pct(s.c,s.a);return `<div class="lcard"><div class="lh"><span class="li">${l.icon}</span><div><b>${l.n}. ${l.title}</b><small>${l.blurb}</small></div></div>
+   <div class="lmeta"><span class="st3">${stars(DB.stars[l.id]||0)}</span>${DB.learned[l.id]?'<span class="tag ok">✔ قرأت الشرح</span>':'<span class="tag">لم تقرأ الشرح</span>'}${s.a?`<span class="tag ${acc>=70?'ok':acc<50?'bad':''}">دقة ${acc}% (${s.a})</span>`:''}</div>
+   <div class="lbtn"><button class="btn ghost" data-act="go" data-v="lesson" data-id="${l.id}">📖 تعلّم</button><button class="btn" data-act="setup" data-id="${l.id}">✏️ تدرّب</button></div></div>`;}).join('')}</div>
+  <h2 class="sec">تحديات الوحدة</h2><div class="chal"><button data-act="mixed">🎲<b>تدريب مختلط</b><small>15 سؤالاً من كل الدروس بصعوبة متدرجة</small></button><button data-act="rush">🏎️<b>سباق السرعة</b><small>90 ثانية و3 قلوب — أرقامك القياسي: ${DB.rushBest}</small></button><button data-act="mock">📝<b>اختبار تجريبي</b><small>24 سؤالاً بزمن محدد وتصحيح في النهاية</small></button><button data-act="errors">📕<b>صحّح أخطاءك</b><small>${DB.errors.length} سؤال بانتظارك</small></button></div>
+  ${sg.length?`<h2 class="sec">توصيات لك</h2>${sg.map(sugHtml).join('')}`:''}`;
+};
+function sugHtml(sg){return `<div class="sug"><span class="si">${sg.icon}</span><div>${sg.text}</div>${sg.label?`<button class="btn small" data-act="${sg.act}" ${sg.v?`data-v="${sg.v}"`:''} ${sg.id?`data-id="${sg.id}"`:''} ${sg.diff?`data-diff="${sg.diff}"`:''}>${sg.label}</button>`:''}</div>`;}
+VIEWS.lesson=()=>{
+  const l=lessonOf(VIEW.id),cards=VIEW.cards,i=VIEW.i,c=cards[i],last=i===cards.length-1;
+  return backBar('go','الوحدة','data-v="unit" data-id="'+lessonOf(VIEW.id).unit.id+'"')+`<div class="lprog">${cards.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}" data-act="lcard" data-i="${k}"></i>`).join('')}</div>
+  <article class="lcardv" style="--c:${c.c}"><div class="lhead"><span class="lic">${c.icon}</span><div><small>${l.title} • ${i+1}/${cards.length}</small><h2>${c.t}</h2></div><button class="spk" data-act="speak" title="اقرأ لي">🔊</button></div><div class="lbody">${c.html}</div></article>
+  <div class="nav2"><button class="btn ghost" data-act="lnav" data-d="-1" ${i?'':'disabled'}>→ السابق</button>${last?`<button class="btn" data-act="setup" data-id="${l.id}" data-learned="1">ابدأ التدريب ✏️</button>`:`<button class="btn" data-act="lnav" data-d="1">التالي ←</button>`}</div>`;
+};
+VIEWS.setup=()=>{
+  const l=lessonOf(VIEW.id),d=VIEW.diff,n=VIEW.count,s=stat(l.id);
+  const chip=(act,val,cur,txt)=>`<button class="ch ${String(cur)===String(val)?'on':''}" data-act="${act}" data-val="${val}">${txt}</button>`;
+  return backBar('go','الوحدة','data-v="unit" data-id="'+lessonOf(VIEW.id).unit.id+'"')+`<section class="setup"><div class="lh big"><span class="li">${l.icon}</span><div><h1>تدرّب: ${l.title}</h1><small>${l.blurb}</small></div></div>
+  <h3>مستوى الصعوبة</h3><div class="chs">${chip('sdiff','auto',d,'🪜 متدرّج (يتكيّف معك)')}${chip('sdiff',1,d,'🟢 سهل')}${chip('sdiff',2,d,'🟡 متوسط')}${chip('sdiff',3,d,'🔴 صعب')}</div>
+  <h3>عدد الأسئلة</h3><div class="chs">${chip('scount',10,n,'10')}${chip('scount',20,n,'20')}${chip('scount',30,n,'30')}</div>
+  <div class="note">الأسئلة <b>تتجدد</b> في كل مرة: الأرقام والأشكال والخيارات وأماكنها تتغير. ${s.a?`أجبت سابقاً عن ${s.a} سؤالاً بدقة ${pct(s.c,s.a)}%.`:''}</div>
+  <button class="btn big" data-act="start">ابدأ التدريب 🚀</button></section>`;
+};
+VIEWS.quiz=()=>{
+  if(!S)return VIEWS.home();
+  const q=S.q,l=lessonOf(q.lesson),mock=S.mode==='mock',inf=S.total===Infinity;
+  const prog=inf?0:100*(S.i+(S.locked?1:0))/S.total;
+  const top=`<div class="qtop"><div class="qpb"><i id="tbar" style="width:${S.limit?100:prog}%"></i></div><div class="qchips"><span class="chip2">${inf?`س ${S.i+1}`:`${S.i+1}/${S.total}`}</span><span class="chip2">⏱ <b id="tm">${S.limit?fmtT(S.limit-(Date.now()-S.startTs)):'0:00'}</b></span>${S.mode==='rush'?`<span class="chip2">${'❤️'.repeat(Math.max(0,S.lives))||'💔'}</span>`:''}<span class="chip2 ${S.streak>=3?'fire':''}">🔥 ${S.streak}</span><span class="chip2">⭐ ${S.pts}</span></div></div>`;
+  const picked=mock?S.picks[S.i]:null;
+  const opts=S.order.map((o,k)=>{let st='';if(S.locked){if(o===0)st='good';else if(S.log.length&&S.log[S.log.length-1].picked===o)st='bad';else st='dim';}else if(mock&&picked===k)st='sel';
+    return `<button class="opt ${st}" data-act="pick" data-i="${k}" ${S.locked?'disabled':''}><b class="ol">${LET[k]}</b><span class="ov">${q.opts[o]}</span></button>`;}).join('');
+  let fb='';
+  if(S.locked){const ci=S.order.indexOf(0);fb=`<div class="fb ${S.lastOk?'ok':'no'}"><div class="fbt">${S.lastOk?`🎉 أحسنت! <span class="gain">+${S.lastPts}</span>`:`❌ ليست الإجابة الصحيحة — الصحيحة: <b>${LET[ci]}</b>`}</div>${S.mode==='rush'?'':`<div class="expl">${q.exp}</div>${q.expFig?`<div class="qfig">${q.expFig}</div>`:''}`}</div>${S.mode==='rush'?'':`<button class="btn big" data-act="next">${S.i+1>=S.total?'إنهاء وعرض النتيجة':'السؤال التالي ←'}</button>`}`;}
+  const hintB=!S.locked&&!mock&&q.hint?(S.hint?`<div class="hint">💡 ${q.hint}</div>`:`<button class="btn ghost small" data-act="hint">💡 تلميح (يقلل النقاط)</button>`):'';
+  let mockNav='';
+  if(mock){mockNav=`<div class="pal">${S.qs.map((_,k)=>`<button class="pb ${k===S.i?'cur':''} ${S.picks[k]!==null?'ans':''} ${S.flags.has(k)?'flg':''}" data-act="jump" data-i="${k}">${k+1}</button>`).join('')}</div>
+   <div class="nav2"><button class="btn ghost" data-act="jump" data-i="${Math.max(0,S.i-1)}" ${S.i?'':'disabled'}>→ السابق</button><button class="btn ghost" data-act="flag">${S.flags.has(S.i)?'🚩 إزالة العلامة':'🏳️ علّم للمراجعة'}</button>${S.i+1<S.total?`<button class="btn" data-act="jump" data-i="${S.i+1}">التالي ←</button>`:`<button class="btn" data-act="submit">إنهاء ←</button>`}</div><button class="btn big" data-act="submit">✅ تسليم الاختبار (${S.picks.filter(p=>p!==null).length}/${S.total} أُجيب)</button>`;}
+  const modeName={practice:'تدريب',mixed:'مختلط',rush:'سباق السرعة',mock:'اختبار تجريبي',errors:'تصحيح الأخطاء'}[S.mode]||'';
+  return `<div class="bar"><button class="back" data-act="quit">→ خروج</button><span class="mname">${modeName}</span></div>${top}<div class="qcard ${S.locked?(S.lastOk?'okc':'noc'):''}"><div class="qmeta"><span class="chip3">${l.icon} ${l.title}</span><span class="dd" title="الصعوبة">${'●'.repeat(q.diff)}${'○'.repeat(3-q.diff)}</span></div>
+  <div class="qtext">${q.text}</div>${q.fig?`<div class="qfig">${q.fig}</div>`:''}<div class="opts ${q.kind==='fig'?'fig':''}">${opts}</div>${hintB}${fb}${mockNav}</div>`;
+};
+VIEWS.result=()=>{
+  if(!S||!S.sum)return VIEWS.home();
+  const s=S.sum,emo=s.acc>=90?'🏆':s.acc>=70?'🌟':s.acc>=50?'👍':'💪',msg=s.acc>=90?'أداء استثنائي!':s.acc>=70?'أداء جيد جداً، واصل!':s.acc>=50?'بداية جيدة، التدريب سيرفعك':'لا بأس، الأخطاء هي طريق التعلّم';
+  const bySub={};S.log.filter(l=>!l.ok).forEach(l=>{const k=subName(l.q.lesson,l.q.sub);bySub[k]=(bySub[k]||0)+1;});
+  const weak=Object.entries(bySub).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const fast=S.log.filter(l=>!l.ok&&l.t<6000).length,slow=S.log.filter(l=>l.t>60000).length;
+  const adv=[];if(weak.length)adv.push(`🔎 أكثر ما أخطأت فيه: ${weak.map(w=>`<b>${w[0]}</b> (${w[1]})`).join('، ')}.`);if(fast>=2)adv.push(`🐇 ${fast} أخطاء كانت بسبب السرعة؛ اقرأ الخيارات كلها قبل الاختيار.`);if(slow>=2)adv.push(`🐢 ${slow} أسئلة استغرقت أكثر من دقيقة؛ تدرّب على تعليم السؤال والانتقال.`);if(s.acc>=85)adv.push('🚀 جرّب مستوى أصعب أو الاختبار التجريبي.');
+  const rev=S.log.map((l,k)=>`<details class="rv ${l.ok?'ok':'no'}"><summary><span>${l.ok?'✅':l.skipped?'⏭️':'❌'}</span> س${k+1}: ${lessonOf(l.q.lesson).title} <small>${subName(l.q.lesson,l.q.sub)} • ${Math.round(l.t/1000)}ث</small></summary><div class="rvb"><div class="qtext">${l.q.text}</div>${l.q.fig?`<div class="qfig">${l.q.fig}</div>`:''}<div class="expl">${l.q.exp}</div>${l.q.expFig?`<div class="qfig">${l.q.expFig}</div>`:''}</div></details>`).join('');
+  return `<section class="res"><div class="res-e">${emo}</div><h1>${msg}</h1><div class="rtiles"><div><b>${s.c}/${s.n}</b><span>إجابات صحيحة</span></div><div><b>${s.acc}%</b><span>الدقة</span></div><div><b>${Math.round(s.avg/1000)}ث</b><span>متوسط الزمن</span></div><div><b>+${S.pts}</b><span>نقطة</span></div></div>
+  ${S.best>=3?`<p class="muted">🔥 أطول سلسلة صحيحة: ${S.best}</p>`:''}${adv.length?`<div class="advice">${adv.map(a=>`<p>${a}</p>`).join('')}</div>`:''}
+  <div class="rbtn"><button class="btn" data-act="again">🔁 جلسة أخرى</button>${S.log.some(l=>!l.ok)&&S.mode!=='errors'?`<button class="btn ghost" data-act="errors">📕 صحّح أخطاءك</button>`:''}<button class="btn ghost" data-act="go" data-v="unit" data-id="${S.unitId}">الوحدة</button><button class="btn ghost" data-act="go" data-v="stats">📊 إحصاءاتي</button></div></section><h2 class="sec">مراجعة الأسئلة</h2>${rev}`;
+};
+VIEWS.errors=()=>{
+  const by={};DB.errors.forEach(e=>(by[e.lesson]=by[e.lesson]||[]).push(e));
+  return backBar('home','الرئيسية')+`<h1 class="pt">📕 دفتر الأخطاء</h1><p class="muted">كل سؤال أخطأت فيه يُحفظ هنا. أجب عنه صحيحاً فيُشطب من الدفتر. الخيارات تُخلط في كل مرة.</p>
+  ${DB.errors.length?`<div class="rbtn"><button class="btn" data-act="errors">✏️ تدرّب على كل الأخطاء (${Math.min(15,DB.errors.length)})</button></div>`:'<div class="empty">🎉 دفتر الأخطاء فارغ! أحسنت.</div>'}
+  ${Object.entries(by).map(([lid,arr])=>{const l=lessonOf(lid);return `<h2 class="sec">${l.icon} ${l.title} <small>(${arr.length})</small> <button class="btn small ghost" data-act="errors" data-id="${lid}">تدرّب</button></h2>${arr.map(e=>`<details class="rv no"><summary><span>❌</span> ${subName(lid,e.q.sub)} <small>${new Date(e.ts).toLocaleDateString('ar-SA')}</small></summary><div class="rvb"><div class="qtext">${e.q.text}</div>${e.q.fig?`<div class="qfig">${e.q.fig}</div>`:''}<div class="expl">${e.q.exp}</div>${e.q.expFig?`<div class="qfig">${e.q.expFig}</div>`:''}<button class="btn small ghost" data-act="delerr" data-id="${e.uid}">🗑 حذف من الدفتر</button></div></details>`).join('')}`;}).join('')}`;
+};
+VIEWS.stats=()=>{
+  const T=totals(),L=ALL_LESSONS.filter(l=>l.unit.ready);
+  const bar=(p,c)=>`<div class="sbar"><i style="width:${p}%;background:${c}"></i></div>`;
+  const col=p=>p>=75?COL.green:p>=50?COL.orange:COL.red;
+  const dtot=[1,2,3].map(d=>{let a=0,c=0;Object.values(DB.stats).forEach(s=>{a+=s.d[d][0];c+=s.d[d][1];});return[a,c];});
+  const subs=[];L.forEach(l=>Object.entries(stat(l.id).s).forEach(([k,v])=>{if(v[0]>=2)subs.push({n:subName(l.id,k),l:l.title,a:v[0],p:pct(v[1],v[0])});}));subs.sort((a,b)=>a.p-b.p);
+  const mn={practice:'تدريب',mixed:'مختلط',rush:'سباق',mock:'اختبار',errors:'أخطاء'};
+  return backBar('home','الرئيسية')+`<h1 class="pt">📊 إحصاءاتي</h1>
+  <div class="rtiles"><div><b>${T.a}</b><span>سؤال</span></div><div><b>${pct(T.c,T.a)}%</b><span>الدقة</span></div><div><b>${T.a?Math.round(T.t/T.a/1000):0}ث</b><span>متوسط الزمن</span></div><div><b>${T.a?pct(T.fw,Math.max(1,T.a-T.c)):0}%</b><span>أخطاء متسرعة</span></div></div>
+  <h2 class="sec">توصيات</h2>${suggestions().map(sugHtml).join('')}
+  <h2 class="sec">الدقة حسب الدرس</h2><div class="card">${L.map(l=>{const s=stat(l.id),p=pct(s.c,s.a);return `<div class="srow"><span>${l.icon} ${l.title}</span>${bar(s.a?p:0,col(p))}<b>${s.a?p+'%':'—'}</b><small>${s.a} س • ${s.a?Math.round(s.t/s.a/1000):0}ث</small></div>`;}).join('')}</div>
+  <h2 class="sec">الدقة حسب الصعوبة</h2><div class="card">${[['🟢 سهل',0],['🟡 متوسط',1],['🔴 صعب',2]].map(([n,i])=>{const [a,c]=dtot[i],p=pct(c,a);return `<div class="srow"><span>${n}</span>${bar(a?p:0,col(p))}<b>${a?p+'%':'—'}</b><small>${a} س</small></div>`;}).join('')}</div>
+  <h2 class="sec">أضعف الأنماط (من الأدنى)</h2><div class="card">${subs.length?subs.slice(0,8).map(s=>`<div class="srow"><span>${s.n}<small> ${s.l}</small></span>${bar(s.p,col(s.p))}<b>${s.p}%</b><small>${s.a} س</small></div>`).join(''):'<p class="muted">حلّ المزيد من الأسئلة لتظهر الأنماط.</p>'}</div>
+  <h2 class="sec">آخر الجلسات</h2><div class="card">${DB.history.length?DB.history.slice(0,10).map(h=>`<div class="hrow"><span>${new Date(h.ts).toLocaleDateString('ar-SA')}</span><span>${mn[h.mode]||h.mode}${h.lid?' • '+lessonOf(h.lid).title:''}</span><b>${h.c}/${h.n}</b><span>+${h.pts}</span></div>`).join(''):'<p class="muted">لا توجد جلسات بعد.</p>'}</div>
+  <div class="rbtn"><button class="btn ghost danger" data-act="reset">🗑 مسح كل تقدّمي</button></div>`;
+};
+VIEWS.badges=()=>backBar('home','الرئيسية')+`<h1 class="pt">🏆 إنجازاتي</h1><div class="bgs">${BADGES.map(b=>`<div class="bg ${DB.badges[b.id]?'on':''}"><span>${DB.badges[b.id]?b.icon:'🔒'}</span><b>${b.t}</b></div>`).join('')}</div>`;
+VIEWS.guide=()=>backBar('home','الرئيسية')+`<h1 class="pt">🧭 دليل التفوق في الاختبار</h1>
+ ${box('rule','⏱️ إدارة الوقت','في المستوى الثاني 96 سؤالاً، فمتوسط الوقت المتاح للسؤال <b>قصير</b>. لا تُصرّ على سؤال عالق: علّمه وانتقل ثم عد إليه إن بقي وقت.')}
+ ${box('tip','✂️ الحذف قبل الاختيار','استبعد الخيارات الخاطئة بوضوح أولاً. غالباً يتبقى خياران، فيصبح التخمين المدروس أنجح.')}
+ ${box('ex','👁️ اقرأ المطلوب مرتين','كثير من الأخطاء سببها سؤال مختلف عمّا ظننت: «الأكبر» أم «الأصغر»؟ «لا تكوّن» أم «تكوّن»؟')}
+ ${box('rule','✍️ استخدم الورق','ارسم الفروق والأشكال وخطوات الحل إن سُمح بذلك؛ العقل لا يحمل كل شيء.')}
+ ${box('trap','⚠️ لا تتسرع في الأسئلة السهلة','الأسئلة التي تبدو سهلة قد تخبئ فخاً صغيراً (وحدات، اتجاه، كلمة نفي).')}
+ ${box('tip','🛌 قبل الاختبار','نوم كافٍ وإفطار خفيف وتدرّب بأسئلة متنوعة لا بسؤال نمط واحد. المهم الثبات لا الحفظ.')}
+ ${box('ex','📈 خطة تدريب أسبوعية مقترحة','يوم: درس + 10 أسئلة. يوم: درس آخر. يوم: مراجعة دفتر الأخطاء. يوم: سباق سرعة. يوم: اختبار تجريبي. كرّرها وراقب إحصاءاتك.')}`;
+/* ===== الرسم والأحداث ===== */
+function render(){
+  if(VIEW.name!=='quiz'&&TIMER&&!(S&&!S.finished))stopTimer();
+  const v=VIEWS[VIEW.name]||VIEWS.home;
+  if(VIEW.name==='lesson'||VIEW.name==='setup')LASTU=lessonOf(VIEW.id).unit.id;
+  $('#app').innerHTML=header()+`<main class="wrap v-${VIEW.name}">${v()}</main>`;
+}
+function go(name,p={}){if((name!=='quiz'&&name!=='result')&&S&&!S.finished)leaveQuiz();VIEW=Object.assign({name},p);render();window.scrollTo(0,0);}
+let confirmKey='';
+const ACT={
+  home(){leaveQuiz();go('home');},
+  go(el){const v=el.dataset.v,id=el.dataset.id;if(v==='lesson'){go('lesson',{id,cards:LEARN[id](),i:0});}else go(v,{id});},
+  lcard(el){VIEW.i=+el.dataset.i;render();},
+  lnav(el){VIEW.i=Math.max(0,Math.min(VIEW.cards.length-1,VIEW.i+ +el.dataset.d));render();window.scrollTo(0,0);},
+  step(el){const w=el.closest('.stepper'),h=w.querySelector('.st.hid');if(h){h.classList.remove('hid');SFX.click();}if(!w.querySelector('.st.hid'))el.remove();},
+  speak(el){try{const t=el.closest('.lcardv').querySelector('.lbody').innerText;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;speechSynthesis.speak(u);}catch(e){toast('القراءة الصوتية غير متاحة في هذا المتصفح');}},
+  setup(el){const id=el.dataset.id;if(el.dataset.learned)DB.learned[id]=true;save();go('setup',{id,diff:'auto',count:10});},
+  sdiff(el){VIEW.diff=el.dataset.val;render();},scount(el){VIEW.count=+el.dataset.val;render();},
+  start(){newSession({mode:'practice',lessonId:VIEW.id,diff:VIEW.diff==='auto'?'auto':+VIEW.diff,total:VIEW.count});},
+  mixed(el){newSession({mode:'mixed',unitId:LASTU,total:15,diff:el&&el.dataset.diff?+el.dataset.diff:'auto'});},
+  rush(){newSession({mode:'rush',unitId:LASTU,total:Infinity,limit:90000,lives:3});lastSec=-1;},
+  mock(){const qs=[];const U=unitOf(LASTU);S=null;const DS=U.lessons.length>6?[1,2,3]:[1,2,2,3];U.lessons.forEach(l=>DS.forEach(d=>{const q=l.gen(d);q.lesson=l.id;q.diff=d;qs.push(q);}));newSession({mode:'mock',unitId:LASTU,qs:R.shuffle(qs),limit:36*60000});lastSec=-1;},
+  errors(el){const id=el&&el.dataset?el.dataset.id:null;let arr=DB.errors.filter(e=>!id||e.lesson===id).slice(0,15);if(!arr.length){toast('لا توجد أخطاء مسجلة 🎉');return;}newSession({mode:'errors',qs:arr.map(e=>JSON.parse(JSON.stringify(e.q)))});},
+  again(){const m=S&&S.mode,l=S&&S.lessonId,n=S&&S.total,d=S&&S.diff;if(m==='practice')newSession({mode:'practice',lessonId:l,diff:d,total:n});else if(m==='mixed')ACT.mixed();else if(m==='rush')ACT.rush();else if(m==='mock')ACT.mock();else go('unit',{id:S?S.unitId:LASTU});},
+  pick(el){pick(+el.dataset.i);},hint(){S.hint=true;SFX.hint();render();},next(){next();},jump(el){jump(+el.dataset.i);},
+  flag(){S.flags.has(S.i)?S.flags.delete(S.i):S.flags.add(S.i);render();},
+  submit(el){const un=S.picks.filter(p=>p===null).length;if(un&&confirmKey!=='submit'){confirmKey='submit';el.textContent=`⚠️ ${un} أسئلة بلا إجابة — اضغط مرة أخرى للتسليم`;setTimeout(()=>confirmKey='',4000);return;}confirmKey='';finish();},
+  quit(el){if(S&&!S.finished&&S.log.length&&confirmKey!=='quit'){confirmKey='quit';el.textContent='اضغط مرة أخرى للخروج';setTimeout(()=>confirmKey='',3500);return;}confirmKey='';leaveQuiz();go('unit',{id:LASTU});},
+  snd(){DB.settings.sound=!DB.settings.sound;save();render();SFX.click();},
+  delerr(el){DB.errors=DB.errors.filter(e=>e.uid!==el.dataset.id);save();render();},
+  reset(el){if(confirmKey!=='reset'){confirmKey='reset';el.textContent='⚠️ اضغط مرة أخرى لمسح كل شيء نهائياً';setTimeout(()=>confirmKey='',4000);return;}confirmKey='';DB=defDB();save();toast('تم مسح التقدّم');go('home');}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;initAudio();const f=ACT[el.dataset.act];if(f){if(el.dataset.act!=='pick')SFX.click();f(el,e);}});
+document.addEventListener('keydown',e=>{if(VIEW.name!=='quiz'||!S)return;const k={'1':0,'2':1,'3':2,'4':3}[e.key];if(k!==undefined&&!S.locked)pick(k);else if((e.key==='Enter'||e.key===' ')&&S.locked&&S.mode!=='rush'){e.preventDefault();next();}});
+render();
+
+/* ===== الأرقام العربية الهندية في كل النصوص ===== */
+(function(){const M='٠١٢٣٤٥٦٧٨٩',rx=/[0-9]/g,cv=t=>t.replace(rx,d=>M[d]);
+ function walk(n){if(n.nodeType===3){const v=n.nodeValue;if(rx.test(v)){rx.lastIndex=0;n.nodeValue=cv(v);}rx.lastIndex=0;}else if(n.nodeType===1&&!/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(n.tagName))n.childNodes.forEach(walk);}
+ window.arabize=walk;walk(document.body);
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true});})();
+
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body>
+</html>
