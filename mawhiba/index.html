@@ -123,6 +123,14 @@ svg.ico{width:22px;height:22px;vertical-align:middle;display:inline-block}
 .v-lesson .box,.box{direction:rtl}
 svg.row4,svg.rank,svg.legend,svg.chain,svg.stick,svg.alpha{width:100%;max-width:520px;display:block;margin:6px auto;direction:rtl}
 svg.stick{max-width:420px}
+
+.pass{background:#fffbeb;border:2px solid #fde68a;border-radius:14px;padding:12px 14px;margin:8px 0 10px;line-height:2;font-size:1.02rem}
+.ana{display:block;text-align:center;font-size:1.15rem;margin:8px 0}
+.blank{border-bottom:3px dashed #f59e0b;padding:0 6px}
+.sents{display:grid;gap:8px;margin:10px 0}
+.sents>div{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 12px;line-height:1.8}
+.sents b{display:inline-block;min-width:1.6em;text-align:center;background:#4f6ef7;color:#fff;border-radius:8px;margin-inline-end:8px}
+svg.ana{width:100%;max-width:380px;display:block;margin:6px auto}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4f6ef7"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"></head>
 <body>
@@ -460,7 +468,7 @@ function paperPanel(ox,oy,reg,dash,holes,label,tri){
 function foldScene(){ // يعيد وصف الطيات والمناطق
   return null;
 }
-function genFold(diff){
+function genFold0(diff){
   const type=diff===1?'one':diff===2?R.pick(['one','one','diag','two']):R.pick(['two','two','diag','one']);
   let folds=[],regs=[[0,0,1,1]],tri=false;
   if(type==='one'){const ax=R.pick(['v','h']),keep=R.pick(['lo','hi']);folds=[{ax,keep}];}
@@ -478,7 +486,8 @@ function genFold(diff){
   if(tri){cur=cur.concat(cur.map(([x,y])=>[y,x]));stages.push(cur);}
   else for(let i=lines.length-1;i>=0;i--){const L=lines[i];cur=cur.concat(cur.map(([x,y])=>L.ax==='v'?[2*L.c-x,y]:[x,2*L.c-y]));stages.push(cur);}
   const ans=cur;
-  const k=hs=>hs.map(([x,y])=>[Math.round(x*100)/100,Math.round(y*100)/100].join(',')).sort().join(';');
+  const uq=hs=>[...new Set(hs.map(([x,y])=>[Math.round(x*100+1e-6)/100,Math.round(y*100+1e-6)/100].join(',')))].sort().map(t=>t.split(',').map(Number));
+  const k=hs=>uq(hs).join(';');
   // مشتتات
   const cand=[];
   cand.push(holes); // بلا انعكاس
@@ -491,7 +500,7 @@ function genFold(diff){
   const seen=new Set([k(ans)]),dist=[];
   R.shuffle(cand).forEach(c=>{const kk=k(c);if(!seen.has(kk)){seen.add(kk);dist.push(c);}});
   let guard=0;while(dist.length<3&&guard++<50){const c=ans.map(([x,y])=>[x,y]);c.splice(R.int(0,c.length-1),1);const kk=k(c);if(c.length&&!seen.has(kk)){seen.add(kk);dist.push(c);}else{const e=ans.concat([[R.pick([.25,.5,.75]),R.pick([.25,.75])]]);const k2=k(e);if(!seen.has(k2)){seen.add(k2);dist.push(e);}}}
-  const optSvg=hs=>SVG(PS+16,PS+16,`<g transform="translate(8,8)">`+rect(0,0,PS,PS,{rx:6,fill:'#fff7d6',stroke:'#d97706','stroke-width':2})+holesG(hs)+`</g>`,'osv');
+  const optSvg=hs=>SVG(PS+16,PS+16,`<g transform="translate(8,8)">`+rect(0,0,PS,PS,{rx:6,fill:'#fff7d6',stroke:'#d97706','stroke-width':2})+holesG(uq(hs))+`</g>`,'osv');
   const dirTxt=f=>f.ax==='v'?(f.keep==='hi'?'اطوِ الجهة اليسرى فوق اليمنى':'اطوِ الجهة اليمنى فوق اليسرى'):(f.keep==='hi'?'اطوِ الجزء العلوي إلى الأسفل':'اطوِ الجزء السفلي إلى الأعلى');
   // رسم السؤال
   let panels='',x=0;const lbl=['الورقة','بعد الطية 1','بعد الطية 2'];
@@ -510,6 +519,16 @@ function genFold(diff){
   const expFig=SVG(figW,PS+34,eg,'fold');
   return mkQ({lesson:'fold',sub:tri?'diag':(folds.length===2?'two':'one'),diff,kind:'fig',text:`${steps} كيف تبدو الورقة بعد فتحها كاملة؟`,fig:SVG(figW,PS+34,panels,'fold'),opts:[ans,...dist.slice(0,3)].map(optSvg),
     exp:tri?'الطيّ على القطر يعمل كمرآة قطرية: كل ثقب يظهر له ثقب ثانٍ بالتبادل بين الموضع الأفقي والرأسي (تبادل الإحداثيين) بالنسبة للقطر.':`<b>نفكّ الطيّات بعكس ترتيبها</b>: آخر طية نفكها أولاً. عند فك كل طية يظهر لكل ثقب <b>ثقب مقابل</b> على الجهة الأخرى من خط الطي وعلى البعد نفسه منه. النتيجة ${ltr(ans.length)} ثقوب.`,expFig,hint:tri?'القطر مرآة؛ كل ثقب له صورة على الجهة الأخرى منه.':'ابدأ بفك آخر طية، وكل ثقب يُنتج ثقباً مقابلاً له.'});
+}
+
+/* شبكة أمان: لا يُقبل سؤال فيه خياران متشابهان بصرياً (تطابق المواضع بتسامح 0.1) */
+function foldVisKey(svg){return [...svg.matchAll(/<circle[^>]*cx="([\d.]+)"[^>]*cy="([\d.]+)"/g)].map(m=>[+m[1],+m[2]]);}
+function foldSame(a,b){const cov=(u,v)=>u.every(p=>v.some(r=>Math.abs(p[0]-r[0])<11&&Math.abs(p[1]-r[1])<11));return cov(a,b)&&cov(b,a);}
+function genFold(diff){
+  for(let t=0;t<60;t++){const q=genFold0(diff),P=q.opts.map(foldVisKey);let dup=false;
+    for(let a=0;a<P.length&&!dup;a++)for(let b=a+1;b<P.length;b++)if(foldSame(P[a],P[b])){dup=true;break;}
+    if(!dup&&q.opts.length===4)return q;}
+  return genFold0(diff);
 }
 
 /* ===== الدرس 7: المصفوفات الشكلية ===== */
@@ -776,14 +795,14 @@ function genCode(d){
   if(t==='val2'){const a=R.int(1,10),b=R.int(1,14),s=a+b;
     return mkQ({lesson:'code',sub:'val',diff:d,text:`قيمة كل حرف هي ترتيبه في الأبجدية. أي حرف قيمته تساوي <b>مجموع</b> قيمتي «${AL[a-1]}» و«${AL[b-1]}»؟`,fig:alphaFig(),opts:[AL[s-1],...R.shuffle([AL[s],AL[s-2]||AL[s+2],AL[(s+3)%28],AL[(s+5)%28]].filter(x=>x!==AL[s-1])).slice(0,3)],
       exp:`${ltr(a+' + '+b+' = '+s)}، والحرف الذي ترتيبه ${ltr(s)} هو «<b>${AL[s-1]}</b>».`,hint:'اجمع قيمتي الحرفين ثم ابحث عن الحرف صاحب هذا الترتيب.'});}
-  const k=R.int(1,4)*R.pick([1,-1]),enc=w=>w.map(i=>(i+k+28)%28),w1=idxs().slice(0,3),w2=idxs().slice(0,3),c1=enc(w1),c2=enc(w2);
+  const k=R.int(1,4)*R.pick([1,-1]),enc=w=>w.map(i=>i+k),okI=[...Array(28).keys()].filter(i=>i+k>=0&&i+k<28),w1=R.shuffle(okI).slice(0,3),w2=R.shuffle(okI).slice(0,3),c1=enc(w1),c2=enc(w2);/* بلا التفاف: لا يخرج أي حرف عن الأبجدية */
   const dirTxt=k>0?`إلى الأمام ${Math.abs(k)}`:`إلى الخلف ${Math.abs(k)}`;
   if(t==='shift'){const ans=letStr(c2),dist=[letStr(w2.map(i=>(i+k+(k>0?1:-1)+28)%28)),letStr(w2.map(i=>(i-k+28)%28)),letStr(c2.slice().reverse()),letStr(w2.map(i=>(i+k+(k>0?-1:1)+28)%28))].filter(x=>x!==ans);
     return mkQ({lesson:'code',sub:'shift',diff:d,text:`في شيفرة معيّنة تُشفَّر الكلمة ${ltr(letStr(w1))} إلى ${ltr(letStr(c1))}. بالقاعدة نفسها، كيف تُشفَّر ${ltr(letStr(w2))} ؟`,fig:alphaFig(),opts:[ltr(ans),...[...new Set(dist)].slice(0,3).map(ltr)],
       exp:`نقارن الحرف الأول: ${ltr(AL[w1[0]]+' ← '+AL[c1[0]])} أي أن كل حرف يتحرك <b>${dirTxt}</b> مواضع في الأبجدية. نطبقها على ${ltr(letStr(w2))} فنحصل على <b>${ltr(ans)}</b>.`,hint:'اعرف كم موضعاً وفي أي اتجاه تحرّك الحرف الأول، ثم طبّقه على الباقي.'});}
-  const ans=letStr(w2),dist=[letStr(c2),letStr(w2.map(i=>(i-k+28+(k>0?1:-1))%28)),letStr(w2.slice().reverse()),letStr(w2.map(i=>(i-2*k+28)%28))].filter(x=>x!==ans);
+  const ans=letStr(w2),dist=[letStr(c2.map(i=>(i+k+28)%28)),letStr(c2),letStr(w2.map(i=>(i-k+28+(k>0?1:-1))%28)),letStr(w2.slice().reverse()),letStr(w2.map(i=>(i-2*k+28)%28))].filter(x=>x!==ans);
   return mkQ({lesson:'code',sub:'dec',diff:d,text:`في شيفرة معيّنة تُشفَّر الكلمة ${ltr(letStr(w1))} إلى ${ltr(letStr(c1))}. ما الكلمة الأصلية التي شُفّرت إلى ${ltr(letStr(c2))} ؟`,fig:alphaFig(),opts:[ltr(ans),...[...new Set(dist)].slice(0,3).map(ltr)],
-    exp:`التشفير يحرّك كل حرف <b>${dirTxt}</b>، ولفك التشفير نتحرك <b>بالاتجاه المعاكس</b> بالمقدار نفسه. الكلمة الأصلية: <b>${ltr(ans)}</b>.`,hint:'فكّ التشفير = الحركة بالاتجاه المعاكس.'});
+    exp:`التشفير يحرّك كل حرف <b>${dirTxt}</b> (مثلاً ${ltr(AL[w1[0]]+' ← '+AL[c1[0]]+' : '+(w1[0]+1)+' ← '+(c1[0]+1))}). الكلمة المعطاة هي <b>الناتج بعد التشفير</b>، ولمعرفة أصلها نعكس العملية: نتحرك <b>بالاتجاه المعاكس</b> بالمقدار نفسه، أي ${ltr((k>0?'−':'+')+Math.abs(k))} لكل حرف: ${ltr(c2.map(i=>(i+1)).join('، '))} ← ${ltr(w2.map(i=>(i+1)).join('، '))}. الكلمة الأصلية: <b>${ltr(ans)}</b>. (التطبيق الخاطئ: إعادة التشفير بالاتجاه نفسه.)`,hint:'فكّ التشفير = الحركة بالاتجاه المعاكس.'});
 }
 /* ---- 4) أعواد الثقاب ---- */
 const SEG7={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
@@ -961,11 +980,443 @@ swap:()=>[
 ]
 });
 
+/* ===== الوحدة الثانية: الاستدلال العلمي والميكانيكي ===== */
+const g10=n=>R.pick(n);
+/* ---- 1) الروافع ---- */
+function leverFig(items,o={}){ // items: {pos(-5..5), w:رقم أو '؟'} ؛ الموضع الموجب جهة اليمين
+  const W=420,H=170,cx=W/2,u=34,by=92;let s='';
+  const tilt=o.tilt||0;
+  s+=`<g transform="rotate(${tilt} ${cx} ${by})">`+rect(cx-5.4*u,by-7,10.8*u,14,{rx:5,fill:'#d9a85c',stroke:'#8a5a1f','stroke-width':2});
+  for(let k=-5;k<=5;k++)if(k)s+=line(cx+k*u,by+7,cx+k*u,by+13,{stroke:'#8a5a1f','stroke-width':1.5})+text(cx+k*u,by+23,Math.abs(k),{'font-size':11,fill:COL.gray,'font-weight':700});
+  items.forEach(it=>{const x=cx+it.pos*u,q=it.w==='؟',bw=24+Math.min(18,(+it.w||6)*1.4);
+    s+=line(x,by-7,x,by-24,{stroke:'#475569','stroke-width':2})+rect(x-bw/2,by-24-30,bw,30,{rx:6,fill:q?'#fff3dc':'#c7d2fe',stroke:q?COL.orange:COL.blue,'stroke-width':q?3:2,'stroke-dasharray':q?'5 3':'0'})+text(x,by-24-15,it.w===undefined?'':it.w,{'font-size':15,'font-weight':800,fill:q?COL.orange:COL.ink});});
+  s+='</g>'+poly([[cx,by+8],[cx-20,by+52],[cx+20,by+52]],{fill:'#94a3b8',stroke:'#475569','stroke-width':2})+rect(cx-60,by+52,120,8,{rx:3,fill:'#64748b'});
+  s+=text(cx,by+78,'نقطة الارتكاز',{'font-size':12,'font-weight':700,fill:COL.gray});
+  return SVG(W,H+20,s,'lever');
+}
+function genLever(d){
+  const t=R.pick(d===1?['w','w','dist']:d===2?['w','dist','side']:['two','side','two','dist']);
+  if(t==='w'||t==='dist'){
+    for(;;){const d1=R.int(1,5),d2=R.int(1,5),w1=R.int(2,12),k=d1*w1;if(k%d2||d1===d2)continue;const w2=k/d2;if(w2>30)continue;
+      const L=[{pos:-d1,w:w1}],Rr=[{pos:d2,w:t==='w'?'؟':w2}];if(t==='dist')Rr[0]={pos:d2,w:w2};
+      if(t==='w')return numQ({lesson:'lever',sub:'bal',diff:d,text:`ميزان متزن (الرافعة أفقية). ما الثقل المجهول (؟) على الجانب الأيمن؟ الأبعاد مقيسة بالوحدات المرسومة على الساق.`,fig:leverFig(L.concat(Rr)),ans:w2,hints:[w2+1,w2-1,w1+d1,w2*2],exp:`شرط الاتزان: <b>الثقل × البعد</b> في اليسار = الثقل × البعد في اليمين.<br>${ltr(w1+' × '+d1+' = '+k)} ، إذن ${ltr('؟ × '+d2+' = '+k)} ، فالثقل = ${ltr(k+' ÷ '+d2+' = <b>'+w2+'</b>')}.`,expFig:leverFig(L.concat([{pos:d2,w:w2}])),hint:'اضرب الثقل في بعده عن نقطة الارتكاز في جهة معلومة، ثم قسّم على بعد الجهة الأخرى.'});
+      const dd=d2; // بعد مجهول
+      return numQ({lesson:'lever',sub:'dist',diff:d,text:`ميزان متزن. على أي بعد (؟) يجب وضع الثقل ${w2} في الجانب الأيمن؟`,fig:leverFig([{pos:-d1,w:w1}]).replace('</svg>',rect(300,8,100,34,{rx:8,fill:'#fff3dc',stroke:COL.orange,'stroke-width':3,'stroke-dasharray':'5 3'})+text(350,25,'ثقل '+w2+' ← أين؟',{'font-size':14,'font-weight':800,fill:COL.orange})+'</svg>'),ans:dd,hints:[dd+1,dd-1||dd+2,d1,dd+2],exp:`الاتزان: ${ltr(w1+' × '+d1+' = '+w2+' × ؟')} أي ${ltr(k+' = '+w2+' × ؟')} ، إذن البعد = ${ltr(k+' ÷ '+w2+' = <b>'+dd+'</b>')}.`,hint:'الثقل × البعد في جهة = الثقل × البعد في الجهة الأخرى.'});}
+  }
+  if(t==='side'){
+    for(;;){const a=[{pos:-R.int(1,5),w:R.int(2,9)},...(d===3?[{pos:-R.int(1,5),w:R.int(2,9)}]:[])],b=[{pos:R.int(1,5),w:R.int(2,9)},...(d===3?[{pos:R.int(1,5),w:R.int(2,9)}]:[])];
+      if(new Set(a.concat(b).map(x=>x.pos)).size<a.length+b.length)continue;
+      const tl=a.reduce((s,x)=>s+x.w*-x.pos,0),tr=b.reduce((s,x)=>s+x.w*x.pos,0);if(tl===tr)continue;
+      const ans=tl>tr?'تهبط الجهة اليسرى':'تهبط الجهة اليمنى';
+      return mkQ({lesson:'lever',sub:'side',diff:d,text:'أي جهة من الساق ستهبط إذا تُركت الساق حرة؟',fig:leverFig(a.concat(b)),opts:[ans,tl>tr?'تهبط الجهة اليمنى':'تهبط الجهة اليسرى','تبقى متزنة','لا يمكن التحديد'],
+        exp:`نحسب العزم لكل جهة (مجموع الثقل × البعد):<br>اليسار = ${ltr(a.map(x=>x.w+'×'+-x.pos).join(' + ')+' = '+tl)}<br>اليمين = ${ltr(b.map(x=>x.w+'×'+x.pos).join(' + ')+' = '+tr)}<br>الجهة ذات العزم الأكبر تهبط: <b>${ans}</b>.`,hint:'احسب (الثقل × البعد) لكل جهة وقارن.'});}
+  }
+  for(;;){ // two: ثقلان على جهة
+    const a=R.int(2,5),wa=R.int(2,8),b1=R.int(1,3),w1=R.int(2,8),b2=R.int(b1+1,5),tot=wa*a;
+    const rest=tot-w1*b1;if(rest<=0||rest%b2)continue;const w2=rest/b2;if(w2>20)continue;
+    return numQ({lesson:'lever',sub:'two',diff:d,text:'الساق متزنة. ما قيمة الثقل المجهول (؟)؟',fig:leverFig([{pos:-a,w:wa},{pos:b1,w:w1},{pos:b2,w:'؟'}]),ans:w2,hints:[w2+1,w2-1,Math.round(tot/b2),w2+2],
+      exp:`العزم في اليسار = ${ltr(wa+' × '+a+' = '+tot)}. العزم الذي يصنعه الثقل ${w1} في اليمين = ${ltr(w1+' × '+b1+' = '+w1*b1)}.<br>المتبقي ليصنعه المجهول = ${ltr(tot+' − '+w1*b1+' = '+rest)} ، وبعده ${b2} ، فالثقل = ${ltr(rest+' ÷ '+b2+' = <b>'+w2+'</b>')}.`,hint:'مجموع العزوم في اليمين = مجموع العزوم في اليسار.'});}
+}
+/* ---- 2) الآلات البسيطة: بكرات ومستوى مائل ---- */
+function pulleyFig(n,W,eff){
+  const w=300,h=210;let s=rect(30,8,w-60,12,{rx:4,fill:'#94a3b8'});
+  const bx=w/2-40,bw=80,by=140;
+  s+=rect(bx,by,bw,36,{rx:8,fill:'#c7d2fe',stroke:COL.blue,'stroke-width':2.5})+text(bx+bw/2,by+18,W+' ن',{'font-size':17,'font-weight':800,fill:COL.ink});
+  for(let i=0;i<n;i++){const x=bx+10+i*(bw-20)/Math.max(1,n-1)*(n>1?1:0)+(n===1?30:0);s+=line(x,20,x,by,{stroke:'#475569','stroke-width':2.5});}
+  s+=circ(bx+bw/2,by-10,0.01,{});
+  s+=text(w/2,h-12,n===1?'حبل واحد يحمل الثقل':`${n} حبال تحمل الثقل`,{'font-size':14,'font-weight':800,fill:COL.purple});
+  return SVG(w,h,s,'pulley');
+}
+function rampFig(Wt,h,L){
+  const w=320,H=190,x0=30,y0=150,x1=x0+250,y1=y0-h*16;
+  let s=poly([[x0,y0],[x1,y0],[x1,y1]],{fill:'#fff7d6',stroke:'#d97706','stroke-width':2.5})+line(x1+8,y1,x1+8,y0,{stroke:COL.red,'stroke-width':2})+text(x1+30,(y1+y0)/2,'ع = '+h+' م',{'font-size':14,'font-weight':800,fill:COL.red})
+   +text((x0+x1)/2-14,y0+24,'',{})+text((x0+x1)/2-20,(y0+y1)/2-20,'ل = '+L+' م',{'font-size':14,'font-weight':800,fill:COL.blue});
+  const mx=x0+110,my=y0-(110/250)*(y0-y1);
+  s+=`<g transform="rotate(${-Math.atan2(y0-y1,250)*180/Math.PI} ${mx} ${my})">`+rect(mx-22,my-30,44,30,{rx:5,fill:'#c7d2fe',stroke:COL.blue,'stroke-width':2})+text(mx,my-15,Wt+' ن',{'font-size':14,'font-weight':800,fill:COL.ink})+'</g>';
+  return SVG(w,H,s,'ramp');
+}
+function genMach(d){
+  const t=R.pick(d===1?['pf','pf','ramp']:d===2?['pf','pd','ramp','rampL']:['pd','ramp','rampL','pf']);
+  if(t==='pf'||t==='pd'){
+    const n=R.pick(d===1?[1,2,2]:[2,3,4,5]),Wt=n*R.int(2,12)*(n>3?1:2)/ (n>3?1:1);const W=n*R.int(2,15);
+    if(t==='pf')return numQ({lesson:'mach',sub:'pul',diff:d,text:`نظام بكرات مثالي (بلا احتكاك). ما القوة اللازمة لرفع الثقل ${W} نيوتن؟ (بالنيوتن)`,fig:pulleyFig(n,W),ans:W/n,hints:[W/n+1,W*n,W/n-1||2,W],exp:`القوة = الثقل ÷ عدد الحبال الحاملة للثقل: ${ltr(W+' ÷ '+n+' = <b>'+(W/n)+'</b>')} نيوتن.${n===1?'<br>البكرة الثابتة (حبل واحد) لا تقلل القوة، بل تغيّر اتجاهها فقط.':''}`,hint:'عُدّ الحبال التي ترفع الثقل مباشرة.'});
+    const hh=R.int(1,5)*1,pulled=n*hh;
+    return numQ({lesson:'mach',sub:'pdist',diff:d,text:`في هذا النظام ارتفع الثقل ${hh} أمتار. كم متراً من الحبل يجب أن نسحبه؟`,fig:pulleyFig(n,W),ans:pulled,hints:[pulled+n,hh,pulled-hh,pulled+1],exp:`ما نوفّره في القوة ندفعه في المسافة: كل حبل حامل يقصر ${hh} م. المسافة المسحوبة = ${ltr(n+' × '+hh+' = <b>'+pulled+'</b>')} م.`,hint:'تقليل القوة يعني زيادة المسافة بالنسبة نفسها.'});
+  }
+  for(;;){const h=R.int(1,5),L=h*R.int(2,5),Wt=R.int(2,10)*L/h>200?0:R.int(2,12)*h;if(!Wt||Wt*h%L)continue;const F=Wt*h/L;if(F<1||!Number.isInteger(F))continue;
+    if(t==='ramp')return numQ({lesson:'mach',sub:'ramp',diff:d,text:`جسم وزنه ${Wt} نيوتن يُسحب على مستوى مائل أملس طوله ${L} م وارتفاعه ${h} م. ما القوة اللازمة؟`,fig:rampFig(Wt,h,L),ans:F,hints:[F+1,Wt*L/h,Wt,F*2],exp:`المستوى المائل: <b>القوة × الطول = الوزن × الارتفاع</b>.<br>${ltr('ق × '+L+' = '+Wt+' × '+h)} ، فالقوة = ${ltr(Wt*h+' ÷ '+L+' = <b>'+F+'</b>')} نيوتن.`,hint:'القوة × طول المستوى = الوزن × الارتفاع.'});
+    return numQ({lesson:'mach',sub:'rampL',diff:d,text:`جسم وزنه ${Wt} نيوتن يُرفع بقوة ${F} نيوتن على مستوى أملس ارتفاعه ${h} م. ما طول المستوى؟`,fig:rampFig(Wt,h,'؟'),ans:L,hints:[L+1,L-1,Wt,h*F],exp:`${ltr('القوة × الطول = الوزن × الارتفاع')} ، أي ${ltr(F+' × ل = '+Wt+' × '+h+' = '+Wt*h)} ، فالطول = ${ltr(Wt*h+' ÷ '+F+' = <b>'+L+'</b>')} م.`,hint:'الطول = (الوزن × الارتفاع) ÷ القوة.'});}
+}
+/* ---- 3) التروس ---- */
+function gearFig(gs,cw0){ // gs: [{t:أسنان,lbl}] ؛ الأول جهة اليمين
+  const sc=5.2,pad=14;let x=0,xs=[];gs.forEach((g,i)=>{const r=g.t*sc/2;if(i===0)x=r;else x+=gs[i-1].t*sc/2+r-4;xs.push(x);});
+  const tot=x+gs[gs.length-1].t*sc/2+pad,maxr=Math.max(...gs.map(g=>g.t))*sc/2,H=maxr*2+50,W=tot+pad;let s='';
+  gs.forEach((g,i)=>{const r=g.t*sc/2,cx=W-pad-xs[i],cy=H/2-4;
+    s+=circ(cx,cy,r,{fill:['#dbe4ff','#ffe7c2','#d1fae5','#fde2f3'][i%4],stroke:'#475569','stroke-width':3})+circ(cx,cy,r+5,{fill:'none',stroke:'#475569','stroke-width':8,'stroke-dasharray':`${(2*Math.PI*(r+5))/(g.t*2)} ${(2*Math.PI*(r+5))/(g.t*2)}`,opacity:.55})+circ(cx,cy,5,{fill:'#475569'})
+     +text(cx,cy+(g.arrow?-14:-1),g.t,{'font-size':Math.min(20,r*.55),'font-weight':800,fill:COL.ink});
+    if(g.arrow){s+=`<path d="M${cx-14} ${cy+12} A14 14 0 1 ${g.arrow>0?1:0} ${cx+14} ${cy+12}" fill="none" stroke="${COL.red}" stroke-width="2.5"/>`+arrowTip(g.arrow>0?cx+14:cx-14,cy+12,g.arrow>0?Math.PI/2:Math.PI/2,7,COL.red);}
+    if(g.lbl)s+=text(cx,cy+r+24,g.lbl+' — '+g.t+' سنّاً',{'font-size':14,'font-weight':800,fill:COL.purple});});
+  return SVG(W,H,s,'gears');
+}
+function genGear(d){
+  const t=R.pick(d===1?['dir','dir','fast']:d===2?['turn','dir','fast','turn']:['turn3','dir','turn','turn3']);
+  const sz=[8,10,12,15,16,20,24,30,40];
+  if(t==='dir'){const n=R.pick(d===1?[2,3]:[3,4,5]),gs=Array.from({length:n},(_,i)=>({t:R.pick([10,12,16,20]),lbl:'ABCDE'[i]==='A'?'أ':'ABCDE'[i]==='B'?'ب':'ABCDE'[i]==='C'?'ج':'ABCDE'[i]==='D'?'د':'هـ'}));
+    gs[0].arrow=R.pick([1,-1]);const cw=gs[0].arrow>0,same=(n-1)%2===0,ansCW=same?cw:!cw;
+    const nm=gs[n-1].lbl;const A=ansCW?'مع عقارب الساعة':'عكس عقارب الساعة';
+    return mkQ({lesson:'gear',sub:'dir',diff:d,text:`الترس (أ) يدور ${cw?'مع':'عكس'} عقارب الساعة. في أي اتجاه يدور الترس (${nm})؟ (الأول من اليمين)`,fig:gearFig(gs),opts:[A,ansCW?'عكس عقارب الساعة':'مع عقارب الساعة','لا يدور','يتأرجح بلا دوران'],
+      exp:`كل ترسين متجاورين يدوران <b>باتجاهين متعاكسين</b>. بين (أ) و(${nm}) توجد ${n-1} خطوة تعاكس، ${same?'وهو عدد زوجي فيعود الاتجاه نفسه':'وهو عدد فردي فينعكس الاتجاه'}. إذن الترس (${nm}) يدور <b>${A}</b>.`,hint:'الترس الذي يلي ترساً يدور بعكسه.'});}
+  if(t==='fast'){const a=R.pick(sz.slice(0,5)),b=R.pick(sz.slice(4));if(a===b)return genGear(d);
+    const A=R.chance(.5),big=Math.max(a,b),sm=Math.min(a,b),g=[{t:A?big:sm,lbl:'أ'},{t:A?sm:big,lbl:'ب'}];const ans=A?'الترس (ب) أسرع دوراناً':'الترس (أ) أسرع دوراناً';
+    return mkQ({lesson:'gear',sub:'fast',diff:d,text:'ترسان متعشّقان. أيهما يدور أسرع (أكثر دورات في الدقيقة)؟',fig:gearFig(g),opts:[ans,A?'الترس (أ) أسرع دوراناً':'الترس (ب) أسرع دوراناً','يدوران بالسرعة نفسها','لا يمكن التحديد'],
+      exp:`الترس الأصغر عدد أسنانه أقل، فيكمل دورة أسرع ليواكب الأكبر. الأصغر هو الترس ${A?'(ب)':'(أ)'} ${ltr('('+sm+' سنّاً مقابل '+big+')')}.`,hint:'عدد الدورات يتناسب عكسياً مع عدد الأسنان.'});}
+  if(t==='turn'){for(;;){const a=R.pick(sz),b=R.pick(sz),tn=R.int(2,12);if(a===b||(a*tn)%b)continue;const ans=a*tn/b;
+    return numQ({lesson:'gear',sub:'turn',diff:d,text:`الترس (أ) ${a} سنّاً ويدور ${tn} دورات. كم دورة يدورها الترس (ب) (${b} سنّاً) المتعشّق معه؟`,fig:gearFig([{t:a,lbl:'أ'},{t:b,lbl:'ب'}]),ans,hints:[ans+1,ans-1||ans+2,tn*b/a,tn],exp:`عدد الأسنان التي مرّت هو نفسه للترسين: ${ltr(a+' × '+tn+' = '+a*tn)} سنّاً. دورات (ب) = ${ltr(a*tn+' ÷ '+b+' = <b>'+ans+'</b>')}.`,hint:'عدد الأسنان × عدد الدورات متساوٍ للترسين.'});}}
+  for(;;){const a=R.pick([8,12,16,20]),b=R.pick([8,12,16,20,24]),c=R.pick([8,12,16,24,30]),tn=R.int(2,10);if((a*tn)%c)continue; // الترس الأوسط لا يغيّر النسبة
+    const ans=a*tn/c;
+    return numQ({lesson:'gear',sub:'turn3',diff:d,text:`ثلاثة تروس متعشّقة: (أ) ${a} سنّاً يدور ${tn} دورات. كم دورة يدورها الترس الأخير (ج) (${c} سنّاً)؟ (الترس الأوسط ${b} سنّاً)`,fig:gearFig([{t:a,lbl:'أ'},{t:b,lbl:'ب'},{t:c,lbl:'ج'}]),ans,hints:[ans+1,ans-1||ans+2,a*tn/b,tn],exp:`الترس الأوسط (ب) <b>لا يؤثر في النسبة</b>، فهو يمرّر الحركة فقط. عدد الأسنان المارّة = ${ltr(a+' × '+tn+' = '+a*tn)} ، ودورات (ج) = ${ltr(a*tn+' ÷ '+c+' = <b>'+ans+'</b>')}.`,hint:'تجاهل الترس الأوسط واحسب بين الأول والأخير.'});}
+}
+/* ---- 4) الدوائر الكهربائية ---- */
+function circFig(kind,sw,main,burn){ // kind: 'series'|'par'؛ sw: مصفوفة مفاتيح (true=مغلق)
+  const n=sw.length,W=380,H=kind==='par'?230:150;let s='';const top=40,bot=kind==='par'?190:110,xl=30,xr=W-30;
+  const wire=(x1,y1,x2,y2)=>line(x1,y1,x2,y2,{stroke:'#475569','stroke-width':3,'stroke-linecap':'round'});
+  const bulb=(x,y,i,on)=>circ(x,y,17,{fill:on?'#fde047':'#f1f5f9',stroke:on?'#ca8a04':'#94a3b8','stroke-width':3})+(on?[...Array(8)].map((_,k)=>{const a=k*Math.PI/4;return line(x+Math.cos(a)*22,y+Math.sin(a)*22,x+Math.cos(a)*29,y+Math.sin(a)*29,{stroke:'#ca8a04','stroke-width':2.5});}).join(''):'')+line(x-8,y-8,x+8,y+8,{stroke:burn===i?COL.red:(on?'#ca8a04':'#94a3b8'),'stroke-width':burn===i?4:2})+line(x+8,y-8,x-8,y+8,{stroke:burn===i?COL.red:(on?'#ca8a04':'#94a3b8'),'stroke-width':burn===i?4:2})+text(x,y+40,['أ','ب','ج'][i],{'font-size':14,'font-weight':800,fill:COL.purple});
+  const swit=(x,y,closed,vert)=>vert?(closed?wire(x,y-16,x,y+16):wire(x,y-16,x,y-2)+wire(x,y-2,x+12,y+12))+circ(x,y-16,3.5,{fill:'#475569'})+circ(x,y+16,3.5,{fill:'#475569'}):(closed?wire(x-18,y,x+18,y):wire(x-18,y,x-6,y)+wire(x-6,y,x+12,y-14))+circ(x-18,y,3.5,{fill:'#475569'})+circ(x+18,y,3.5,{fill:'#475569'});
+  // البطارية على اليمين
+  const bx=xr,by=(top+bot)/2;
+  s+=wire(bx,top,bx,by-12)+wire(bx,by+12,bx,bot)+line(bx-14,by-12,bx+14,by-12,{stroke:'#475569','stroke-width':4})+line(bx-8,by+6,bx+8,by+6,{stroke:'#475569','stroke-width':8})+text(bx-30,by-2,'بطارية',{'font-size':11,'font-weight':700,fill:COL.gray});
+  if(kind==='series'){
+    s+=wire(xl,top,xl,bot)+wire(xl,bot,xr,bot);
+    const segs=n+(main!==null?1:0),step=(xr-xl-40)/ (segs);let x=xr-20;
+    s+=wire(xr,top,xr-20,top);
+    const items=[];if(main!==null)items.push({t:'sw',c:main});for(let i=0;i<n;i++)items.push({t:'bl',i});
+    // المفاتيح الفرعية تُعتبر ضمن السلسلة أيضاً
+    const parts=[];items.forEach(it=>{parts.push(it);});
+    const sp=(xr-20-xl)/(parts.length+0);let cx=xr-20;
+    parts.forEach((p,k)=>{const nx=xr-20-(k+1)*sp,mid=(cx+nx)/2;s+=wire(cx,top,mid+(p.t==='sw'?18:17),top);if(p.t==='sw')s+=swit(mid,top,p.c,false);else s+=bulb(mid,top,p.i,lit(p.i));s+=wire(mid-(p.t==='sw'?18:17),top,nx,top);cx=nx;});
+    s+=wire(cx,top,xl,top);
+    function lit(i){return (main===null||main)&&sw.every(v=>v)&&burn===null;}
+  }else{
+    s+=wire(xr,top,xl+10,top)+wire(xr,bot,xl+10,bot);
+    if(main!==null){s=s.replace(wire(xr,top,xl+10,top),wire(xr,top,xr-70,top)+swit(xr-90,top,main,false)+wire(xr-108,top,xl+10,top));}
+    const sp=(xr-60-(xl+10))/n;
+    for(let i=0;i<n;i++){const x=xr-60-(i+.5)*sp+10;s+=wire(x,top,x,top+26)+swit(x,top+42,sw[i],true)+wire(x,top+58,x,top+80)+bulb(x,(top+bot)/2+38,i,(main===null||main)&&sw[i]&&burn!==i)+wire(x,(top+bot)/2+55,x,bot);}
+  }
+  return SVG(W,H+20,s,'circ');
+}
+function genCirc(d){
+  const t=R.pick(d===1?['count','burn']:['count','count','burn','count2']);
+  if(t==='burn'){const par=R.chance(.5),n=3,b=R.int(0,2),sw=[true,true,true];
+    const ans=par?'يبقى الباقيان مضيئين بالسطوع نفسه':'ينطفئ الباقيان';
+    return mkQ({lesson:'circ',sub:'burn',diff:d,text:`المصباح (${['أ','ب','ج'][b]}) احترق (عليه علامة ✕ حمراء). ماذا يحدث للمصباحين الآخرين؟`,fig:circFig(par?'par':'series',sw,null,b),opts:[ans,par?'ينطفئ الباقيان':'يبقى الباقيان مضيئين','يزداد سطوعهما','يخفت سطوعهما ويبقيان مضيئين'],
+      exp:par?'التوصيل على <b>التوازي</b>: لكل مصباح مسار مستقل للتيار، فاحتراق أحدها لا يقطع مسار الآخرين.':'التوصيل على <b>التوالي</b>: مسار واحد للتيار يمر بكل المصابيح، فاحتراق أحدها يقطع المسار فتنطفئ كلها.',hint:'هل للتيار مسار واحد أم عدة مسارات؟'});}
+  const par=d===1?R.chance(.5):R.chance(.6),n=3,main=d===1?null:R.pick([true,false,true]);
+  let sw;
+  if(par){sw=[R.chance(.6),R.chance(.6),R.chance(.6)];if(d===1)main;}else sw=[true,true,true];
+  let on;
+  if(par)on=(main===null||main)?sw.filter(Boolean).length:0;
+  else{on=0;}
+  if(!par){ // توالٍ: مفتاح رئيسي واحد فقط يحدد
+    const m=d===1?R.chance(.5):main;const mm=m===null?true:m;
+    on=mm?3:0;
+    return numQ({lesson:'circ',sub:'series',diff:d,text:`كم مصباحاً يضيء في هذه الدائرة (توصيل على التوالي)؟`,fig:circFig('series',sw,d===1?mm:m,null),ans:on,hints:[1,2,3,0].filter(x=>x!==on).concat([4]),exp:mm?'المفتاح مغلق فالدائرة مكتملة، والتوصيل على التوالي يمرّر التيار في كل المصابيح: تضيء الثلاثة.':'المفتاح مفتوح فالدائرة مقطوعة، فلا يمر التيار ولا يضيء أي مصباح.',hint:'الدائرة المفتوحة لا يمر فيها تيار.'});}
+  const ex=on;
+  return numQ({lesson:'circ',sub:'par',diff:d,text:`كم مصباحاً يضيء في هذه الدائرة (التوصيل على التوازي)؟ (المفتاح المغلق يصل السلك، والمفتوح يقطعه)`,fig:circFig('par',sw,main,null),ans:ex,hints:[ex+1,ex-1>=0?ex-1:ex+2,3,0].filter(x=>x!==ex),exp:`${main===false?'المفتاح الرئيسي <b>مفتوح</b> فيُقطع التيار عن كل الفروع: لا يضيء شيء.':`${main===true?'المفتاح الرئيسي مغلق. ':''}كل فرع مستقل: يضيء المصباح الذي مفتاحه مغلق فقط. عدد المضيئة = <b>${ex}</b>.`}`,hint:'ابدأ بالمفتاح الرئيسي إن وُجد، ثم افحص كل فرع على حدة.'});
+}
+/* ---- 5) تصميم التجارب ---- */
+const FACS=[['الضوء',['ضوء','ظل']],['الماء',['كثير','قليل']],['التربة',['رملية','طينية']],['الحرارة',['دافئ','بارد']],['السماد',['بسماد','بدون']]];
+function expTable(rows,cols,mark){ // cols: [{name,vals}] ؛ الأول من اليمين
+  const cw=86,rh=34,lw=96,W=lw+cols.length*cw+10,H=(rows.length+1)*rh+10;let s='';
+  s+=rect(5,5,W-10,rh,{rx:6,fill:'#eef2ff'});
+  cols.forEach((c,i)=>{const x=W-5-lw-(i+.5)*cw;s+=text(x,5+rh/2,c.name,{'font-size':15,'font-weight':800,fill:COL.purple});});
+  rows.forEach((r,j)=>{const y=5+(j+1)*rh;s+=line(5,y,W-5,y,{stroke:'#e2e8f0'})+text(W-5-lw/2,y+rh/2,r,{'font-size':14,'font-weight':800,fill:COL.ink});
+    cols.forEach((c,i)=>{const x=W-5-lw-(i+.5)*cw;s+=text(x,y+rh/2,c.vals[j],{'font-size':14,fill:COL.ink});});});
+  return SVG(W,H,s,'etable');
+}
+const VAR_T=[
+ {s:'يريد طالب معرفة أثر درجة حرارة الماء في سرعة ذوبان السكر.',vs:['درجة حرارة الماء','سرعة ذوبان السكر','كمية السكر','حجم الماء']},
+ {s:'يدرس طالب كيف يؤثر طول البندول في زمن الاهتزازة الواحدة.',vs:['طول البندول','زمن الاهتزازة','كتلة الثقل','زاوية الإطلاق']},
+ {s:'يختبر طالب أثر كمية السماد في ارتفاع نبتة الفول.',vs:['كمية السماد','ارتفاع النبتة','نوع التربة','كمية الماء']},
+ {s:'يريد طالب معرفة أثر زاوية ميل المنحدر في المسافة التي تقطعها سيارة لعبة.',vs:['زاوية الميل','المسافة المقطوعة','السيارة المستخدمة','سطح الأرض']},
+ {s:'يبحث طالب في أثر مساحة الورقة في زمن سقوط ورقة مطوية من الارتفاع نفسه.',vs:['مساحة الورقة','زمن السقوط','ارتفاع الإفلات','نوع الورق']},
+ {s:'يقيس طالب أثر لون العلبة في ارتفاع درجة حرارة الماء داخلها تحت الشمس.',vs:['لون العلبة','ارتفاع درجة الحرارة','حجم الماء','مدة التعرض للشمس']}
+];
+function genExp(d){
+  if(d===1&&R.chance(.5)||R.chance(.35)){const v=R.pick(VAR_T),ask=R.chance(.5);
+    const ans=ask?v.vs[0]:v.vs[1];
+    return mkQ({lesson:'exp',sub:'var',diff:d,text:`${v.s}<br>ما <b>${ask?'المتغيّر المستقل (الذي يغيّره الطالب عمداً)':'المتغيّر التابع (الذي يقيسه الطالب ليرى الأثر)'}</b> في هذه التجربة؟`,opts:[ans,...(ask?[v.vs[1],v.vs[2],v.vs[3]]:[v.vs[0],v.vs[2],v.vs[3]])],
+      exp:`المتغيّر المستقل = ما <b>نغيّره</b> (${v.vs[0]})، والتابع = ما <b>نقيسه</b> (${v.vs[1]})، والبقية عوامل <b>تُثبَّت</b> حتى تكون التجربة عادلة. الجواب: <b>${ans}</b>.`,hint:'المستقل يُغيَّر، التابع يُقاس، والباقي يُثبَّت.'});}
+  const fs=R.shuffle(FACS).slice(0,3),ti=0,o1=1,o2=2,flip=(base,i)=>base.map((v,k)=>k===i?1-v:v);
+  const base=fs.map(()=>R.int(0,1)),A=base,B=flip(base,ti),C=flip(flip(base,ti),o1),D=flip(base,o2);
+  let S=[A,B,C,D],idx=R.shuffle([0,1,2,3]),names=['أ','ب','ج','د'],cols=idx.map((si,k)=>({name:names[k],vals:S[si].map((v,f)=>fs[f][1][v])}));
+  const nm=si=>names[idx.indexOf(si)],pr=(a,b)=>'الجهازان '+[a,b].map(nm).sort((x,y)=>names.indexOf(x)-names.indexOf(y)).join(' و ').replace(/^/,'');
+  const pair=(a,b)=>{const p=[nm(a),nm(b)].sort((x,y)=>names.indexOf(x)-names.indexOf(y));return `الحالتان ${p[0]} و${p[1]}`;};
+  const ans=pair(0,1),dist=[pair(0,2),pair(0,3),pair(1,3),pair(2,3),pair(1,2)];
+  const rows=fs.map(f=>f[0]);
+  return mkQ({lesson:'exp',sub:'fair',diff:d,kind:'text',text:`أُجريت أربع تجارب على نباتات بظروف مختلفة (انظر الجدول). لاختبار أثر <b>${fs[ti][0]}</b> وحده في نمو النبات، أي حالتين يجب مقارنتهما؟`,fig:expTable(rows,cols),opts:[ans,...R.shuffle(dist).slice(0,3)],
+    exp:`التجربة العادلة تغيّر <b>عاملاً واحداً فقط</b> (${fs[ti][0]}) وتثبّت كل العوامل الأخرى. الحالتان ${nm(0)} و${nm(1)} تختلفان في ${fs[ti][0]} فقط، أما بقية الأزواج فتختلف في أكثر من عامل أو في عامل آخر.`,hint:'ابحث عن حالتين تتشابهان في كل شيء ما عدا العامل المراد اختباره.'});
+}
+const SCI_LESSONS=[
+ {id:'lever',n:1,title:'الروافع والاتزان',icon:'⚖️',blurb:'اتزان الساق: الثقل × البعد، ومن يهبط؟ وأين نضع الثقل؟',gen:genLever,subs:{bal:'ثقل مجهول',dist:'بعد مجهول',side:'من يهبط؟',two:'ثقلان على جهة'}},
+ {id:'mach',n:2,title:'البكرات والمستوى المائل',icon:'🏗️',blurb:'كيف تقلل الآلة القوة؟ عدد الحبال، والمسافة المسحوبة، والمنحدر.',gen:genMach,subs:{pul:'قوة البكرات',pdist:'مسافة الحبل',ramp:'قوة المنحدر',rampL:'طول المنحدر'}},
+ {id:'gear',n:3,title:'التروس وانتقال الحركة',icon:'⚙️',blurb:'اتجاه الدوران، والترس الأسرع، وعدد الدورات.',gen:genGear,subs:{dir:'اتجاه الدوران',fast:'الأسرع دوراناً',turn:'عدد الدورات',turn3:'ثلاثة تروس'}},
+ {id:'circ',n:4,title:'الدوائر الكهربائية',icon:'💡',blurb:'توالٍ وتوازٍ: من يضيء ومن ينطفئ؟',gen:genCirc,subs:{series:'توالٍ',par:'توازٍ',burn:'احتراق مصباح'}},
+ {id:'exp',n:5,title:'تصميم التجارب',icon:'🧪',blurb:'المتغيّر المستقل والتابع، والتجربة العادلة بعامل واحد.',gen:genExp,subs:{var:'أنواع المتغيّرات',fair:'التجربة العادلة'}}
+];
+
+/* ===== شروح الوحدة العلمية ===== */
+const qOf=(g,pred,d)=>{let q,n=0;do{q=g(d);}while(pred&&!pred(q)&&n++<400);return q;};
+Object.assign(LEARN,{
+lever:()=>[
+ {t:'قانون الرافعة',icon:'⚖️',c:'#10b981',html:`<p>الساق تتزن حين يتساوى <b>الدوران (العزم)</b> في الجهتين. العزم = <b>الثقل × بعده عن نقطة الارتكاز</b>.</p>${box('rule','⚖️ شرط الاتزان','ثقل يسار × بعد يسار = ثقل يمين × بعد يمين')}${fig(leverFig([{pos:-4,w:3},{pos:2,w:6}]),'٣ × ٤ = ٦ × ٢ = ١٢ ← متزنة')}`},
+ {t:'ثلاث قواعد ذهبية',icon:'💡',c:'#4f6ef7',html:`${box('tip','١) بعيد = أقوى','ثقل صغير بعيد عن الارتكاز قد يوازن ثقلاً كبيراً قريباً.')}${box('tip','٢) اجمع العزوم','إن وُجد أكثر من ثقل في جهة فاجمع (ثقل × بعد) لكل منها.')}${box('tip','٣) الأكبر عزماً يهبط','قارن مجموعي العزم: الجهة ذات القيمة الأكبر تهبط.')}`},
+ {t:'مثال محلول: ثقل مجهول',icon:'🧩',c:'#f59e0b',html:workedEx(qOf(genLever,q=>q.sub==='bal',1))},
+ {t:'مثال محلول: من يهبط؟',icon:'⬇️',c:'#8b5cf6',html:workedEx(qOf(genLever,q=>q.sub==='side',3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الجمع بدل الضرب','لا تجمع الثقل مع البعد! اضربهما.')+box('trap','فخ قياس البعد','البعد يُقاس من <b>نقطة الارتكاز</b> لا من طرف الساق.')}
+],
+mach:()=>[
+ {t:'الآلة لا تعطي شغلاً مجانياً',icon:'🏗️',c:'#10b981',html:`<p>الآلات البسيطة تقلل <b>القوة</b> لكنها تزيد <b>المسافة</b> بالنسبة نفسها.</p>${box('rule','البكرات','القوة = الثقل ÷ عدد الحبال الحاملة، والمسافة المسحوبة = الارتفاع × عدد الحبال.')}${box('rule','المستوى المائل','القوة × الطول = الوزن × الارتفاع')}${fig(pulleyFig(4,40),'مثال: ٤ حبال تحمل ٤٠ نيوتن ← القوة ١٠ نيوتن')}`},
+ {t:'المستوى المائل',icon:'📐',c:'#4f6ef7',html:`${fig(rampFig(30,2,6),'القوة = ٣٠ × ٢ ÷ ٦ = ١٠ نيوتن')}${box('tip','كلما طال المنحدر قلّت القوة','لهذا نصعد الجبال بطرق متعرجة طويلة.')}`},
+ {t:'مثال محلول: بكرات',icon:'🪢',c:'#f59e0b',html:workedEx(qOf(genMach,q=>q.sub==='pul',2))},
+ {t:'مثال محلول: منحدر',icon:'⛰️',c:'#8b5cf6',html:workedEx(qOf(genMach,q=>q.sub==='ramp',2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ عدّ الحبال','عُدّ الحبال التي <b>ترفع الثقل مباشرة</b> فقط، لا الحبل الذي تسحب منه إن كان يمر على بكرة ثابتة بلا حمل.')+box('trap','فخ الارتفاع والطول','في المنحدر: الارتفاع (رأسي) غير الطول (على السطح المائل).')}
+],
+gear:()=>[
+ {t:'اتجاه الحركة',icon:'⚙️',c:'#10b981',html:`<p>كل ترسين متعشّقين يدوران <b>باتجاهين متعاكسين</b>.</p>${fig(gearFig([{t:16,lbl:'أ',arrow:1},{t:16,lbl:'ب',arrow:-1},{t:16,lbl:'ج',arrow:1}]),'أ ↻ ، ب ↺ ، ج ↻ : الاتجاه يتناوب')}`},
+ {t:'السرعة وعدد الدورات',icon:'🔄',c:'#4f6ef7',html:`${box('rule','الأسنان المارّة متساوية','أسنان أ × دورات أ = أسنان ب × دورات ب')}${box('tip','الأصغر أسرع','الترس الأقل أسناناً يدور دورات أكثر.')}${box('tip','الترس الأوسط ساكن في النسبة','في سلسلة تروس، لا يؤثر الترس الأوسط في النسبة بين الأول والأخير، لكنه يحدد الاتجاه.')}`},
+ {t:'مثال محلول: عدد الدورات',icon:'🔢',c:'#f59e0b',html:workedEx(qOf(genGear,q=>q.sub==='turn',2))},
+ {t:'مثال محلول: اتجاه',icon:'↻',c:'#8b5cf6',html:workedEx(qOf(genGear,q=>q.sub==='dir',2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ القسمة المقلوبة','الترس الأكبر يدور <b>أقل</b>؛ لذلك الدورات = (أسنان الأول × دوراته) ÷ أسنان الثاني.')}
+],
+circ:()=>[
+ {t:'مساران مختلفان',icon:'💡',c:'#10b981',html:`${box('rule','التوالي','مسار واحد: إن انقطع في أي مكان ينطفئ الجميع.')}${box('rule','التوازي','مسارات متعددة: لكل فرع مفتاحه، وتعمل الفروع المغلقة مستقلة.')}${fig(circFig('par',[true,false,true],true,null),'توازٍ: يضيء المصباحان (أ) و(ج) لأن مفتاح (ب) مفتوح')}`},
+ {t:'كيف تحلل الدائرة',icon:'🧭',c:'#4f6ef7',html:steps(['ابدأ بالمفتاح الرئيسي: مفتوح؟ فلا شيء يعمل.','هل التوصيل توالٍ أم توازٍ؟','في التوازي افحص كل فرع على حدة.','المصباح المحترق يقطع مساره هو فقط في التوازي.'])},
+ {t:'مثال محلول: التوازي',icon:'🔆',c:'#f59e0b',html:workedEx(qOf(genCirc,q=>q.sub==='par',2))},
+ {t:'مثال محلول: احتراق مصباح',icon:'💥',c:'#8b5cf6',html:workedEx(qOf(genCirc,q=>q.sub==='burn',1))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ المفتاح الرئيسي','لا تنظر إلى مفاتيح الفروع قبل أن تتأكد أن المفتاح الرئيسي مغلق.')}
+],
+exp:()=>[
+ {t:'المتغيّرات الثلاثة',icon:'🧪',c:'#10b981',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr><tr><td>مستقل</td><td>ما نغيّره عمداً</td><td>كمية الضوء</td></tr><tr><td>تابع</td><td>ما نقيسه لنرى الأثر</td><td>ارتفاع النبتة</td></tr><tr><td>ثابت</td><td>ما نُبقيه كما هو</td><td>الماء ونوع التربة</td></tr></table></div>`},
+ {t:'التجربة العادلة',icon:'⚖️',c:'#4f6ef7',html:box('rule','عامل واحد فقط','لاختبار أثر عامل: غيّره وحده وثبّت كل ما عداه. وإلا لن تعرف أيّ عامل سبّب النتيجة.')+box('tip','طريقة سريعة','قارن حالتين في الجدول: إن اختلفتا في عاملين فالمقارنة غير عادلة.')},
+ {t:'مثال محلول: المتغيّرات',icon:'🔬',c:'#f59e0b',html:workedEx(qOf(genExp,q=>q.sub==='var',1))},
+ {t:'مثال محلول: التجربة العادلة',icon:'📋',c:'#8b5cf6',html:workedEx(qOf(genExp,q=>q.sub==='fair',2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الاختلاف المزدوج','حالتان تختلفان في العامل المطلوب وعامل آخر معه: لا تصلحان للمقارنة.')}
+]
+});
+
+/* ===== الوحدة الثالثة: الاستدلال اللغوي وفهم المقروء ===== */
+const uniqKeep=a=>{const s=new Set(),o=[];a.forEach(x=>{if(!s.has(x)){s.add(x);o.push(x);}});return o;};
+/* ---- 1) التناظر اللفظي ---- */
+const ANA={
+ tool:{n:'أداة ← وظيفتها',p:(a,b)=>`«${a}» أداة تُستعمل في «${b}»`,ps:[['قلم','الكتابة'],['مقص','القص'],['مكنسة','الكنس'],['إبرة','الخياطة'],['منشار','النشر'],['مطرقة','الطرق'],['مفتاح','الفتح'],['ميزان','الوزن']]},
+ part:{n:'جزء ← كل',p:(a,b)=>`«${a}» جزء من «${b}»`,ps:[['عجلة','سيارة'],['ورقة','شجرة'],['صفحة','كتاب'],['إصبع','يد'],['غرفة','منزل'],['جناح','طائرة'],['حرف','كلمة'],['شاشة','حاسوب']]},
+ anto:{n:'ضد (عكس)',p:(a,b)=>`«${a}» عكس «${b}»`,ps:[['كبير','صغير'],['حار','بارد'],['طويل','قصير'],['سريع','بطيء'],['قوي','ضعيف'],['غني','فقير'],['نور','ظلام'],['صدق','كذب']]},
+ syno:{n:'مرادف (بمعنى)',p:(a,b)=>`«${a}» و«${b}» بمعنى متقارب`,ps:[['أسد','ليث'],['سيف','حسام'],['بيت','منزل'],['جميل','حسن'],['شجاع','جريء'],['كريم','سخي'],['ذكي','فطن'],['قمر','بدر']]},
+ place:{n:'مكان ← من يعمل فيه',p:(a,b)=>`في «${a}» يعمل «${b}»`,ps:[['مستشفى','طبيب'],['مدرسة','معلم'],['مخبز','خباز'],['مزرعة','مزارع'],['محكمة','قاضٍ'],['مطبخ','طباخ'],['مصنع','عامل'],['مطار','طيار']]},
+ type:{n:'نوع ← فئته',p:(a,b)=>`«${a}» نوع من «${b}»`,ps:[['تفاح','فاكهة'],['نسر','طائر'],['وردة','نبات'],['حديد','معدن'],['قطة','حيوان'],['قميص','ملابس'],['سيارة','مركبة'],['عدس','بقول']]},
+ cause:{n:'سبب ← نتيجة',p:(a,b)=>`«${a}» يؤدي إلى «${b}»`,ps:[['جري','عرق'],['شمس','حرارة'],['نار','دخان'],['دراسة','نجاح'],['إهمال','فشل'],['تمرين','قوة'],['بذر','حصاد'],['مذاكرة','تفوق']]},
+ source:{n:'منتَج ← مصدره',p:(a,b)=>`«${a}» نحصل عليه من «${b}»`,ps:[['حليب','بقرة'],['عسل','نحلة'],['صوف','خروف'],['بيض','دجاجة'],['تمر','نخلة'],['زيت','زيتون'],['خشب','شجرة'],['حرير','دودة القز']]}
+};
+const ANA_BY={1:['tool','anto','syno','type','place'],2:['tool','part','anto','syno','place','type','source'],3:['part','cause','source','place','type','tool','syno']};
+function anaFig(a,b,c,d,rel){
+  const W=360,H=150;let s='';
+  const pill=(x,y,t,q)=>rect(x,y,110,40,{rx:20,fill:q?'#fff3dc':'#eef2ff',stroke:q?COL.orange:COL.blue,'stroke-width':q?3:2,'stroke-dasharray':q?'5 3':'0'})+text(x+55,y+20,t,{'font-size':17,'font-weight':800,fill:q?COL.orange:COL.ink});
+  const arr=(y)=>line(210,y+20,160,y+20,{stroke:COL.purple,'stroke-width':3})+arrowTip(150,y+20,Math.PI,11,COL.purple);
+  s+=pill(240,12,a)+arr(12)+pill(40,12,b)+pill(240,88,c)+arr(88)+pill(40,88,d,d==='؟');
+  s+=text(185,12+20-16,'',{})+text(185,76,rel,{'font-size':12,'font-weight':800,fill:COL.purple});
+  return SVG(W,H,s,'ana');
+}
+function genAna(d){
+  const keys=ANA_BY[d],k=R.pick(keys),r=ANA[k],ps=R.shuffle(r.ps),[A,B]=ps[0],[C,D]=ps[1];
+  const same=uniqKeep(ps.slice(2).map(p=>p[1])),other=[];Object.keys(ANA).filter(x=>x!==k).forEach(x=>ANA[x].ps.forEach(p=>other.push(p[1])));
+  const avoid=new Set([A,B,C,D]);let pool;
+  const o1=R.shuffle(other).filter(x=>!avoid.has(x)),s1=same.filter(x=>!avoid.has(x));
+  if(d===1)pool=o1;else if(d===2)pool=[...R.shuffle(s1).slice(0,2),...o1];else pool=[...R.shuffle(s1).slice(0,3),...o1];
+  const opts=[D,...uniqKeep(pool).filter(x=>x!==D).slice(0,3)];
+  return mkQ({lesson:'l_ana',sub:k,diff:d,text:`اختر الكلمة التي تكمل التناظر:<br><b class="ana">${A} : ${B} :: ${C} : ؟</b>`,fig:anaFig(A,B,C,'؟',r.n),opts,
+    exp:`<b>الخطوة ١:</b> نكتشف العلاقة بين الكلمتين الأوليين: ${r.p(A,B)}.<br><b>الخطوة ٢:</b> نطبّق العلاقة نفسها على «${C}»: ${r.p(C,D)}.<br>الجواب: <b>${D}</b>.`,expFig:anaFig(A,B,C,D,r.n),hint:'جرّب أن تصوغ العلاقة في جملة قصيرة ثم طبّقها على الزوج الثاني.'});
+}
+/* ---- 2) إكمال الجمل ---- */
+const CMPL=[
+ [1,'يحرص الطالب المجتهد على ____ دروسه كل يوم.','مراجعة',['إهمال','نسيان','تأجيل'],'المجتهد يراجع دروسه، أما الإهمال والنسيان والتأجيل فصفات لا تناسب «المجتهد».'],
+ [1,'كان الجو ____ فلبس الجميع المعاطف الثقيلة.','قارساً',['حاراً','لطيفاً','مشمساً'],'لبس المعاطف الثقيلة قرينة على شدة البرد، و«قارس» تعني شديد البرودة.'],
+ [1,'اشتهر حاتم الطائي بـ ____ فضُرب به المثل.','الكرم',['البخل','الجبن','الكسل'],'المثل المشهور «أكرم من حاتم»؛ فالصفة المقصودة الكرم.'],
+ [1,'من جدّ ____ ومن زرع حصد.','وجد',['تعب','نام','ضحك'],'المثل المشهور: «من جدّ وجد، ومن زرع حصد».'],
+ [1,'تتميز الصحراء بـ ____ الأمطار وارتفاع درجات الحرارة.','قلة',['كثرة','وفرة','غزارة'],'الصحراء جافة، فالأمطار فيها قليلة؛ والعطف على «ارتفاع الحرارة» يوافق صفة الجفاف.'],
+ [1,'لا يُعرف الصديق الحقيقي إلا وقت ____.','الشدة',['الرخاء','الفرح','الراحة'],'الصديق الحقيقي يظهر معدنه عند الأزمات والشدائد.'],
+ [1,'يُستخرج ____ من باطن الأرض ويُستعمل وقوداً للسيارات.','النفط',['الخشب','الرمل','الجليد'],'الوقود المستخرج من باطن الأرض هو النفط.'],
+ [2,'كان حديثه ____ لا يُمل منه، فأنصت الجميع باهتمام.','شيقاً',['مملاً','ثقيلاً','مبهماً'],'«لا يُمل منه» تعني أنه ممتع، والممتع يوصف بـ«شيّق».'],
+ [2,'أدّى ____ الأمطار إلى امتلاء الأودية بالماء.','غزارة',['ندرة','انقطاع','قلة'],'امتلاء الأودية يحتاج أمطاراً كثيرة، أي غزيرة.'],
+ [2,'من ____ وقته أضاع فرصاً كثيرة.','أهدر',['وفّر','نظّم','احترم'],'ضياع الفرص نتيجة إهدار الوقت لا تنظيمه.'],
+ [2,'حين اشتدت الرياح ____ الصيادون إلى الشاطئ.','عادوا',['أبحروا','ابتعدوا','تقدموا'],'اشتداد الرياح خطر في البحر، فيعود الصيادون إلى الشاطئ.'],
+ [2,'ازداد ____ بين الأشقاء بعدما اختلفوا على الميراث.','الخلاف',['الحب','التفاهم','التعاون'],'سياق «اختلفوا على الميراث» يدل على زيادة الخلاف.'],
+ [2,'تفوّق الفريق لأن أفراده ____ فيما بينهم بدلاً من التنافس السلبي.','تعاونوا',['تخاصموا','تنازعوا','تباعدوا'],'«بدلاً من التنافس السلبي» تشير إلى التعاون.'],
+ [2,'كان المعلم ____ في شرحه فلم يترك سؤالاً دون إجابة.','مفصّلاً',['مقتضباً','مختصراً','متردداً'],'عدم ترك سؤال دون إجابة يدل على التفصيل لا الاختصار.'],
+ [3,'على الرغم من ____ المسألة، توصّل إلى حلها بتفكيره المنظّم.','تعقيد',['بساطة','وضوح','سهولة'],'«على الرغم من» تفيد التعارض: صعوبة المسألة مقابل حلها، فالمناسب «تعقيد».'],
+ [3,'إن ____ الفرد عن مسؤولياته يُضعف المجتمع كله.','تخلّي',['قيام','التزام','اهتمام'],'الذي يُضعف المجتمع هو التخلّي عن المسؤولية لا القيام بها.'],
+ [3,'لم يكن قراره ____ بل جاء بعد دراسة متأنية.','متسرعاً',['مدروساً','حكيماً','منظماً'],'«بل جاء بعد دراسة» تقابل التسرع؛ فالمنفي هو القرار المتسرع.'],
+ [3,'يُعدّ ____ من أهم عوامل النجاح، إذ يدفع صاحبه إلى مواصلة العمل رغم الصعوبات.','الإصرار',['التردد','الكسل','التشاؤم'],'الذي يدفع لمواصلة العمل رغم الصعوبات هو الإصرار.'],
+ [3,'عُرف عن الخبير ____ في أحكامه؛ فلا يقول رأياً إلا بعد أن يتحقق من الأدلة.','التروّي',['التسرّع','الارتجال','التهور'],'التحقق من الأدلة قبل الحكم يعني التروّي.'],
+ [3,'بدت نتائج التجربة ____ لما توقعه الباحثون، فأعادوا النظر في فرضيتهم.','مخالفة',['موافقة','مطابقة','مشابهة'],'إعادة النظر في الفرضية تدل على أن النتائج جاءت مخالفة للتوقع.']
+];
+function genComp(d){
+  const pool=CMPL.filter(x=>x[0]===d),it=R.pick(pool.length?pool:CMPL);
+  return mkQ({lesson:'l_comp',sub:'lvl'+it[0],diff:d,text:`اختر الكلمة المناسبة لإكمال الجملة:<br><b class="ana">${it[1].replace('____','<span class="blank">________</span>')}</b>`,opts:[it[2],...it[3]],
+    exp:`نضع كل خيار مكان الفراغ ونسأل: هل يستقيم المعنى؟<br>${it[4]}<br>الجملة بعد الإكمال: «${it[1].replace('____','<b>'+it[2]+'</b>')}».`,hint:'ابحث في الجملة عن قرينة (كلمة أو عبارة) تدل على معنى الكلمة الناقصة.'});
+}
+/* ---- 3) المفردة الشاذة ---- */
+const CATS={
+ 'الفواكه':['تفاح','موز','برتقال','عنب','رمان','خوخ','تين'],'الخضروات':['جزر','خيار','بصل','بطاطس','كوسا','باذنجان','فجل'],
+ 'الطيور':['صقر','نسر','حمامة','عصفور','بجعة','بومة'],'الحيوانات البرية':['أسد','نمر','ذئب','فيل','زرافة','دب'],
+ 'الأدوات المدرسية':['قلم','مسطرة','ممحاة','براية','دفتر','مقلمة'],'الأثاث':['كرسي','طاولة','خزانة','سرير','أريكة','مكتب'],
+ 'وسائل النقل':['سيارة','قطار','طائرة','سفينة','دراجة','حافلة'],'المهن':['طبيب','مهندس','معلم','نجار','طيار','محاسب'],
+ 'الألوان':['أحمر','أزرق','أخضر','أصفر','بنفسجي','وردي'],'الكواكب':['عطارد','الزهرة','المريخ','المشتري','زحل','نبتون'],
+ 'أعضاء الجسم':['يد','رجل','عين','أذن','أنف','قلب'],'أدوات المطبخ':['ملعقة','شوكة','سكين','صحن','كأس','قدر'],
+ 'الظواهر الجوية':['مطر','برق','رعد','ثلج','ضباب','رياح'],'المدن السعودية':['جدة','الدمام','أبها','تبوك','بريدة','الطائف'],
+ 'العواصم العربية':['القاهرة','عمّان','دمشق','بغداد','مسقط','الخرطوم']
+};
+const NEAR=[['الفواكه','الخضروات'],['الطيور','الحيوانات البرية'],['الأثاث','أدوات المطبخ'],['الأدوات المدرسية','أدوات المطبخ'],['المدن السعودية','العواصم العربية'],['الكواكب','الظواهر الجوية']];
+const SYNSETS=[[['شجاع','جريء','باسل','مقدام'],'جبان','الشجاعة'],[['كريم','سخي','جواد','معطاء'],'بخيل','الكرم'],[['سريع','عاجل','خاطف','مستعجل'],'بطيء','السرعة'],[['ذكي','فطن','لبيب','نبيه'],'غبي','الذكاء'],[['ضخم','هائل','عملاق','جسيم'],'صغير','الضخامة'],[['حزين','كئيب','مهموم','متألم'],'سعيد','الحزن']];
+function genLOdd(d){
+  if(d===3||(d===2&&R.chance(.3))){const [sy,an,tp]=R.pick(SYNSETS),three=R.shuffle(sy).slice(0,3);
+    return mkQ({lesson:'l_odd',sub:'syn',diff:d,text:'أي الكلمات التالية تخرج عن معنى الكلمات الثلاث الأخرى؟',opts:[an,...three],exp:`الكلمات ${three.join('، ')} كلها تدل على «${tp}»، أما «<b>${an}</b>» فتدل على عكسها، فهي المفردة الشاذة.`,hint:'ابحث عن الكلمة التي تحمل معنى معاكساً لباقي الكلمات.'});}
+  let a,b;if(d===2){[a,b]=R.pick(NEAR);if(R.chance(.5))[a,b]=[b,a];}else{const ks=Object.keys(CATS);a=R.pick(ks);do{b=R.pick(ks);}while(b===a||NEAR.some(p=>p.includes(a)&&p.includes(b)));}
+  const three=R.shuffle(CATS[a]).slice(0,3),odd=R.pick(CATS[b]);
+  return mkQ({lesson:'l_odd',sub:d===2?'near':'cat',diff:d,text:'أي الكلمات التالية لا تنتمي إلى المجموعة؟',opts:[odd,...three],exp:`الكلمات ${three.join('، ')} من «${a}»، أما «<b>${odd}</b>» فهي من «${b}»، فهي المفردة الشاذة.`,hint:'اسأل: ما الصفة المشتركة بين ثلاث كلمات؟'});
+}
+/* ---- 4) المرادف والمضاد ---- */
+const VOC=[['شجاع','جريء','جبان'],['كريم','سخي','بخيل'],['ذكي','فطن','غبي'],['سريع','عاجل','بطيء'],['قوي','متين','ضعيف'],['غني','ثري','فقير'],['حزين','كئيب','سعيد'],['كبير','ضخم','صغير'],['جميل','حسن','قبيح'],['صادق','أمين','كاذب'],['نشيط','فعّال','كسول'],['هادئ','ساكن','صاخب'],['واسع','رحب','ضيق'],['قديم','عتيق','جديد'],['بعيد','نائٍ','قريب'],['ممتلئ','طافح','فارغ']];
+function genVoc(d){
+  const w=R.pick(VOC),syn=R.chance(.5),correct=syn?w[1]:w[2],wrongSelf=syn?w[2]:w[1];
+  const pool=R.shuffle(VOC.filter(x=>x!==w)).flatMap(x=>R.shuffle([x[1],x[2]])).filter(x=>x!==correct&&x!==wrongSelf);
+  const dist=d===1?pool.slice(0,3):[wrongSelf,...pool.slice(0,2)];
+  return mkQ({lesson:'l_vocab',sub:syn?'syn':'ant',diff:d,text:`ما ${syn?'<b>مرادف</b> (الكلمة التي تحمل المعنى نفسه)':'<b>ضد</b> (عكس معنى)'} كلمة «${w[0]}»؟`,opts:[correct,...dist],
+    exp:syn?`«${w[0]}» و«<b>${w[1]}</b>» بمعنى متقارب. أما «${w[2]}» فتعاكس معنى «${w[0]}».`:`عكس «${w[0]}» هو «<b>${w[2]}</b>». أما «${w[1]}» فهي مرادفها وليست ضدها.`,hint:'انتبه: يوجد غالباً خيار يعاكس المطلوب (مرادف في سؤال الضد أو العكس).'});
+}
+/* ---- 5) فهم المقروء ---- */
+const PASS=[
+ {t:'يعيش النحل في مجموعات منظمة تُسمى خلايا، ولكل نحلة عمل محدد: فبعضها يجمع الرحيق من الأزهار، وبعضها يصنع العسل، وبعضها يحرس الخلية. وبفضل هذا التعاون تستمر الخلية في العمل بنجاح طوال العام.',
+  idea:['تعاون النحل وتوزيع الأعمال داخل الخلية',['أنواع الأزهار التي يزورها النحل','فوائد العسل للإنسان','طرق تربية النحل']],
+  det:['أي مما يلي عمل لبعض النحل في الخلية حسب النص؟','حراسة الخلية',['بناء الأعشاش على الأشجار','صيد الحشرات','حفر الأنفاق'],'ورد في النص: «وبعضها يحرس الخلية».'],
+  inf:['يُفهم من النص أن نجاح الخلية يعتمد على:','قيام كل نحلة بدورها',['كثرة الأزهار فقط','حجم الخلية','فصل الصيف'],'النص ينسب النجاح إلى «هذا التعاون» وتوزيع الأعمال.']},
+ {t:'القراءة غذاء العقل، فهي تُنمّي الخيال وتزيد المفردات وتساعد على فهم الآخرين. ومن يقرأ نصف ساعة يومياً يجد بعد عام أنه أنهى عدداً كبيراً من الكتب دون أن يشعر بالتعب.',
+  idea:['فوائد القراءة وأثرها في الإنسان',['صعوبة اختيار الكتب','طرق شراء الكتب','أنواع المكتبات']],
+  det:['ماذا تزيد القراءة بحسب النص؟','المفردات',['الوزن','سرعة الجري','حدة البصر'],'ورد: «تُنمّي الخيال وتزيد المفردات».'],
+  inf:['ما سبب إنجاز الكتب الكثيرة بعد عام؟','المداومة على القراءة يومياً',['القراءة في الإجازات فقط','قراءة الكتب القصيرة فقط','القراءة بصوت مرتفع'],'نصف ساعة كل يوم تتراكم خلال عام فتصبح كتباً كثيرة.']},
+ {t:'يغطي الماء نحو ثلاثة أرباع سطح الأرض، لكن معظمه مالح لا يصلح للشرب. أما الماء العذب فنسبته قليلة، ولذلك ينبغي ألا نسرف في استعماله.',
+  idea:['ضرورة ترشيد استهلاك الماء العذب',['أنواع البحار والمحيطات','طرق تحلية مياه البحر','مساحة اليابسة على الأرض']],
+  det:['ما الجزء الذي يغطيه الماء من سطح الأرض؟','ثلاثة أرباعه',['نصفه','ربعه','كله'],'ورد: «يغطي الماء نحو ثلاثة أرباع سطح الأرض».'],
+  inf:['لماذا ينبغي ألا نسرف في استعمال الماء؟','لأن الماء العذب قليل',['لأن البحار ستجف','لأن الماء المالح يُشرب','لأن الأرض صغيرة'],'النص يعلّل: «فنسبته قليلة، ولذلك…».']},
+ {t:'استيقظ سالم مبكراً وقد وعد والده بمساعدته في الحقل. ارتدى ملابسه بسرعة وحمل أدواته وخرج إلى المزرعة قبل شروق الشمس، فلما رآه والده ابتسم وقال: ما أحسن من يفي بوعده.',
+  idea:['وفاء سالم بوعده لوالده',['كسل سالم في الصباح','جمال المزرعة عند الفجر','مرض والد سالم']],
+  det:['متى ذهب سالم إلى المزرعة؟','قبل شروق الشمس',['بعد الظهر','عند الغروب','في منتصف الليل'],'ورد: «خرج إلى المزرعة قبل شروق الشمس».'],
+  inf:['لماذا ابتسم الأب حين رأى ابنه؟','لأنه سُرّ بوفاء ابنه بوعده',['لأنه لا يحب العمل في الحقل','لأنه تأخر عن الموعد','لأن الحقل كان فارغاً'],'عبارته «ما أحسن من يفي بوعده» تدل على سروره بوفاء ابنه.']},
+ {t:'تعمل السيارات الكهربائية بالبطاريات بدل الوقود، فلا تُصدر دخاناً يلوّث الهواء. غير أن ثمنها مرتفع وتحتاج إلى محطات شحن لم تنتشر بعد في كل المدن.',
+  idea:['مزايا السيارات الكهربائية وتحدياتها',['تاريخ صناعة السيارات','طريقة صناعة البطاريات','سرعة السيارات الحديثة']],
+  det:['بماذا تعمل السيارات الكهربائية؟','بالبطاريات',['بالوقود','بالفحم','بالهواء'],'ورد: «تعمل بالبطاريات بدل الوقود».'],
+  inf:['ما سبب قلة انتشارها بحسب النص؟','ارتفاع ثمنها وقلة محطات الشحن',['كثرة دخانها','ضعف بطارياتها فقط','منع استعمالها'],'ذكر النص ارتفاع الثمن وعدم انتشار محطات الشحن.']},
+ {t:'ينام الإنسان البالغ ما بين سبع وتسع ساعات يومياً، وفي أثناء النوم يرتاح الجسم ويرتّب الدماغ المعلومات التي تعلّمها صاحبه. ولهذا ينصح الأطباء الطلاب بالنوم الكافي قبل الاختبارات.',
+  idea:['أهمية النوم الكافي',['أضرار السهر فقط','طرق الاستعداد للاختبار','أنواع الأحلام']],
+  det:['كم ساعة ينام البالغ يومياً؟','من سبع إلى تسع ساعات',['من أربع إلى ست','من عشر إلى اثنتي عشرة','ساعتين فقط'],'ورد: «ما بين سبع وتسع ساعات».'],
+  inf:['لماذا يُنصح الطالب بالنوم قبل الاختبار؟','لأن الدماغ يرتّب ما تعلمه أثناء النوم',['لأن الاختبار يبدأ ليلاً','لأن النوم يغني عن المذاكرة','لأن الأطباء يمنعون السهر'],'النص يربط النصيحة بترتيب الدماغ للمعلومات.']},
+ {t:'يستطيع الجمل أن يقضي أياماً دون ماء، لأنه يخزّن الدهون في سنامه ويستخدمها عند الحاجة. وله رموش طويلة وأنف يُغلق ليحميه من العواصف الرملية، ولذلك سُمّي سفينة الصحراء.',
+  idea:['صفات الجمل التي تناسب الصحراء',['طعام الجمل','سرعة الجمل في السباق','أنواع الجمال']],
+  det:['أين يخزّن الجمل الدهون؟','في سنامه',['في رجليه','في معدته','في رموشه'],'ورد: «يخزّن الدهون في سنامه».'],
+  inf:['يُفهم من النص أن الجمل مناسب للصحراء لأنه:','يتحمل العطش وقسوة الجو',['سريع جداً','يحب الماء','لا يحتاج إلى طعام'],'ذكر النص تحمل العطش وحماية نفسه من العواصف.']},
+ {t:'الصدق يبني الثقة بين الناس، فمن عُرف بالصدق صدّقه الناس حتى لو أخطأ، أما الكاذب فلا يُصدَّق حين يصدق.',
+  idea:['أثر الصدق في بناء الثقة',['عقوبة الكاذب','أنواع الأخطاء','مهارات التواصل']],
+  det:['ماذا يبني الصدق بين الناس؟','الثقة',['الثروة','الشهرة','السرعة'],'ورد: «الصدق يبني الثقة بين الناس».'],
+  inf:['لماذا لا يُصدَّق الكاذب حين يصدق؟','لأن الناس فقدوا الثقة به',['لأن كلامه مبهم','لأنه يتحدث بسرعة','لأنه لا يعرف الحقيقة'],'فقدان الثقة بسبب الكذب المتكرر.']}
+];
+function genRead(d){
+  const P=R.pick(PASS),kind=d===1?'det':d===2?R.pick(['idea','det']):R.pick(['inf','inf','idea']);
+  let qt,ans,dist,exp;
+  if(kind==='idea'){qt='ما <b>الفكرة الرئيسة</b> للنص؟';ans=P.idea[0];dist=P.idea[1];exp='الفكرة الرئيسة هي ما تدور حوله كل جمل النص، لا تفصيلة واحدة فيه. هنا النص كله يتحدث عن: <b>'+ans+'</b>.';}
+  else if(kind==='det'){qt=P.det[0];ans=P.det[1];dist=P.det[2];exp='الإجابة مذكورة صراحة في النص. '+P.det[3];}
+  else{qt=P.inf[0];ans=P.inf[1];dist=P.inf[2];exp='هذا سؤال استنتاج: الجواب لا يُذكر حرفياً بل يُفهم من النص. '+P.inf[3];}
+  return mkQ({lesson:'l_read',sub:kind,diff:d,text:`<div class="pass">${P.t}</div><b>${qt}</b>`,opts:[ans,...dist],exp,hint:'ارجع إلى النص وابحث عن الجملة التي تدعم إجابتك، وتجنّب الخيارات التي لم يذكرها النص.'});
+}
+/* ---- 6) ترتيب الجمل ---- */
+const ORD=[
+ ['نضع الماء في الإبريق على النار.','ننتظر حتى يغلي الماء.','نضيف أوراق الشاي ونتركها دقائق.','نصبّ الشاي في الأكواب ونشربه.'],
+ ['نضع البذرة في تربة رطبة.','نسقيها بالماء كل يوم.','تنبت البذرة وتظهر سوقها الصغيرة.','تكبر النبتة وتثمر بعد أسابيع.'],
+ ['استيقظ خالد مع أذان الفجر.','توضأ وصلى مع والده.','تناول فطوره وحمل حقيبته.','ركب الحافلة وذهب إلى المدرسة.'],
+ ['تضع الفراشة بيضها على ورقة.','يخرج من البيض يرقة صغيرة.','تأكل اليرقة وتكبر ثم تتحول إلى شرنقة.','تخرج من الشرنقة فراشة ملونة.'],
+ ['قرر سعد السفر إلى الطائف.','حجز تذكرته عبر الإنترنت.','حزم حقيبته في الليلة السابقة.','وصل إلى المطار في الموعد المناسب.'],
+ ['يجمع العمال الورق القديم.','ينقعونه في الماء ويطحنونه إلى عجينة.','تُفرد العجينة وتُجفف.','يخرج ورق جديد جاهز للاستعمال.'],
+ ['تسخن الشمس مياه البحار.','يتبخر الماء ويصعد إلى السماء.','يتجمع في السحب ويبرد.','يسقط على الأرض مطراً.'],
+ ['كتب الطالب فرضيته.','جهّز الأدوات اللازمة.','نفّذ التجربة ودوّن ملاحظاته.','استنتج النتيجة وكتبها في تقرير.']
+];
+function genLOrd(d){
+  const base=R.pick(ORD),n=d===1?3:4;let st=n===3?(R.chance(.5)?base.slice(0,3):base.slice(1)):base.slice();
+  let perm;do{perm=R.shuffle(st.map((_,i)=>i));}while(perm.every((v,i)=>v===i));
+  const LB=['أ','ب','ج','د'],shown=perm.map(i=>st[i]);
+  const correct=st.map((_,i)=>LB[perm.indexOf(i)]);
+  const key=a=>a.join(' ← ');
+  const cand=new Set([key(correct)]),dist=[];let g=0;
+  while(dist.length<3&&g++<200){const q=R.shuffle(LB.slice(0,n));const k=key(q);if(!cand.has(k)){cand.add(k);dist.push(k);}}
+  return mkQ({lesson:'l_ord',sub:'n'+n,diff:d,text:`رتّب الجمل التالية لتكوّن نصاً مترابطاً، ثم اختر الترتيب الصحيح:<div class="sents">${shown.map((s,i)=>`<div><b>${LB[i]}</b> ${s}</div>`).join('')}</div>`,opts:[key(correct),...dist],
+    exp:`نبحث عن <b>البداية المنطقية</b> ثم نتتبع التسلسل:<br>${st.map((s,i)=>`${i+1}) ${s} <small>(${LB[perm.indexOf(i)]})</small>`).join('<br>')}<br>الترتيب الصحيح: <b>${key(correct)}</b>.`,hint:'ابحث عن الجملة الأولى (التي تبدأ الحدث) والأخيرة (النتيجة)، ثم رتّب الوسط.'});
+}
+const LANG_LESSONS=[
+ {id:'l_ana',n:1,title:'التناظر اللفظي',icon:'🔗',blurb:'اكتشف العلاقة بين كلمتين وطبّقها على زوج آخر: أداة، جزء، ضد، مرادف…',gen:genAna,subs:{tool:'أداة ووظيفة',part:'جزء وكل',anto:'ضد',syno:'مرادف',place:'مكان وعامل',type:'نوع وفئة',cause:'سبب ونتيجة',source:'منتَج ومصدر'}},
+ {id:'l_comp',n:2,title:'إكمال الجمل',icon:'✍️',blurb:'اختر الكلمة التي يستقيم بها المعنى، معتمداً على القرائن في الجملة.',gen:genComp,subs:{lvl1:'سهل',lvl2:'متوسط',lvl3:'صعب'}},
+ {id:'l_odd',n:3,title:'المفردة الشاذة',icon:'🎯',blurb:'أي كلمة لا تنتمي؟ تصنيفات واضحة ثم دقيقة ثم معانٍ متضادة.',gen:genLOdd,subs:{cat:'تصنيف',near:'تصنيف متقارب',syn:'معانٍ متضادة'}},
+ {id:'l_vocab',n:4,title:'المرادف والمضاد',icon:'📚',blurb:'ثروة لغوية: كلمات ومرادفاتها وأضدادها، وفخاخ الخيارات.',gen:genVoc,subs:{syn:'مرادف',ant:'ضد'}},
+ {id:'l_read',n:5,title:'فهم المقروء',icon:'📖',blurb:'نصوص قصيرة: الفكرة الرئيسة، التفصيلة الصريحة، والاستنتاج.',gen:genRead,subs:{det:'تفصيلة صريحة',idea:'الفكرة الرئيسة',inf:'استنتاج'}},
+ {id:'l_ord',n:6,title:'ترتيب الجمل',icon:'🔢',blurb:'رتّب جملاً مبعثرة لتكوّن نصاً متسلسلاً منطقياً.',gen:genLOrd,subs:{n3:'ثلاث جمل',n4:'أربع جمل'}}
+];
+
+/* ===== شروح الوحدة اللغوية ===== */
+const lq=(g,pred,d)=>{let q,n=0;do{q=g(d);}while(pred&&!pred(q)&&n++<500);return q;};
+Object.assign(LEARN,{
+l_ana:()=>[
+ {t:'ما التناظر اللفظي؟',icon:'🔗',c:'#f59e0b',html:`<p>تُعطى كلمتان بينهما علاقة، وكلمة ثالثة، وعليك إيجاد الرابعة التي ترتبط بالثالثة <b>بالعلاقة نفسها</b>.</p>${fig(anaFig('قلم','الكتابة','مقص','؟','أداة ← وظيفتها'),'العلاقة: الأداة تُستعمل في وظيفتها ← المقص يُستعمل في القص')}${box('tip','🔑 خطوتان فقط','١) صُغ العلاقة في جملة. ٢) طبّقها على الزوج الثاني.')}`},
+ {t:'العلاقات الشائعة',icon:'🗺️',c:'#4f6ef7',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>العلاقة</th><th>مثال</th></tr><tr><td>أداة ← وظيفة</td><td>قلم : كتابة</td></tr><tr><td>جزء ← كل</td><td>عجلة : سيارة</td></tr><tr><td>ضد</td><td>حار : بارد</td></tr><tr><td>مرادف</td><td>أسد : ليث</td></tr><tr><td>مكان ← عامل</td><td>مستشفى : طبيب</td></tr><tr><td>نوع ← فئة</td><td>تفاح : فاكهة</td></tr><tr><td>سبب ← نتيجة</td><td>جري : عرق</td></tr><tr><td>منتَج ← مصدر</td><td>عسل : نحلة</td></tr></table></div>`},
+ {t:'مثال محلول',icon:'🧩',c:'#10b981',html:workedEx(lq(genAna,q=>q.sub==='source',3))},
+ {t:'مثال آخر',icon:'🚀',c:'#8b5cf6',html:workedEx(lq(genAna,q=>q.sub==='cause',3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ عكس الاتجاه','إن كانت العلاقة «أداة ← وظيفة» فلا تختر في الزوج الثاني وظيفةً ثم أداة. حافظ على <b>اتجاه</b> العلاقة.')+box('trap','فخ الكلمة المألوفة','قد يوجد خيار مرتبط بالثالثة بعلاقة أخرى. تحقق من العلاقة، لا من الألفة.')}
+],
+l_comp:()=>[
+ {t:'القرائن في الجملة',icon:'🔍',c:'#f59e0b',html:`<p>كل جملة تخبّئ قرينة تدلّك على الكلمة الناقصة.</p>${box('rule','أنواع القرائن','<b>قرينة معنى:</b> «لبس الجميع المعاطف» ← الجو بارد.<br><b>أداة تضاد:</b> «لكن، رغم، بل» تعني أن ما بعدها عكس ما قبلها.<br><b>أداة سبب:</b> «لأن، ولذلك» تربط السبب بنتيجته.')}`},
+ {t:'طريقة الحل',icon:'🪜',c:'#4f6ef7',html:steps(['اقرأ الجملة كاملة قبل النظر إلى الخيارات.','توقّع معنى الكلمة الناقصة بنفسك.','جرّب كل خيار مكان الفراغ واسأل: هل يستقيم المعنى؟','احذف الخيارات الخاطئة بوضوح، ثم اختر الأنسب.'])},
+ {t:'مثال محلول',icon:'🧩',c:'#10b981',html:workedEx(genComp(2))},
+ {t:'مثال صعب',icon:'🚀',c:'#8b5cf6',html:workedEx(genComp(3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ أدوات التضاد','«رغم» و«لكن» و«بل» تقلب المعنى؛ انتبه لها قبل أن تختار.')}
+],
+l_odd:()=>[
+ {t:'كيف تكتشف الشاذة؟',icon:'🎯',c:'#f59e0b',html:`<p>ثلاث كلمات تجمعها صفة مشتركة، والرابعة تخرج عنها.</p>${box('tip','🔑 سؤال واحد','«ما الصفة التي تجمع ثلاثاً من هذه الكلمات؟» والكلمة المتبقية هي الشاذة.')}${box('rule','أنواع الصفات','النوع (فواكه/طيور)، الوظيفة (أدوات كتابة)، أو <b>المعنى</b> (ثلاثة مرادفات وواحدة تضادّها).')}`},
+ {t:'مثال: تصنيف',icon:'🧺',c:'#10b981',html:workedEx(lq(genLOdd,q=>q.sub==='cat',1))},
+ {t:'مثال: تصنيف متقارب',icon:'🔬',c:'#4f6ef7',html:workedEx(lq(genLOdd,q=>q.sub==='near',2))},
+ {t:'مثال: معانٍ متضادة',icon:'⚖️',c:'#8b5cf6',html:workedEx(lq(genLOdd,q=>q.sub==='syn',3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ التشابه القريب','فواكه وخضروات، أو طيور وحيوانات: ابحث عن التصنيف الدقيق.')}
+],
+l_vocab:()=>[
+ {t:'المرادف والمضاد',icon:'📚',c:'#f59e0b',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>الكلمة</th><th>مرادفها</th><th>ضدها</th></tr><tr><td>شجاع</td><td>جريء</td><td>جبان</td></tr><tr><td>كريم</td><td>سخي</td><td>بخيل</td></tr><tr><td>ذكي</td><td>فطن</td><td>غبي</td></tr><tr><td>قديم</td><td>عتيق</td><td>جديد</td></tr></table></div>${box('tip','💡 توسيع الحصيلة','كلما قرأتَ أكثر عرفتَ مفردات أكثر. كوّن لنفسك دفتراً لكل كلمة جديدة: معناها، مرادفها، ضدها.')}`},
+ {t:'مثال: المرادف',icon:'🟰',c:'#10b981',html:workedEx(lq(genVoc,q=>q.sub==='syn',2))},
+ {t:'مثال: الضد',icon:'↔️',c:'#4f6ef7',html:workedEx(lq(genVoc,q=>q.sub==='ant',2))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الخيار المعاكس','في سؤال الضد يوضع المرادف بين الخيارات، وفي سؤال المرادف يوضع الضد. اقرأ المطلوب مرتين.')}
+],
+l_read:()=>[
+ {t:'ثلاثة أنواع من الأسئلة',icon:'📖',c:'#f59e0b',html:`<div class="tbl-wrap"><table class="tbl"><tr><th>النوع</th><th>كيف تجيب؟</th></tr><tr><td>تفصيلة صريحة</td><td>ابحث عن الكلمات نفسها في النص</td></tr><tr><td>الفكرة الرئيسة</td><td>ما الذي تدور حوله كل الجمل؟</td></tr><tr><td>استنتاج</td><td>الجواب غير مذكور حرفياً لكن النص يدل عليه</td></tr></table></div>${box('tip','🔑 اقرأ السؤال أولاً','ثم اقرأ النص، فتعرف ما تبحث عنه.')}`},
+ {t:'مثال: تفصيلة',icon:'🔍',c:'#10b981',html:workedEx(lq(genRead,q=>q.sub==='det',1))},
+ {t:'مثال: فكرة رئيسة',icon:'💡',c:'#4f6ef7',html:workedEx(lq(genRead,q=>q.sub==='idea',2))},
+ {t:'مثال: استنتاج',icon:'🧠',c:'#8b5cf6',html:workedEx(lq(genRead,q=>q.sub==='inf',3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ المعلومة الصحيحة غير المذكورة','قد يكون الخيار صحيحاً في الواقع لكن النص لم يذكره. أجب بما في النص فقط.')}
+],
+l_ord:()=>[
+ {t:'اصطد البداية والنهاية',icon:'🔢',c:'#f59e0b',html:`<p>أسهل طريقة: حدّد <b>الجملة الأولى</b> (تبدأ الحدث) ثم <b>الأخيرة</b> (النتيجة)، وبعدها رتّب الوسط.</p>${box('rule','أدلة الترتيب','كلمات مثل: أولاً، ثم، بعد ذلك، أخيراً. والتسلسل الزمني أو المنطقي: التحضير ← التنفيذ ← النتيجة.')}`},
+ {t:'مثال: ثلاث جمل',icon:'3️⃣',c:'#10b981',html:workedEx(genLOrd(1))},
+ {t:'مثال: أربع جمل',icon:'4️⃣',c:'#4f6ef7',html:workedEx(genLOrd(3))},
+ {t:'فخاخ شائعة',icon:'⚠️',c:'#ef4444',html:box('trap','فخ الجملة التي تبدو أولى','قد تظن أن جملة تذكر النتيجة هي البداية. اسأل: ماذا يجب أن يحدث <b>قبلها</b>؟')}
+]
+});
+
 /* ===== الوحدات ===== */
 const UNITS=[
  {id:'math',title:'الاستدلال الرياضي والمكاني',icon:'📐',color:'#4f6ef7',grad:'linear-gradient(135deg,#4f6ef7,#8b5cf6)',ready:true,lessons:MATH_LESSONS,desc:'متتاليات، نسبة وتناسب، منطق عددي، تدوير، مكعبات، طي، مصفوفات، شبكات.'},
- {id:'sci',title:'الاستدلال العلمي والميكانيكي',icon:'⚙️',color:'#10b981',grad:'linear-gradient(135deg,#10b981,#14b8a6)',ready:false,lessons:[],desc:'الروافع والبكرات والتروس، القوى والاتزان، الكهرباء البسيطة، تصميم التجارب وقراءة الرسوم.'},
- {id:'lang',title:'الاستدلال اللغوي وفهم المقروء',icon:'📖',color:'#f59e0b',grad:'linear-gradient(135deg,#f59e0b,#ef4444)',ready:false,lessons:[],desc:'التناظر اللفظي، إكمال الجمل، الاستنتاج، الفكرة الرئيسة، ترتيب الجمل.'},
+ {id:'sci',title:'الاستدلال العلمي والميكانيكي',icon:'⚙️',color:'#10b981',grad:'linear-gradient(135deg,#10b981,#14b8a6)',ready:true,lessons:SCI_LESSONS,desc:'الروافع والبكرات والتروس، القوى والاتزان، الكهرباء البسيطة، تصميم التجارب وقراءة الرسوم.'},
+ {id:'lang',title:'الاستدلال اللغوي وفهم المقروء',icon:'📖',color:'#f59e0b',grad:'linear-gradient(135deg,#f59e0b,#ef4444)',ready:true,lessons:LANG_LESSONS,desc:'التناظر اللفظي، إكمال الجمل، الاستنتاج، الفكرة الرئيسة، ترتيب الجمل.'},
  {id:'flex',title:'المرونة العقلية',icon:'🧩',color:'#ec4899',grad:'linear-gradient(135deg,#ec4899,#8b5cf6)',ready:true,lessons:FLEX_LESSONS,desc:'قواعد تتبدّل، الخروج من الحل المألوف، ألغاز منطقية، تعدّد الحلول.'}
 ];
 const ALL_LESSONS=UNITS.flatMap(u=>u.lessons.map(l=>Object.assign({unit:u},l)));
@@ -1046,7 +1497,7 @@ function newSession(o){
   loadQ();startTimer();VIEW={name:'quiz'};render();window.scrollTo(0,0);
 }
 function genOne(L,d){
-  for(let t=0;t<40;t++){let q;try{q=L.gen(d);}catch(e){continue;}const sig=q.text+q.fig+q.opts[0];if(S&&S.used.has(sig))continue;if(S)S.used.add(sig);q.lesson=L.id;q.diff=d;return q;}
+  for(let t=0;t<40;t++){let q;try{q=L.gen(d);}catch(e){continue;}if(new Set(q.opts).size<q.opts.length)continue;const sig=q.text+q.fig+q.opts[0];if(S&&S.used.has(sig))continue;if(S)S.used.add(sig);q.lesson=L.id;q.diff=d;return q;}
   const q=L.gen(d);q.lesson=L.id;q.diff=d;return q;
 }
 function loadQ(){
@@ -1238,11 +1689,11 @@ const ACT={
   again(){const m=S&&S.mode,l=S&&S.lessonId,n=S&&S.total,d=S&&S.diff;if(m==='practice')newSession({mode:'practice',lessonId:l,diff:d,total:n});else if(m==='mixed')ACT.mixed();else if(m==='rush')ACT.rush();else if(m==='mock')ACT.mock();else go('unit',{id:S?S.unitId:LASTU});},
   pick(el){pick(+el.dataset.i);},hint(){S.hint=true;SFX.hint();render();},next(){next();},jump(el){jump(+el.dataset.i);},
   flag(){S.flags.has(S.i)?S.flags.delete(S.i):S.flags.add(S.i);render();},
-  submit(el){const un=S.picks.filter(p=>p===null).length;if(un&&confirmKey!=='submit'){confirmKey='submit';el.textContent=`⚠️ ${un} أسئلة بلا إجابة — اضغط مرة أخرى للتسليم`;setTimeout(()=>confirmKey='',4000);return;}confirmKey='';finish();},
-  quit(el){if(S&&!S.finished&&S.log.length&&confirmKey!=='quit'){confirmKey='quit';el.textContent='اضغط مرة أخرى للخروج';setTimeout(()=>confirmKey='',3500);return;}confirmKey='';leaveQuiz();go('unit',{id:LASTU});},
+  submit(el){const un=S.picks.filter(p=>p===null).length;if(un&&confirmKey!=='submit'){confirmKey='submit';el.textContent=`⚠️ ${un} أسئلة بلا إجابة — اضغط مرة أخرى للتسليم`;(clearTimeout(window.CK),window.CK=setTimeout(()=>confirmKey='',4000));return;}confirmKey='';finish();},
+  quit(el){if(S&&!S.finished&&S.log.length&&confirmKey!=='quit'){confirmKey='quit';el.textContent='اضغط مرة أخرى للخروج';(clearTimeout(window.CK),window.CK=setTimeout(()=>confirmKey='',3500));return;}confirmKey='';leaveQuiz();go('unit',{id:LASTU});},
   snd(){DB.settings.sound=!DB.settings.sound;save();render();SFX.click();},
   delerr(el){DB.errors=DB.errors.filter(e=>e.uid!==el.dataset.id);save();render();},
-  reset(el){if(confirmKey!=='reset'){confirmKey='reset';el.textContent='⚠️ اضغط مرة أخرى لمسح كل شيء نهائياً';setTimeout(()=>confirmKey='',4000);return;}confirmKey='';DB=defDB();save();toast('تم مسح التقدّم');go('home');}
+  reset(el){if(confirmKey!=='reset'){confirmKey='reset';el.textContent='⚠️ اضغط مرة أخرى لمسح كل شيء نهائياً';(clearTimeout(window.CK),window.CK=setTimeout(()=>confirmKey='',4000));return;}confirmKey='';DB=defDB();save();toast('تم مسح التقدّم');go('home');}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;initAudio();const f=ACT[el.dataset.act];if(f){if(el.dataset.act!=='pick')SFX.click();f(el,e);}});
 document.addEventListener('keydown',e=>{if(VIEW.name!=='quiz'||!S)return;const k={'1':0,'2':1,'3':2,'4':3}[e.key];if(k!==undefined&&!S.locked)pick(k);else if((e.key==='Enter'||e.key===' ')&&S.locked&&S.mode!=='rush'){e.preventDefault();next();}});
@@ -1255,5 +1706,5 @@ render();
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true});})();
 
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
 </html>
