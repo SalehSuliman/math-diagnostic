@@ -260,6 +260,9 @@ body{overflow-x:hidden}
 .fr{direction:ltr;font-family:inherit}.fr i{min-width:1.1em;text-align:center;line-height:1.2}.fr i:first-child{border-bottom:2px solid currentColor;padding-bottom:1px}.fr i:last-child{padding-top:1px}
 .sj.sc{background:linear-gradient(135deg,#059669,#0ea5e9 70%,#6366f1)}
 .openbox{width:100%;min-height:90px;resize:vertical;text-align:right;font-family:inherit;font-size:1.05rem}
+
+.sj.en{background:linear-gradient(135deg,#7c3aed,#2563eb 60%,#0ea5e9)}
+.sj.en .ubar span{width:150px}
 </style></head><body><script>window.__LAUNCH=1;try{var p=sessionStorage.getItem('__PRE');if(p){window.__PRE=JSON.parse(p);sessionStorage.removeItem('__PRE')}}catch(e){}</script><script>/* ===== مكتبة مشتركة (بدون DOM) ===== */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[R(0,a.length-1)];
@@ -341,7 +344,7 @@ function tape(n,o){o=o||{}; // شريط مجموعات (للضرب/النسبة)
 if(false)module.exports={R,pick,shuf,uniq,M,sg,sp,par,gcd,sup,fx,mc,mcn,tf,nm,ord,pairsQ,sortQ,qkey,toMC,toTF,pull,normIn,checkNum,svgW,numLine,coordPlane,barModel,tape};
 
 /* ===== المحرك: الحالة، الصوت، الأدوات ===== */
-const SUBJ={m:{id:'m',name:'الرياضيات',icon:'🧮',mascot:'🤖',units:[]},a:{id:'a',name:'لغتي - الصف الخامس',icon:'📖',mascot:'🦉',units:[]},sc:{id:'sc',name:'العلوم',icon:'🔬',mascot:'🧑‍🔬',units:[]}};
+const SUBJ={m:{id:'m',name:'الرياضيات',icon:'🧮',mascot:'🤖',units:[]},a:{id:'a',name:'لغتي - الصف الخامس',icon:'📖',mascot:'🦉',units:[]},sc:{id:'sc',name:'العلوم',icon:'🔬',mascot:'🧑‍🔬',units:[]},en:{id:'en',name:'English',icon:'🔤',mascot:'🐻',units:[]}};
 const GRADE='الصف الخامس الابتدائي';
 function reg(sid,u){u.sid=sid;u.lessons.forEach((l,i)=>{l.id=u.id+'.'+(i+1);l.num=(sid==='m'?u.n+'-'+(i+1):(i+1));l.uid=u.id;l.sid=sid;l.ic=l.ic||u.icon;});SUBJ[sid].units.push(u)}
 const allLessons=sid=>SUBJ[sid].units.flatMap(u=>u.lessons);
@@ -352,6 +355,7 @@ const $=(s,e)=>(e||document).querySelector(s),$$=(s,e)=>[...(e||document).queryS
 const KEY='g5p_v3';let store,P,TEACH=false,MEM={};
 function loadStore(){try{store=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=null}
   if(!store||!store.profiles)store={profiles:{},cur:null,set:{sound:1,speech:1,unlock:0,pres:0,pin:'1234',fs:1}};
+  store.set=store.set||{sound:1,speech:1,unlock:0,pres:0,pin:'1234',fs:1};store.set.unlock=0; /* فتح الأقسام إعداد مؤقت للجلسة فقط */
   P=store.profiles[store.cur]||null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -395,8 +399,17 @@ let VOICE=null;function pickVoice(){const vs=speechSynthesis.getVoices();VOICE=v
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
 function plain(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('svg,script,style').forEach(x=>x.remove());d.querySelectorAll('.fr').forEach(x=>{const k=x.querySelectorAll('i');x.replaceWith(document.createTextNode(' '+k[0].textContent+' على '+k[1].textContent+' '))});let t=d.textContent;
   t=t.replace(/×/g,' ضرب ').replace(/÷/g,' قسمة ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/ - /g,' ناقص ').replace(/=/g,' يساوي ').replace(/≠/g,' لا يساوي ').replace(/</g,' أصغر من ').replace(/>/g,' أكبر من ').replace(/\//g,' على ').replace(/\s+/g,' ');return t.trim()}
+let EVOICE=null;function pickEV(){try{const vs=speechSynthesis.getVoices();EVOICE=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{if('speechSynthesis' in window){pickEV();speechSynthesis.addEventListener('voiceschanged',pickEV)}}catch(e){}
 function speak(h){if(!store.set.speech||!('speechSynthesis' in window))return toast('🔇 القراءة الصوتية غير متاحة في هذا المتصفح');
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(h));u.lang='ar-SA';if(VOICE)u.voice=VOICE;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+  try{speechSynthesis.cancel();const t=plain(h);
+   /* تقسيم النص إلى مقاطع إنجليزية وعربية، لكل مقطع صوت ولغة مناسبة */
+   const parts=[];const re=/[A-Za-z][A-Za-z0-9'’\-\.,!?:;\s]*/g;let last=0,m;
+   while((m=re.exec(t))){if(m.index>last)parts.push([0,t.slice(last,m.index)]);parts.push([1,m[0]]);last=m.index+m[0].length}
+   if(last<t.length)parts.push([0,t.slice(last)]);
+   parts.forEach(p=>{const x=p[1].trim();if(!x||!/[A-Za-z\u0600-\u06FF0-9]/.test(x))return;const u=new SpeechSynthesisUtterance(x);
+    if(p[0]){u.lang='en-US';if(EVOICE)u.voice=EVOICE;u.rate=.8}else{u.lang='ar-SA';if(VOICE)u.voice=VOICE;u.rate=.9}
+    speechSynthesis.speak(u)})}catch(e){}}
 /* ==== مؤثرات بصرية ==== */
 function toast(t,ms){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms||1800)}
 let cfc,cfx,cfp=[],cfr;
@@ -418,7 +431,7 @@ const FRRE=/(^|[^\u0600-\u06FF\d.\/])([0-9\u0660-\u0669]+|[سصعأبجدمنك�
 function stackFr(n){const v=n.nodeValue;FRRE.lastIndex=0;let m,last=0,f=null;while((m=FRRE.exec(v))){if(!f)f=document.createDocumentFragment();f.appendChild(document.createTextNode(v.slice(last,m.index)+m[1]));const sp=document.createElement('span');sp.className='fr';const t=document.createElement('i'),u=document.createElement('i');t.textContent=m[2];u.textContent=m[3];sp.appendChild(t);sp.appendChild(u);f.appendChild(sp);last=FRRE.lastIndex}
   if(!f)return;f.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(f,n)}
 function arDigits(root){if(!root)return;const ns=[];if(root.nodeType===3)ns.push(root);else if(root.nodeType===1){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())ns.push(n)}
-  ns.forEach(n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName))return;let v=n.nodeValue;if(/[0-9]/.test(v)){v=v.replace(/[0-9]/g,d=>ADG[d]);n.nodeValue=v}if(v.indexOf('/')>=0&&!(p.closest&&p.closest('.fr,.qn')))stackFr(n)})}
+  ns.forEach(n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName)||(p.closest&&p.closest('bdi.en')))return;let v=n.nodeValue;if(/[0-9]/.test(v)){v=v.replace(/[0-9]/g,d=>ADG[d]);n.nodeValue=v}if(v.indexOf('/')>=0&&!(p.closest&&p.closest('.fr,.qn')))stackFr(n)})}
 function startAr(){arDigits(document.body);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')arDigits(m.target);else m.addedNodes.forEach(arDigits)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 
 /* ===== عرض الأسئلة ===== */
@@ -586,7 +599,7 @@ V.home=main=>{
   const sm=stat('m'),sa=stat('a'),en=enthusiasm();const l=level(P.xp);
   const tot=P.ans?Math.round(P.cor/P.ans*100):0;
   const quotes=['اليوم أفضل من أمس بإذن الله 🌱','خطوة صغيرة كل يوم = إنجاز كبير 🏔️','أنت قادر على أكثر مما تتخيّل 🚀','العلم نور يضيء دربك 💡'];
-  const sj=(s,st)=>`<div class="sj ${s.id}" data-s="${s.id}"><div class="ic">${s.icon}</div><div class="row"><div class="ring" style="--p:${st.pct}"><b>${st.pct}%</b></div><div class="grow"><h2>${s.icon} ${s.name}</h2><div style="opacity:.9">${st.done} من ${st.n} درساً مكتملاً</div></div></div><div class="mini"><div><b>${st.acc}%</b>الدقة</div><div><b>${st.stars}</b>⭐ نجوم</div><div><b>${s.units.length}</b>وحدات</div></div><div class="ubars" style="margin-top:10px">${s.units.map(u=>{const ls=u.lessons;const p=Math.round(ls.reduce((a,x)=>a+SECS.filter(k=>LP(x.id).s[k[0]]).length,0)/(ls.length*6)*100);return `<div class="ubar" style="color:#fff"><span>${u.title.slice(0,16)}</span><div class="bar" style="background:rgba(255,255,255,.3)"><i style="width:${p}%;background:#fff"></i></div></div>`}).join('')}</div><div class="center" style="margin-top:10px"><span class="btn" style="background:#fff;color:#0f172a;box-shadow:0 4px 0 rgba(0,0,0,.2)">ادخل ›</span></div></div>`;
+  const sj=(s,st)=>`<div class="sj ${s.id}" data-s="${s.id}"><div class="ic">${s.icon}</div><div class="row"><div class="ring" style="--p:${st.pct}"><b>${st.pct}%</b></div><div class="grow"><h2>${s.icon} ${s.name}</h2><div style="opacity:.9">${st.done} من ${st.n} درساً مكتملاً</div></div></div><div class="mini"><div><b>${st.acc}%</b>الدقة</div><div><b>${st.stars}</b>⭐ نجوم</div><div><b>${s.units.length}</b>وحدات</div></div><div class="ubars" style="margin-top:10px">${s.units.map(u=>{const ls=u.lessons;const p=Math.round(ls.reduce((a,x)=>a+SECS.filter(k=>LP(x.id).s[k[0]]).length,0)/(ls.length*6)*100);return `<div class="ubar" style="color:#fff"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%">${s.id==='en'?`<bdi class="en" dir="ltr">${u.title}</bdi>`:u.title.slice(0,16)}</span><div class="bar" style="background:rgba(255,255,255,.3)"><i style="width:${p}%;background:#fff"></i></div></div>`}).join('')}</div><div class="center" style="margin-top:10px"><span class="btn" style="background:#fff;color:#0f172a;box-shadow:0 4px 0 rgba(0,0,0,.2)">ادخل ›</span></div></div>`;
   const last=P.lastLes&&findL(P.lastLes);
   main.innerHTML=`<div class="mascot"><div class="face">🧑‍🎓</div><div class="bubble">أهلاً ${esc(P.name)}! ${P.streak>1?`أنت في اليوم ${P.streak} من التعلّم المتواصل 🔥`:pick(quotes)}</div></div>
   <div class="stats"><div class="stat"><b>⭐ ${P.xp}</b>نقطة</div><div class="stat"><b>م${l}</b>${lvName(l)}</div><div class="stat"><b>🔥 ${P.streak}</b>أيام متتالية</div><div class="stat"><b>${tot}%</b>دقة الإجابات</div><div class="stat"><b>${P.ans}</b>سؤالاً أجبتَ</div></div>
@@ -753,10 +766,10 @@ V.arcade=(main,uid)=>{const{u,s}=findU(uid);setColor(u.color);
 /* ===== لوحة المعلم ===== */
 const sw=(k,t,d)=>`<div class="switch"><div><b>${t}</b><div class="sub">${d||''}</div></div><button class="tg ${store.set[k]?'on':''}" data-k="${k}"></button></div>`;
 V.teacher=main=>{if(!TEACH)return go('home');setColor('#334155');const ps=Object.values(store.profiles);
-  const row=p=>{const sv=P;P=p;const m=stat('m'),a=stat('a'),c=stat('sc');P=sv;return `<tr><td>${p.av} ${esc(p.name)}</td><td>${p.xp}</td><td>${m.done}∕${m.n}<br><small>${m.acc}%</small></td><td>${a.done}∕${a.n}<br><small>${a.acc}%</small></td>${SUBJ.sc.units.length?`<td>${c.done}∕${c.n}<br><small>${c.acc}%</small></td>`:''}<td>${p.ans?Math.round(p.cor/p.ans*100):0}%</td></tr>`};
+  const row=p=>{const sv=P;P=p;const m=stat('m'),a=stat('a'),c=stat('sc'),e=stat('en');P=sv;return `<tr><td>${p.av} ${esc(p.name)}</td><td>${p.xp}</td><td>${m.done}∕${m.n}<br><small>${m.acc}%</small></td><td>${a.done}∕${a.n}<br><small>${a.acc}%</small></td>${SUBJ.sc.units.length?`<td>${c.done}∕${c.n}<br><small>${c.acc}%</small></td>`:''}${SUBJ.en.units.length?`<td>${e.done}∕${e.n}<br><small>${e.acc}%</small></td>`:''}<td>${p.ans?Math.round(p.cor/p.ans*100):0}%</td></tr>`};
   main.innerHTML=`<div class="row"><h1 class="grow">👩‍🏫 لوحة المعلم</h1><button class="btn gray" id="ex">🔒 خروج</button></div>
   <div class="card"><h2>⚙️ إعدادات العرض والتجربة</h2>${sw('unlock','فتح جميع الأقسام والاختبارات','للتجربة أو العرض أمام الطلاب بدون التقيّد بالتسلسل')}${sw('pres','وضع العرض على السبورة','خط أكبر وزر «إظهار الإجابة» على كل سؤال')}${sw('sound','المؤثرات الصوتية')}${sw('speech','القراءة الصوتية 🔊','تعتمد على أصوات المتصفح العربية')}<div class="switch"><b>حجم الخط</b><div class="row"><button class="ib" id="fm">A−</button><b id="fv">${Math.round((store.set.fs||1)*100)}%</b><button class="ib" id="fp">A+</button></div></div></div>
-  <div class="card"><h2>📊 متابعة الطلاب</h2><div style="overflow:auto"><table class="tt"><tr><th>الطالب</th><th>النقاط</th><th>الرياضيات<br><small>دروس مكتملة/الدقة</small></th><th>لغتي<br><small>دروس مكتملة/الدقة</small></th>${SUBJ.sc.units.length?'<th>العلوم<br><small>دروس مكتملة/الدقة</small></th>':''}<th>الدقة الكلية</th></tr>${ps.map(row).join('')||'<tr><td colspan=6>لا يوجد طلاب بعد</td></tr>'}</table></div>
+  <div class="card"><h2>📊 متابعة الطلاب</h2><div style="overflow:auto"><table class="tt"><tr><th>الطالب</th><th>النقاط</th><th>الرياضيات<br><small>دروس مكتملة/الدقة</small></th><th>لغتي<br><small>دروس مكتملة/الدقة</small></th>${SUBJ.sc.units.length?'<th>العلوم<br><small>دروس مكتملة/الدقة</small></th>':''}${SUBJ.en.units.length?'<th>English<br><small>دروس مكتملة/الدقة</small></th>':''}<th>الدقة الكلية</th></tr>${ps.map(row).join('')||'<tr><td colspan=6>لا يوجد طلاب بعد</td></tr>'}</table></div>
   ${P?`<h3>تفاصيل ${esc(P.name)}</h3>${Object.values(SUBJ).map(s=>`<b>${s.icon} ${s.name}</b>${s.units.map(u=>{const ls=u.lessons;const a=ls.reduce((x,l)=>x+LP(l.id).a,0),c=ls.reduce((x,l)=>x+LP(l.id).c,0);const p=Math.round(ls.reduce((x,l)=>x+Object.keys(LP(l.id).s).length,0)/(ls.length*6)*100);return `<div class="ubar" style="--uc:${u.color}"><span>${u.title.slice(0,18)}</span><div class="bar"><i style="width:${p}%"></i></div><b style="width:90px;font-size:.8rem">${p}% • دقة ${a?Math.round(c/a*100):0}%</b></div>`}).join('')}`).join('')}`:''}</div>
   <div class="card"><h2>🧭 انتقال سريع لأي درس</h2>${Object.values(SUBJ).map(s=>`<h3>${s.icon} ${s.name}</h3>${s.units.map(u=>`<div style="${unitColor(u)}"><b style="color:var(--ucd)">${u.title}</b><div class="jump">${u.lessons.map(l=>`<button data-j="${l.id}">${l.num}</button>`).join('')}<button data-e="${u.id}" style="background:#fde68a">📝 اختبار</button></div></div>`).join('')}`).join('')}</div>
   <div class="card"><h2>🗂️ إدارة البيانات</h2><div class="row"><button class="btn sec" id="pn">🔑 تغيير الرمز السري</button><button class="btn sec" id="exp">⬇️ تصدير التقدّم</button><button class="btn sec" id="imp">⬆️ استيراد</button>${P?'<button class="btn gray" id="rs">↺ تصفير تقدّم الطالب الحالي</button><button class="btn gray" id="dl">🗑 حذف الطالب الحالي</button>':''}</div><textarea id="io" style="display:none;width:100%;height:100px;margin-top:10px" placeholder="الصق بيانات التقدّم هنا"></textarea></div>`;
@@ -947,6 +960,53 @@ function scL(o){
     real:o.real||[],act:o.act&&o.act.length?o.act:undefined,
     mem:V.length>=4?(()=>aPick(V,6).map(z=>[z[0],z[1]])):undefined};
 }
+
+/* دروس الإنجليزي: غلاف فوق scL + مولّدات أسئلة للمفردات */
+globalThis.enL=function(o){
+  const V=o.vocab||[];
+  o.gens=(o.gens||[]).slice();
+  if(V.length>=4){
+    o.gens.push(()=>{const v=pick(V);return mc('ما معنى الكلمة: '+v[0],v[1],aPick(V.filter(z=>z[0]!==v[0]).map(z=>z[1]),3),'')});
+    o.gens.push(()=>{const v=pick(V);return mc('كيف نقول بالإنجليزية: '+v[1],v[0],aPick(V.filter(z=>z[0]!==v[0]).map(z=>z[0]),3),'')});
+  }
+  o.kind=o.kind||'English';
+  if(!o.explain||o.explain.length<2){o.explain=(o.explain||[]);while(o.explain.length<2)o.explain.push({i:'🔊',t:'نصيحة للنطق',h:'<p>اضغط على أي كلمة أو جملة إنجليزية لتسمعها (يعتمد على صوت الجهاز).</p>'})}
+  return scL(o);
+};
+
+/* دعم اللغة الإنجليزية: اتجاه LTR للنصوص اللاتينية + نطق بالضغط */
+(()=>{
+const LAT=/[A-Za-z][A-Za-z0-9\u0660-\u0669’'‘.,!?;:()\/&_\-+=%$@#*"“”…→—–]*(?:[ \u00a0]+[A-Za-z0-9\u0660-\u0669’'‘.,!?;:()\/&_\-+=%$@#*"“”…→—–]+)*/g;
+const AR=/[\u0600-\u06FF]/;
+function active(){try{const v=VIEW||[];if(v[0]==='subject')return v[1]==='en';const id=v[1];if(typeof id==='string'){const f=findL(id)||findU(id);return !!(f&&f.s&&f.s.id==='en')}}catch(e){}return false}
+let busy=false;
+function proc(root){
+  if(!active())return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentNode;if(!p)return 2;const t=p.nodeName;if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='INPUT'||t==='OPTION')return 2;if(p.closest&&p.closest('bdi.en'))return 2;return /[A-Za-z]/.test(n.nodeValue)?1:2}});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const s=n.nodeValue;LAT.lastIndex=0;if(!LAT.test(s))return;LAT.lastIndex=0;
+    const f=document.createDocumentFragment();let last=0,m;
+    while((m=LAT.exec(s))){const t=m[0];if(t.length<2&&!/^[A-Za-z]$/.test(t)){continue}
+      if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));
+      const b=document.createElement('bdi');b.className='en';b.dir='ltr';b.textContent=t.replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-1632));f.appendChild(b);last=m.index+t.length}
+    if(last===0)return;if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));
+    n.parentNode.replaceChild(f,n)});
+  /* كتل إنجليزية خالصة تُحاذى لليسار */
+  root.querySelectorAll&&root.querySelectorAll('p,li,.q,.opt,.bubble,h3,td,.txt').forEach(e=>{
+    if(e.dataset.ltrd)return;const t=e.textContent;e.dataset.ltrd='1';
+    if(/[A-Za-z]/.test(t)){const m=t.match(/[A-Za-z\u0600-\u06FF]/);const l=m&&/[A-Za-z]/.test(m[0]);e.dir=l?'ltr':'rtl';e.style.textAlign='start'}});
+}
+function run(){if(busy)return;busy=true;try{const m=document.getElementById('main');if(m)proc(m)}finally{setTimeout(()=>{busy=false},0)}}
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.getElementById('main');if(!m)return;
+  new MutationObserver(()=>{run()}).observe(m,{childList:true,subtree:true,characterData:false});
+});
+let EV=null;function pickEn(){try{const vs=speechSynthesis.getVoices();EV=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{pickEn();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickEn)}catch(e){}
+window.speakEn=function(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(EV)u.voice=EV;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('bdi.en');if(b&&active())window.speakEn(b.textContent)},true);
+})();
+const _st=document.createElement('style');_st.textContent='bdi.en{unicode-bidi:isolate;cursor:pointer;font-family:"Segoe UI",Arial,sans-serif}';document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(_st));
 
 (()=>{
 const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
@@ -1775,6 +1835,313 @@ if(G.u0&&G.u0.length)reg('sc',{id:'c0',n:0,title:'أعمل كالعلماء',col
 if(G.u1&&G.u1.length)reg('sc',{id:'c1',n:1,title:'الوحدة الأولى: تنوع الحياة',color:'#16a34a',icon:'🦋',lessons:G.u1});
 if(G.u2&&G.u2.length)reg('sc',{id:'c2',n:2,title:'الوحدة الثانية: الأنظمة البيئية',color:'#0ea5e9',icon:'🌿',lessons:G.u2});
 if(G.u3&&G.u3.length)reg('sc',{id:'c3',n:3,title:'الوحدة الثالثة: الأرض ومواردها',color:'#b45309',icon:'🌍',lessons:G.u3});
+})();
+
+(()=>{
+globalThis.GL=globalThis.GL||{};
+const O=(q,a,x)=>Object.assign({q,a},x||{});
+const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
+const E=(t,h,i)=>({i:i||'📘',t,h});
+const W=(GL.e0=GL.e0||[]),U1=(GL.e1=GL.e1||[]),U2=(GL.e2=GL.e2||[]);
+/* Welcome */
+W.push(enL({title:'Welcome! Time words and How many / How long',ic:'👋',kind:'Welcome ص ٤–٩',goal:'أراجع كلمات الوقت وأسأل بـ How many وHow long وأستخدم الماضي البسيط والتفضيل',
+vocab:[['ago','منذ (قبل)'],['calendar','تقويم'],['date','تاريخ'],['early','مبكراً'],['late','متأخراً'],['month','شهر'],['year','سنة'],['festival','مهرجان'],['prepare','يجهّز'],['How long?','كم من الوقت؟'],['How many?','كم عدد؟'],['tallest','الأطول']],
+explain:[E('الأسئلة','<p><b>How many</b> + اسم جمع: <b>How many classes do you have?</b> · <b>How long</b> للمدة: <b>How long is the lunch break?</b> <b>How long does it take to get there?</b></p>','❓'),E('الماضي والتفضيل','<p>الماضي: wake → <b>woke</b> · eat → <b>ate</b> · go → <b>went</b> · see → <b>saw</b> · read → <b>read</b>. التفضيل: tall → <b>the tallest</b> · big → <b>the biggest</b> · easy → <b>the easiest</b> · funny → <b>the funniest</b> · difficult → <b>the most difficult</b> · long → <b>the longest</b>.</p>','📏'),E('الأرقام','<p>أرقام 101–1000: <b>130 + 26 = one hundred fifty-six</b>. ملاحظة: الشهر فيه نحو 730 ساعة.</p>','🔢')],
+examples:[{q:'أكمل: ___ classes do you have on Wednesdays?',s:['How many'],a:'How many'},{q:'أكمل: ___ is the lunch break?',s:['How long'],a:'How long'},{q:'ما ماضي wake up؟',s:['woke'],a:'woke up'}],
+facts:[['___ teachers do you have this year?','How many',['How long','How much time','How old']],['___ was your vacation?','How long',['How many','How much','What']],['ماضي go:','went',['goed','gone','goes']],['He is the ___ student. (tall)','tallest',['tall','taller','most tall']]],
+tfs:[['early تعني متأخراً.',false,'early مبكراً، وlate متأخراً.'],['We use How many with countable nouns.',true],['ago تعني منذ.',true]],
+pairs:[['صل الكلمة بمعناها',[['calendar','تقويم'],['festival','مهرجان'],['early','مبكراً'],['late','متأخراً']]]],
+real:rl([['⏳','تسأل عن مدة الرحلة إلى المدرسة:','How long is your journey to school?','How many is your journey?','How old is your journey?','How much journey?']]),
+act:[O('Read and complete with How long or How many: 1 ___ classes do you have on Wednesdays? 2 ___ is the lunch break? 3 ___ teachers? 4 ___ students are in your class? 5 ___ is your journey to school? 6 ___ was your vacation?','1 How many · 2 How long · 3 How many · 4 How many · 5 How long · 6 How long',{tag:'Student’s Book ص ٨',note:'الحل مستنتج من معنى كل سؤال'}),
+O('Look, read, and complete: Tang woke up (wake up) on Sunday at 8 a.m. He ___ (eat) pancakes … they ___ (see) …','woke · ate · saw … (حسب الصور)',{tag:'Student’s Book ص ٨',free:true,note:'النص يتطلب الصور'}),
+O('Complete with superlatives: 1 He is the ___ (tall) student. 2 This is the ___ (big) classroom. 3 She travels the ___ (long) distance. 4 the ___ (easy) class 5 the ___ (difficult) class 6 my ___ (funny) friend.','tallest · biggest · longest · easiest · most difficult · funniest',{tag:'Student’s Book ص ٩'})]}));
+/* Unit 1 */
+U1.push(enL({title:'Personal Interests: Vocabulary',ic:'🎨',kind:'Unit 1 ص ١٠–١١',goal:'أصف الأنشطة والأماكن بصفات مثل enormous وamazing وfriendly وexcellent',
+vocab:[['amazing','مذهل'],['enormous','ضخم'],['excellent','ممتاز'],['friendly','ودود'],['funny','مضحك'],['loud','عالٍ'],['noisy','صاخب'],['popular','شائع'],['lucky','محظوظ'],['special prize','جائزة خاصة'],['wonderful','رائع'],['hobby','هواية'],['origami','أوريغامي']],
+explain:[E('مركز الشباب','<p>Join the Most Popular Youth Center Around! — Funny Fridays (movie nights) · Saturday game night: <b>You might be lucky and win a special prize!</b> · تعليقات: the games were amazing · everyone is friendly · the place is excellent · the building is enormous.</p>','🏢'),E('أكمل الفقرة','<p>Join us in the <b>enormous</b> youth center … some <b>amazing</b> activities … meet some <b>friendly</b> people … the most <b>popular</b> activity is the Friday movie night … <b>funny</b> movies … a <b>special</b> prize if you’re <b>lucky</b> … <b>lovely</b> people … <b>noisy</b> … <b>important</b> to make sure the space is <b>tidy</b> … a <b>wonderful</b> time!</p>','📝')],
+examples:[{q:'ما معنى enormous؟',s:['enormous'],a:'ضخم'},{q:'أكمل: The people are very ___ . (ودودون)',s:['friendly'],a:'friendly'},{q:'اسم لعبة تفوز فيها بجائزة خاصة:',s:['prize'],a:'special prize'}],
+facts:[['كلمة تعني «ضخم»:','enormous',['tiny','tidy','noisy']],['كلمة تعني «محظوظ»:','lucky',['loud','funny','special']],['كلمة تعني «ودود»:','friendly',['unfriendly','excellent','sad']],['أيّ كلمتين متقاربتان؟','amazing – wonderful',['loud – quiet','tidy – messy','kind – unkind']]],
+tfs:[['The youth center is enormous (حسب النص).',true],['noisy تعني هادئ.',false,'noisy صاخب.'],['A special prize is for the winner.',true]],
+pairs:[['صل الكلمة بمعناها',[['amazing','مذهل'],['enormous','ضخم'],['friendly','ودود'],['wonderful','رائع']]]],
+real:rl([['🏆','تفوز بجائزة خاصة لأنك:','lucky','messy','noisy','unkind']]),
+act:[O('Read and complete: Join us in the 1 e__ youth center for some 2 a__ activities! … meet some 3 f__ people … the most 4 p__ activity … a 6 s__ prize if you’re 7 l__ !','enormous · amazing · friendly · popular · funny · special · lucky · lovely · noisy · important · tidy · wonderful',{tag:'Student’s Book ص ١١'})]}));
+U1.push(enL({title:'Personal Interests: Simple Present vs Simple Past',ic:'🕘',kind:'Unit 1 ص ١٢–١٣',goal:'أميّز بين الحاضر البسيط والماضي البسيط وأكمل الأفعال',
+vocab:[['love – loved','يحب'],['win – won','يفوز'],['paint – painted','يرسم'],['go – went','يذهب'],['do – did','يفعل'],['have – had','يملك'],['run – ran','يركض'],['teach – taught','يعلّم'],['cook – cooked','يطبخ'],['play – played','يلعب']],
+explain:[E('الجدول','<p><b>Simple Present</b> للعادات: <b>I go nearly every day. She paints wonderful pictures. I don’t watch movies on Mondays.</b><br><b>Simple Past</b> لما حدث: <b>I loved the game on Saturday. My team won last Saturday. I didn’t watch the movie because I was busy.</b></p>','📊'),E('الأسئلة','<p><b>What days do you go to the youth center?</b> (حاضر) · <b>What day did you go last week?</b> (ماضي). بعد did الفعل بصيغته الأصلية.</p>','❓'),E('اختر الكلمة','<p>On Mondays we <b>play</b> football! Last Monday my team <b>won</b>! On Tuesdays we <b>dance</b>. Last Tuesday we <b>had</b> lots of fun!</p>','✅')],
+examples:[{q:'ما ماضي win؟',s:['won'],a:'won'},{q:'أكمل: Last Monday my team ___ . (win)',s:['won'],a:'won'},{q:'حوّل للنفي: I watched the movie.',s:['didn’t'],a:'I didn’t watch the movie.'}],
+facts:[['Last week I ___ my favorite dishes. (cook)','cooked',['cook','cooks','cooking']],['On Mondays, we ___ football.','play',['played','playing','plays']],['I ___ as fast as lightning! (run, ماضي)','ran',['run','runs','runned']],['What day ___ you go last week?','did',['do','does','are']]],
+tfs:[['«Last Friday» تأتي مع الماضي.',true],['«I didn’t watched» صحيحة.',false,'الصحيح: I didn’t watch.'],['Friday was movie night.',true]],
+pairs:[['صل المضارع بالماضي',[['win','won'],['go','went'],['teach','taught'],['run','ran']]]],
+real:rl([['⚽','أمس لعبت كرة القدم:','Yesterday I played football.','Yesterday I play football.','Yesterday I plays football.','Yesterday I playing football.']]),
+act:[O('Read and choose: 1 do/did 2 played/play 3 win/won 4 dance/danced 5 have/had 6 learn/learned … 8 teach/taught 9 cook/cooked 10 is/was 11 watch/watched 12 play/played 13 run/ran','1 do · 2 play · 3 won · 4 dance · 5 had · 6 learn · 8 taught · 9 cooked · 10 was · 11 watched · 12 play · 13 ran',{tag:'Student’s Book ص ١٣',note:'الأسطر 7 و6 تعتمد على النص: This Wednesday …'})]}));
+U1.push(enL({title:'Personal Interests: Un- words, Reading and Writing',ic:'✉️',kind:'Unit 1 ص ١٤–١٩',goal:'أستخدم البادئة un- وأكتب رسالة عن اهتمامي',
+vocab:[['unkind','غير لطيف'],['unfriendly','غير ودود'],['untidy','غير مرتب'],['unusual','غير عادي'],['unlucky','سيئ الحظ'],['unhappy','غير سعيد'],['horrible','فظيع'],['messy','فوضوي'],['relaxing','مريح'],['interest','اهتمام']],
+explain:[E('البادئة un-','<p>تضيف <b>un-</b> معنى العكس: kind → <b>unkind</b> · friendly → <b>unfriendly</b> · tidy → <b>untidy</b> · usual → <b>unusual</b> · lucky → <b>unlucky</b> · happy → <b>unhappy</b>.</p>','🔄'),E('رسالة Rose','<p>My special interest is origami. It is an amazing art form. I started origami three years ago. Some kids were unkind to me at school; after a horrible day I found an origami book. I think it is very relaxing. An unusual result: normally I have a very untidy room, but doing origami makes me tidy (ملخّص).</p>','📧'),E('كتابة','<p>Useful: <b>I love it because …</b> · <b>I started …</b> · <b>An unusual result of doing … is …</b></p>','✍️'),E('الاهتمامات حول العالم','<p>Yarn bombing بدأ في Texas لتجميل الشوارع بخيوط ملونة، وToy voyaging (تصوير الألعاب في أماكن خاصة) يعتقد البعض أنه بدأ من فيلم فرنسي.</p>','🌍')],
+examples:[{q:'ما عكس tidy؟',s:['untidy'],a:'untidy'},{q:'ما عكس kind؟',s:['unkind'],a:'unkind'},{q:'ما عكس lucky؟',s:['unlucky'],a:'unlucky'}],
+facts:[['عكس usual:','unusual',['unusuals','nonusual','inusual']],['عكس friendly:','unfriendly',['friendless','nonfriendly','infriendly']],['Rose’s special interest is:','origami',['football','cooking','chess']],['Rose started origami:','three years ago',['last week','yesterday','ten years ago']]],
+tfs:[['un- يعطي معنى معاكساً.',true],['Rose has a very tidy room (قبل الأوريغامي).',false,'كانت غرفتها untidy.'],['Origami is relaxing for Rose.',true]],
+pairs:[['صل الكلمة بعكسها',[['kind','unkind'],['tidy','untidy'],['lucky','unlucky'],['happy','unhappy']]]],
+real:rl([['😠','عكس friendly:','unfriendly','friendly','funny','lovely']]),
+act:[O('Read and write the opposite with un-: kind · friendly · tidy · usual · lucky · clean · happy','unkind · unfriendly · untidy · unusual · unlucky · unclean · unhappy',{tag:'Student’s Book ص ١٩',note:'«unclean» تُستعمل أقل من dirty'}),
+O('Write an email about your special interest (graphic organizer: What it is · How I started · When and where I do it · Why I like it).','نكتب: My special interest is … I started … I love it because …',{tag:'Student’s Book ص ١٩',free:true})]}));
+/* Unit 2 */
+U2.push(enL({title:'House Designs: Vocabulary',ic:'🏠',kind:'Unit 2 ص ٢٢–٢٣',goal:'أصف أجزاء البيت وتصميمه ومقاساته',
+vocab:[['entrance','مدخل'],['gate','بوابة'],['basement','قبو'],['lockbox','صندوق مفاتيح مقفل'],['layout','تخطيط'],['design','تصميم'],['measurements','مقاسات'],['screen','شاشة'],['Wi-Fi','واي فاي'],['oven','فرن'],['fridge','ثلاجة'],['architect','مهندس معماري'],['living room','غرفة معيشة'],['bedroom','غرفة نوم']],
+explain:[E('Sophie تنتقل لبيت جديد','<p>The key is in the lockbox. · There is a basement. · Turn on the Wi-Fi next to the TV screen. · For any problems, call me. · The architect made the perfect vacation home with strong materials. · Bedroom 9’-3" × 10’-6".</p>','🔑'),E('أغنية What’s in your house؟','<p>Downstairs is the basement on the bottom floor. There are bedrooms and living rooms. To get through the entrance you have to find the key. (ملخّص: الأغنية تمر على أجزاء البيت من القبو إلى الطوابق العليا.)</p>','🎶'),E('سؤال','<p><b>What does your ideal home look like?</b></p>','🏡')],
+examples:[{q:'ما معنى basement؟',s:['basement'],a:'قبو'},{q:'من يصمم البيت؟',s:['architect'],a:'architect'},{q:'أين المفتاح في القصة؟',s:['lockbox'],a:'in the lockbox'}],
+facts:[['الطابق السفلي تحت الأرض:','basement',['entrance','gate','screen']],['من يصمم البيوت:','architect',['reporter','farmer','driver']],['نضع المفتاح في:','lockbox',['fridge','oven','screen']],['كلمة تعني «مقاسات»:','measurements',['layout','entrance','design']]],
+tfs:[['The key was in the lockbox.',true],['An oven is for cold drinks.',false,'الفرن للطبخ، والثلاجة للتبريد.'],['The architect used strong materials.',true]],
+pairs:[['صل الكلمة بمعناها',[['entrance','مدخل'],['gate','بوابة'],['layout','تخطيط'],['fridge','ثلاجة']]]],
+real:rl([['🏠','تدخل من:','the entrance','the oven','the screen','the lockbox']]),
+act:[O('Look and write the vocabulary for the 14 numbered items (Exercise 3).','نكتب الكلمات من الصورة.',{tag:'Student’s Book ص ٢٣',free:true,note:'تعتمد على الصورة'})]}));
+U2.push(enL({title:'House Designs: will / won’t and be going to',ic:'🔮',kind:'Unit 2 ص ٢٤–٢٩',goal:'أستخدم will وwon’t للقرارات اللحظية وbe going to للخطط المسبقة',
+vocab:[['will','سوف'],['won’t','لن'],['be going to','ينوي أن'],['decide','يقرر'],['instead','بدلاً من ذلك'],['take (time)','يستغرق'],['cushion','وسادة'],['corner','زاوية'],['empty','فارغ'],['shelf','رف']],
+explain:[E('will / won’t','<p><b>Subject + will / won’t + base verb.</b> قرار لحظي: <b>I forgot to call the owner. — I will call her now.</b> · <b>It is small. I don’t like it. We won’t come here again.</b> · <b>Will you be here tomorrow? Yes, I think I will.</b></p>','⚡'),E('be going to','<p>للخطة المسبقة: <b>She is going to come to my house after school. I am not going to sleep at home tonight. Are we going to watch a movie?</b></p>','🗓️'),E('الفرق','<p><b>will</b> = قرار لحظة الكلام (will ask for chicken instead) · <b>going to</b> = خطة سابقة (I am going to sleep at Luna’s house).</p>','⚖️')],
+examples:[{q:'نسيت الاتصال بالمالك الآن',s:['will'],a:'I will call her now.'},{q:'خطة مسبقة: سأنام عند Luna',s:['going'],a:'I am going to sleep at Luna’s house.'},{q:'قرار لحظي: الفرن حار جداً',s:['won’t'],a:'I won’t wear a coat.'}],
+facts:[['قرار لحظة الكلام:','I will call her now.',['I am calling her tomorrow.','I called her.','I call her.']],['«لن» بالإنجليزية:','won’t',['willn’t','don’t will','not will']],['الخطة المسبقة تستعمل:','be going to',['will فقط','did','have to فقط']],['___ you be here tomorrow?','Will',['Do','Are','Does']]],
+tfs:[['We use will for decisions made at the moment.',true],['We use going to for decisions made at the moment.',false,'going to للخطط المسبقة.'],['won’t = will not.',true]],
+pairs:[['صل الجملة بنوعها',[['I will call her now.','قرار لحظي'],['I am going to sleep at Luna’s.','خطة مسبقة'],['We won’t come again.','قرار بالرفض'],['Will you be here?','سؤال عن المستقبل']]]],
+real:rl([['🍕','قررت للتو أن تطلب بيتزا:','I will order a pizza.','I am going to order a pizza yesterday.','I orders a pizza.','I ordered tomorrow.']]),
+act:[O('Complete using will or won’t: 1 This pizza was awful! (buy / again) 2 I can’t find the keys! (look / entrance) 3 It’s so hot here! (wear / coat)','1 I won’t buy it again! · 2 I will look at the entrance. · 3 I won’t wear a coat.',{tag:'Student’s Book ص ٢٥'}),
+O('Read and write the names: 1 Who mentions a decision made at that moment? 2 Who mentions a plan made before?','1 Charlotte (will ask for chicken instead) · 2 Luna (is going to sleep at Luna’s house)',{tag:'Student’s Book ص ٢٩'})]}));
+U2.push(enL({title:'House Designs: Reading, Nouns and Verbs, Stadiums',ic:'🏟️',kind:'Unit 2 ص ٣٠–٣٣',goal:'أميّز الاسم والفعل بنفس الشكل وأقرأ عن تصميم البيوت والملاعب',
+vocab:[['call','يتصل / مكالمة'],['screen','شاشة / يعرض'],['corner','زاوية / يحاصر'],['design','تصميم / يصمم'],['stadium','ملعب'],['host','يستضيف'],['improve','يحسّن'],['layout','تخطيط']],
+explain:[E('كلمة واحدة بوظيفتين','<p><b>I’m going to design</b> (فعل) his dream bedroom · <b>a design</b> (اسم). <b>You can call me</b> (فعل) · <b>give me a call</b> (اسم). <b>on a shelf in the corner</b> (اسم) · <b>The dogs cornered me</b> (فعل). <b>screen my favorite movie</b> (فعل) · <b>three TV screens</b> (اسم).</p>','🔀'),E('رسالة Kai','<p>Kai فاز بمسابقة Young Architects، وسيصمم غرفة أحلامه. يكتب كيف سيغيّر غرفته (going to / will).</p>','✏️'),E('الملاعب','<p>في كل كأس عالم تحدّث الدول المضيفة ملاعبها. ستستضيف السعودية كأس العالم 2034، ولن يبني المعماريون ملاعب جديدة دائماً بل سيحسّنون تصاميم الموجودة.</p>','⚽')],
+examples:[{q:'«call» في: You can call me، فعل أم اسم؟',s:['verb'],a:'فعل (V)'},{q:'«screen» في: three TV screens',s:['noun'],a:'اسم (N)'},{q:'أين ستقام كأس العالم 2034؟',s:['Saudi'],a:'Saudi Arabia'}],
+facts:[['«give me a call»: call هنا:','اسم',['فعل','صفة','ظرف']],['«The dogs cornered me»: cornered:','فعل',['اسم','صفة','ضمير']],['كأس العالم 2034 في:','Saudi Arabia',['Qatar','Brazil','France']],['المعماريون سيفعلون بالملاعب:','يحسّنون تصاميمها',['يهدمونها كلها','لا شيء','يبيعونها']]],
+tfs:[['Saudi Arabia will host the World Cup in 2034.',true],['Architects will always build new stadiums.',false,'لن يبنوا جديدة دائماً.'],['screen can be a noun or a verb.',true]],
+pairs:[['صل الجملة بنوع الكلمة',[['You can call me.','verb'],['Give me a call.','noun'],['three TV screens','noun'],['screen a movie','verb']]]],
+real:rl([['📺','«screen» في: The theater will screen a movie:','verb','noun','adjective','adverb']]),
+act:[O('Write V for verbs and N for nouns: 1 … is going to design his dream … 2 … draw the design he wants 3 You can call me. 4 You can give me a call. 5 a shelf in the corner 6 The dogs cornered me. 7 The movie theater is going to screen … 8 three TV screens','1 V · 2 N · 3 V · 4 N · 5 N · 6 V · 7 V · 8 N',{tag:'Student’s Book ص ٣١'}),
+O('Write an email to Young Architects describing how you will change your bedroom (mind map: windows, walls …).','I will paint the walls blue. I am going to add a big window. …',{tag:'Student’s Book ص ٣١',free:true})]}));
+})();
+
+(()=>{
+globalThis.GL=globalThis.GL||{};
+const O=(q,a,x)=>Object.assign({q,a},x||{});
+const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
+const E=(t,h,i)=>({i:i||'📘',t,h});
+const U3=(GL.e3=GL.e3||[]),U4=(GL.e4=GL.e4||[]);
+/* Unit 3 Job Paths */
+U3.push(enL({title:'Job Paths: Vocabulary',ic:'💼',kind:'Unit 3 ص ٣٤–٣٥',goal:'أسمّي المهن والأماكن التي يعمل فيها الناس',
+vocab:[['actor','ممثل'],['mechanic','ميكانيكي'],['photographer','مصوّر'],['artist','فنان'],['pilot','طيار'],['flight attendant','مضيف طيران'],['businesswoman','سيدة أعمال'],['fashion designer','مصمم أزياء'],['singer','مغنٍّ'],['journalist','صحفي'],['engineer','مهندس'],['driver','سائق'],['stage','مسرح'],['studio','استوديو'],['factory','مصنع'],['gallery','معرض فني'],['airport','مطار'],['office','مكتب']],
+explain:[E('مَن يفعل ماذا؟','<p>An <b>actor</b> acts in films and TV · A <b>mechanic</b> fixes your car · A <b>photographer</b> takes pictures · An <b>artist</b> draws and paints · A <b>pilot</b> flies airplanes · A <b>flight attendant</b> helps you relax on the plane · A <b>fashion designer</b> designs clothes · A <b>singer</b> sings.</p>','🧑‍🔧'),E('أماكن العمل','<p>Actors act on a <b>stage</b> or perform in a <b>gallery</b>. A journalist works in a <b>news studio</b>. A businessman works in an <b>office</b> and has meetings. A mechanic works in a <b>factory/garage</b>. A pilot works at an <b>airport</b>.</p>','🏢'),E('مجتمعنا','<p>Community fair: meet your neighbors and learn about their jobs — drive with a driver, take photos with a photographer, plan a building with an engineer, sing with a singer, meet a journalist, do business with a businesswoman.</p>','🤝')],
+examples:[{q:'من يصلح السيارات؟',s:['mechanic'],a:'mechanic'},{q:'أين يمثل الممثل؟',s:['stage'],a:'on a stage'},{q:'ماذا يفعل الطيار؟',s:['flies'],a:'A pilot flies airplanes.'}],
+facts:[['A mechanic ___ cars.','fixes',['flies','paints','sings']],['A photographer takes:','pictures',['planes','cars','food']],['The actor acts on a:','stage',['factory','airport','gallery']],['كلمة تعني «مضيف طيران»:','flight attendant',['photographer','fashion designer','journalist']]],
+tfs:[['A pilot flies airplanes.',true],['A singer designs clothes.',false,'مصمم الأزياء يصمم الملابس.'],['An artist draws and paints.',true]],
+pairs:[['صل المهنة بوصفها',[['mechanic','fixes cars'],['pilot','flies airplanes'],['artist','draws and paints'],['photographer','takes photos']]]],
+sorts:[['صنّف المكان',['Airport','Studio','Office'],[['pilot',0],['flight attendant',0],['journalist',1],['actor',1],['businessman',2],['engineer',2]]]],
+real:rl([['✈️','يساعدك على الاسترخاء في الطائرة:','flight attendant','mechanic','artist','driver']]),
+act:[O('Look and write: a. A mechanic fixes cars. (b–n: النصوص حسب الصور)','a. A mechanic fixes cars.',{tag:'Student’s Book ص ٣٥',free:true,note:'بقية الأحرف تعتمد على الصور'})]}));
+U3.push(enL({title:'Job Paths: Future plans and question tags',ic:'🔭',kind:'Unit 3 ص ٣٦–٤٣',goal:'أعبّر عن الاحتمالات (going to, may, might) وأستخدم question tags',
+vocab:[['I am going to','سوف / أنوي'],['I may','ربما'],['I might','ربما (احتمال أقل)'],['might not','قد لا'],['isn’t going to','لن'],['question tag','سؤال ذيلي'],['isn’t it?','أليس كذلك؟'],['didn’t you?','ألم تفعل؟'],['do you?','هل تفعل؟']],
+explain:[E('سلم الاحتمال','<p><b>100%</b> I <b>am going to</b> be an artist. · <b>50%</b> You <b>may</b>/<b>may not</b> fly all over the world. · <b>30%</b> She <b>might</b>/<b>might not</b> become an engineer. · <b>0%</b> He <b>isn’t going to</b> act on TV.</p>','📶'),E('Question tags','<p>جملة مثبتة ← tag منفي: <b>This is the theater, isn’t it?</b> · <b>You saw a famous actor here, didn’t you?</b><br>جملة منفية ← tag مثبت: <b>You don’t think that actor will come again, do you?</b> · <b>We can hope, can’t we?</b></p>','🏷️'),E('أكمل','<p>Do you know what you are going to be, Zoe? — No. I don’t have a clue! — I <b>might</b> be a pilot. — I <b>am going to</b> work as a journalist. — You <b>may</b> get some answers from her.</p>','🗣️')],
+examples:[{q:'أكمل: That was an office, ___ ?',s:['wasn’t it'],a:'wasn’t it'},{q:'أكمل: He is going to work here, ___ ?',s:['isn’t he'],a:'isn’t he'},{q:'خطة مؤكدة 100% تستعمل:',s:['going'],a:'am going to'}],
+facts:[['This is the theater, ___ ?','isn’t it',['is it','doesn’t it','don’t you']],['You don’t think so, ___ ?','do you',['don’t you','are you','will you']],['احتمال 30% يعبّر عنه بـ:','might',['am going to','will always','must']],['100% يعبّر عنه بـ:','be going to',['might','may not','never']]],
+tfs:[['After an affirmative statement the tag is negative.',true],['After a negative statement the tag is negative.',false,'يكون tag مثبتاً.'],['may expresses a possibility.',true]],
+pairs:[['صل الجملة بدرجة الاحتمال',[['I am going to be an artist.','100%'],['You may fly all over the world.','50%'],['She might become an engineer.','30%'],['He isn’t going to act on TV.','0%']]]],
+real:rl([['❓','نكمل: She’s a pilot, ___ ?','isn’t she','is she','doesn’t she','will she']]),
+act:[O('Read and complete: 1 That was an office, ___ ? 2 He is going to work here, ___ ? 3 You …','1 wasn’t it · 2 isn’t he',{tag:'Student’s Book ص ٤١',note:'السطر 3 كاملاً في الكتاب'}),
+O('Read and check or cross: 1 It’s possible that Julian will work as an engineer in the future.','صحيح (he may be an engineer).',{tag:'Student’s Book ص ٣٦',note:'الجملة الثانية والثالثة حسب النص'})]}));
+U3.push(enL({title:'Job Paths: Reading — Jobs in 2040',ic:'🤖',kind:'Unit 3 ص ٤٤–٤٩',goal:'أقرأ عن وظائف المستقبل وأتعلم كلمات المهن بـ -ist',
+vocab:[['specialist','أخصائي'],['archeologist','عالم آثار'],['journalist','صحفي'],['scientist','عالم'],['therapist','معالج'],['psychologist','عالم نفس'],['cyclist','راكب دراجة'],['artist','فنان'],['pharmacist','صيدلي'],['tourist','سائح'],['workforce','القوى العاملة'],['technology','تقنية']],
+explain:[E('تعريفات','<p><b>specialist</b> = expert · <b>archeologist</b> studies objects of people who lived in the past · <b>journalist</b> reports the news · <b>scientist</b> trained in science · <b>therapist</b> helps people mentally or physically · <b>psychologist</b> studies people’s minds and behaviors.</p>','📖'),E('الوظائف','<p>Deciding what to do in the future isn’t easy, is it? Many jobs you might do when you grow up don’t exist now. In 2040 <b>food engineers</b> are going to be popular. (ملخّص نص المجلة.)</p>','🔮'),E('الكلمات بـ -ist','<p>cycle → <b>cyclist</b> · art → <b>artist</b> · pharmacy → <b>pharmacist</b> · tour → <b>tourist</b> · novel → <b>novelist</b>.</p>','➕')],
+examples:[{q:'من يدرس عقول الناس وسلوكهم؟',s:['psychologist'],a:'psychologist'},{q:'من يدرس أشياء من عاشوا في الماضي؟',s:['archeologist'],a:'archeologist'},{q:'كلمة cycle + ist =',s:['cyclist'],a:'cyclist'}],
+facts:[['من يقدم الأخبار:','journalist',['therapist','scientist','mechanic']],['art + ist =','artist',['arter','artor','artish']],['tour + ist =','tourist',['tourer','tourian','tourish']],['معنى specialist:','خبير',['مبتدئ','سائق','طالب']]],
+tfs:[['Some jobs of 2040 don’t exist now.',true],['A therapist studies the past.',false,'ذاك عالم الآثار.'],['pharmacist works with medicine.',true]],
+pairs:[['صل المهنة بتعريفها',[['journalist','reports the news'],['scientist','trained in science'],['therapist','helps people'],['psychologist','studies the mind']]]],
+real:rl([['🏺','من يدرس حياة القدماء من آثارهم:','archeologist','pilot','tourist','singer']]),
+act:[O('Match the word to the definition: 1 specialist 2 archeologist 3 journalist 4 scientist 5 therapist 6 psychologist','1 b · 2 f · 3 e · 4 a · 5 c · 6 d',{tag:'Student’s Book ص ٤٧'}),
+O('Read and write: cycle, art, pharmacy, tour, novel + -ist','cyclist · artist · pharmacist · tourist · novelist',{tag:'Student’s Book ص ٤٧'})]}));
+/* Unit 4 Glorious Food */
+U4.push(enL({title:'Glorious Food: Vocabulary',ic:'🍪',kind:'Unit 4 ص ٥٠–٥١',goal:'أسمّي المكونات والأدوات وأكتب تعليمات وصفة',
+vocab:[['flour','طحين'],['butter','زبدة'],['sugar','سكر'],['honey','عسل'],['chocolate','شوكولاتة'],['ingredients','مكونات'],['recipe','وصفة'],['preheat','يسخّن مسبقاً'],['oven','فرن'],['topping','إضافة فوق الطعام'],['countertop','سطح المطبخ'],['melt','يذيب'],['dough','عجين'],['mixture','خليط']],
+explain:[E('وصفة الكوكيز','<p>Ingredients: <b>flour, butter, sugar or honey, chocolate</b>. Recipe: <b>1. Preheat the oven to 300 degrees.</b> Pancakes with a banana and yogurt <b>topping</b>.</p>','🍪'),E('تعليمات','<p>الجمل الأمرية تبدأ بالفعل: <b>Melt the butter in a pan.</b> · <b>Pour the sauce.</b> · <b>Stir.</b></p>','👩‍🍳'),E('المطبق السعودي','<p>Mutabbaq: dough with filling; you make the dough with <b>flour</b>, salt and some <b>sugar</b> … (فقرة مكمّلة في الكتاب).</p>','🇸🇦')],
+examples:[{q:'ما معنى ingredients؟',s:['ingredients'],a:'مكونات'},{q:'ما معنى preheat؟',s:['preheat'],a:'يسخّن مسبقاً'},{q:'اكتب تعليمة لإذابة الزبدة',s:['Melt'],a:'Melt the butter in a pan.'}],
+facts:[['مكون حلو:','sugar',['flour only','salt','oil']],['نسخّن الـ ___ أولاً','oven',['countertop','butter','recipe']],['recipe تعني:','وصفة',['مكونات','عجين','فرن']],['topping تعني:','إضافة فوق الطعام',['زبدة','عجين','طحين']]],
+tfs:[['Cookies need flour and butter.',true],['Dough is a type of drink.',false,'العجين خليط للخبز.'],['Preheat means heat before.',true]],
+pairs:[['صل الكلمة بمعناها',[['flour','طحين'],['honey','عسل'],['dough','عجين'],['recipe','وصفة']]]],
+ords:[['رتب خطوات الكوكيز',['Preheat the oven','Mix the ingredients','Bake the cookies','Eat them']]],
+real:rl([['🍯','بديل السكر الطبيعي في الوصفة:','honey','salt','flour','dough']]),
+act:[O('Look and write instructions: 1 Melt the butter in a pan. (2–14 حسب الصور)','1 Melt the butter in a pan.',{tag:'Student’s Book ص ٥١',free:true,note:'تعتمد على الصور'}),
+O('Read and complete: Mutabbaq … First, you make the dough with f__ , salt and some s__ .','flour · sugar',{tag:'Student’s Book ص ٥١'})]}));
+U4.push(enL({title:'Glorious Food: should, had better, zero conditional',ic:'📜',kind:'Unit 4 ص ٥٢–٥٧',goal:'أنصح بـ should وأحذّر بـ had better وأقول حقائق بـ if',
+vocab:[['should','ينبغي'],['shouldn’t','لا ينبغي'],['had better','الأفضل أن'],['had better not','الأفضل ألا'],['stir','يحرّك'],['pour','يسكب'],['measure','يقيس'],['mix','يخلط'],['roll','يفرد'],['cut','يقطع'],['taste','يتذوق'],['smell','يشم']],
+explain:[E('نصيحة وتحذير','<p><b>should + base verb</b> للنصيحة: <b>We should turn the oven on. You shouldn’t use too much sugar. Should I use eggs?</b><br><b>had better (not) + base verb</b> للتحذير: <b>We had better check the recipe again. You had better not make a mess!</b></p>','⚠️'),E('Zero conditional','<p><b>If + present, present</b> للحقائق: <b>If you want a sweet snack, you add sugar.</b> · <b>If we don’t have sugar, we use honey.</b> · <b>We add more water if the sauce is too thick.</b></p>','🔬'),E('أغنية Bake a cake','<p>You should buy all your ingredients before you begin. You’d better wash your hands. You’d better not forget the sugar. You shouldn’t add too much.</p>','🎶')],
+examples:[{q:'نصيحة: اغسل يديك',s:['should'],a:'You should wash your hands.'},{q:'تحذير: لا تنسَ السكر',s:['better'],a:'You’d better not forget the sugar.'},{q:'أكمل: If it is too thick, we ___ water.',s:['add'],a:'add'}],
+facts:[['___ I use eggs?','Should',['Had better','Will','Am']],['You had better ___ a mess!','not make',['not making','don’t make','not to make']],['If you want sweet, you ___ sugar.','add',['adds','will added','adding']],['بعد should يأتي:','الفعل الأصلي',['فعل + ed','فعل + ing','فعل + s']]],
+tfs:[['should expresses advice.',true],['had better is followed by to + verb.',false,'يتبعه الفعل الأصلي بدون to.'],['Zero conditional states facts.',true]],
+pairs:[['صل الجملة بوظيفتها',[['We should turn the oven on.','نصيحة'],['You had better not make a mess!','تحذير'],['If you want sweet, add sugar.','حقيقة'],['Should I use eggs?','سؤال عن نصيحة']]]],
+real:rl([['🧼','تنصح صديقك بغسل يديه:','You should wash your hands.','You shoulds wash hands.','You should to wash.','You washing should.']]),
+act:[O('Read and choose: 1 You should get your … 2 You had better wash your … 3 You should turn on the …','تُحلّ حسب الصور.',{tag:'Student’s Book ص ٥٢',free:true,note:'تعتمد على الصور'}),
+O('Read and check or cross: 1 The children are saying facts that are always true.','صحيح (zero conditional).',{tag:'Student’s Book ص ٥٧',note:'البقية حسب الصفحة'})]}));
+U4.push(enL({title:'Glorious Food: Reading — Food and Sports',ic:'🏃',kind:'Unit 4 ص ٥٤–٦١',goal:'أقرأ نصائح الغذاء للرياضيين وأكتب نصائحي',
+vocab:[['healthy','صحي'],['balanced diet','غذاء متوازن'],['skip meals','يتجاوز وجبات'],['starches','نشويات'],['energy','طاقة'],['strong','قوي'],['advice','نصيحة'],['Dos','افعل'],['Don’ts','لا تفعل'],['drink water','يشرب الماء']],
+explain:[E('Do / Don’t','<p><b>Do</b>: You should drink lots of water. Water is good for your body. <b>Don’t</b>: You shouldn’t skip meals; if you can’t eat a full meal, make a small snack.</p>','✅'),E('الغذاء المتوازن','<p>The best kind of diet is a balanced one. You shouldn’t just eat salads; you’d better eat a bit of everything. Your plate should be mostly fruits and vegetables. Starches like potatoes, pasta and rice give you energy.</p>','🥗'),E('كلمات بوظيفتين','<p><b>smell</b> and <b>taste</b> اسم وفعل: <b>If you don’t like the smell, throw it away!</b> (اسم) · <b>Taste it first</b> (فعل).</p>','👅')],
+examples:[{q:'ماذا تعطي النشويات؟',s:['energy'],a:'energy'},{q:'نصيحة للرياضي حول الماء',s:['drink'],a:'You should drink lots of water.'},{q:'نصيحة عن الوجبات',s:['skip'],a:'You shouldn’t skip meals.'}],
+facts:[['الأطباق المتوازنة تحتوي معظمها:','فواكه وخضروات',['حلويات','نشويات فقط','لحوم فقط']],['starches تمنح:','energy',['sleep','water','salt']],['الرياضي ينبغي أن:','يشرب كثيراً من الماء',['يتجاوز الوجبات','يأكل حلوى فقط','لا يأكل']],['الغذاء المتوازن يعني:','تناول قليل من كل شيء',['أكل السلطة فقط','أكل اللحم فقط','عدم الأكل']]],
+tfs:[['A balanced diet means eating salads only.',false,'يعني أكل قليل من كل شيء.'],['Athletes should drink water.',true],['smell can be a noun.',true]],
+pairs:[['صل Do/Don’t',[['drink water','Do'],['skip meals','Don’t'],['eat fruits and vegetables','Do'],['eat too much sugar','Don’t']]]],
+real:rl([['🥗','نصيحة صحية:','You shouldn’t skip meals.','You should skip meals.','You had better eat only sweets.','You shouldn’t drink water.']]),
+act:[O('Write advice for a local sports person: Dos · Don’ts (graphic organizer).','Dos: Drink lots of water. Eat fruit. Don’ts: Don’t skip meals.',{tag:'Student’s Book ص ٥٩',free:true}),
+O('Find the words smell / taste in the text and write sentences as a noun and a verb.','If you don’t like the smell, throw it away! / Taste the soup before you add salt.',{tag:'Student’s Book ص ٥٩',free:true})]}));
+})();
+
+(()=>{
+globalThis.GL=globalThis.GL||{};
+const O=(q,a,x)=>Object.assign({q,a},x||{});
+const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
+const E=(t,h,i)=>({i:i||'📘',t,h});
+const U5=(GL.e5=GL.e5||[]),U6=(GL.e6=GL.e6||[]);
+U5.push(enL({title:'Storylines: Kinds of stories',ic:'🎬',kind:'Unit 5 ص ٦٢–٦٣',goal:'أسمّي أنواع القصص والأفلام وأصفها',
+vocab:[['fairy tale','حكاية خرافية'],['animation','رسوم متحركة'],['cartoon','كرتون'],['comedy','كوميديا'],['documentary','وثائقي'],['drama','دراما'],['musical','موسيقي'],['mystery','غموض'],['sci-fi','خيال علمي'],['thriller','تشويق'],['western','ويسترن'],['plot','حبكة'],['adventure','مغامرة']],
+explain:[E('أنواع القصص','<p>People sing in <b>musicals</b>. A <b>cartoon</b> has pictures drawn by hand; a 3D <b>animation</b> is a computer-made land. A <b>mystery</b> has detectives and a twist in the plot. A <b>thriller</b> is exciting and scary. A <b>documentary</b> shows real facts. A <b>comedy</b> makes you laugh.</p>','🎭'),E('نشيد I have a story','<p>I have a story to tell. What kind of story? Is it a musical that puts a smile on your face? Is it a cartoon … ? (الأغنية تسأل عن نوع القصة).</p>','🎶')],
+examples:[{q:'ماذا يغني الناس في الـ musical؟',s:['sing'],a:'People sing in musicals.'},{q:'قصة بها محققون:',s:['mystery'],a:'mystery'},{q:'قصة تضحكك:',s:['comedy'],a:'comedy'}],
+facts:[['نوع يعرض حقائق:','documentary',['comedy','western','fairy tale']],['قصة بمحققين:','mystery',['musical','drama','cartoon']],['الحبكة تعني:','plot',['stage','cast','scene']],['الفيلم الذي يضحكك:','comedy',['thriller','drama','mystery']]],
+tfs:[['A documentary is a fairy tale.',false,'الوثائقي يعرض الواقع.'],['A musical has songs.',true],['A mystery may have detectives.',true]],
+pairs:[['صل النوع بوصفه',[['comedy','makes you laugh'],['musical','people sing'],['mystery','detectives'],['documentary','real facts']]]],
+real:rl([['🎵','قصة يغني فيها الناس:','musical','western','documentary','thriller']]),
+act:[O('Look and write: 1 People sing in musicals. (2–14 حسب الصور)','1 People sing in musicals.',{tag:'Student’s Book ص ٥٩',free:true,note:'تعتمد على الصور'})]}));
+U5.push(enL({title:'Storylines: Past progressive and suggestions',ic:'🗨️',kind:'Unit 5 ص ٦٤–٦٩',goal:'أستخدم was/were + ing وأقدّم اقتراحات بـ Why don’t / How about / What about',
+vocab:[['was watching','كنت أشاهد'],['were laughing','كانوا يضحكون'],['weren’t singing','لم يكونوا يغنون'],['storyboard','لوحة قصصية'],['character','شخصية'],['whisper','يهمس'],['decide','يقرر'],['wish','يتمنى'],['Why don’t we …?','لماذا لا نـ…؟'],['How about …ing?','ما رأيك في…؟']],
+explain:[E('Past progressive','<p><b>was/were (not) + verb-ing</b> لعمل كان مستمراً في الماضي: <b>I was watching a movie! They were laughing during the comedy. We were not singing. She was not watching a play.</b><br>أسئلة: <b>Were you enjoying the cartoon? — Yes, I was. / No, they weren’t.</b></p>','⏳'),E('الاقتراحات','<p><b>Why don’t + subject + base verb</b>: Why don’t we talk about the ending? · <b>How about + verb-ing</b>: How about drawing a storyboard? · <b>What about + verb-ing</b>: What about asking the teacher for help?</p>','💡'),E('القصة','<p>The Book Presentation: Connor and Kai argue about a book to present. Kai suggests a fairy tale he was reading last summer; Connor prefers movies (ملخّص).</p>','📚')],
+examples:[{q:'كنت أشاهد فيلماً (past progressive)',s:['was watching'],a:'I was watching a movie.'},{q:'اقترح رسم لوحة قصصية',s:['How about'],a:'How about drawing a storyboard?'},{q:'السؤال: هل كنتم تستمتعون؟',s:['Were'],a:'Were you enjoying it?'}],
+facts:[['They ___ laughing.','were',['was','are','did']],['She ___ watching a play.','wasn’t',['weren’t','don’t','doesn’t']],['How about ___ a storyboard? (draw)','drawing',['draw','to draw','drew']],['Why don’t we ___ about the ending?','talk',['talking','to talk','talked']]],
+tfs:[['Past progressive uses was/were + -ing.',true],['After Why don’t we use verb + ing.',false,'نستعمل الفعل الأصلي.'],['Were you …? can be answered: No, they weren’t.',true]],
+pairs:[['صل الجملة بالصيغة',[['I was watching.','past progressive'],['How about drawing?','اقتراح'],['Why don’t we talk?','اقتراح'],['They weren’t singing.','نفي']]]],
+real:rl([['📺','أمس عند الثانية كنت أشاهد فيلماً:','I was watching a movie yesterday at 2 p.m.','I watch a movie yesterday.','I watched yesterday 2 pm movie.','I am watching.']]),
+act:[O('Complete: Why didn’t you answer when I called yesterday? — I’m sorry! I ___ (watch) a movie!','was watching',{tag:'Student’s Book ص ٦١',note:'الباقي حسب الحوار'}),
+O('Read and match suggestions: Why don’t we draw a storyboard? / What about writing … / How about making …','نربط الاقتراحات بالأشخاص حسب الصورة.',{tag:'Student’s Book ص ٦٥',free:true,note:'تعتمد على الصور'})]}));
+U5.push(enL({title:'Storylines: Movie blog and word families',ic:'🍿',kind:'Unit 5 ص ٦٦–٧٣',goal:'أقرأ مدونة عن فيلم وأتعلم عائلات الكلمات',
+vocab:[['comedy','كوميديا'],['comedian','كوميدي'],['document','وثيقة'],['documentary','وثائقي'],['mystery','لغز'],['mysterious','غامض'],['act','يمثل'],['actor','ممثل'],['scene','مشهد'],['blog','مدونة']],
+explain:[E('مدونة الأفلام','<p>Welcome again to my movie blog. Today I’m talking about my favorite movie scene. Yesterday I was watching a new comedy. My favorite comedian was playing one of the characters — he was making me laugh so much! (ملخّص).</p>','📝'),E('عائلات الكلمات','<p>comedy (noun) → <b>comedian</b> · document (noun/verb) → <b>documentary</b> · mystery (noun) → <b>mysterious</b> (adjective) · act (verb) → <b>actor</b> (noun).</p>','👨‍👩‍👧'),E('هيكل القصة','<p>Three acts: <b>Act I</b> context and the start of the journey · <b>Act II</b> rising tension and more action · <b>Act III</b> climax and resolution.</p>','🎢')],
+examples:[{q:'من يمثل الأدوار؟',s:['actor'],a:'actor'},{q:'صفة من mystery:',s:['mysterious'],a:'mysterious'},{q:'كم فصلاً في بنية القصة؟',s:['three'],a:'Three acts'}],
+facts:[['شخص يضحكنا:','comedian',['actor','comedy','mystery']],['صفة غامض:','mysterious',['mystery','document','act']],['الذروة (climax) في:','Act III',['Act I','Act II','Act 0']],['بداية الرحلة في:','Act I',['Act II','Act III','Act IV']]],
+tfs:[['There are three acts.',true],['actor is a verb.',false,'actor اسم والفعل act.'],['comedian makes people laugh.',true]],
+pairs:[['صل الكلمة بنوعها',[['comedy','noun'],['mysterious','adjective'],['act','verb'],['documentary','noun']]]],
+real:rl([['🎭','شخص يمثل في فيلم:','actor','mystery','comedy','document']]),
+act:[O('Complete the chart with word class: 1 comedy noun · 2 comedian · 3 documentary · 4 document · 5 mystery · 6 mysterious · 7 actor · 8 act','comedian noun · documentary noun · document noun/verb · mystery noun · mysterious adjective · actor noun · act verb',{tag:'Student’s Book ص ٦٧'}),
+O('Write your blog post: My Favorite Movie Scene (What kind of story? What happens? What do you like?)','نكتب بحسب فيلمنا.',{tag:'Student’s Book ص ٦٧',free:true})]}));
+/* Unit 6 Outdoor Activities */
+U6.push(enL({title:'Outdoor Activities: Vocabulary',ic:'⛺',kind:'Unit 6 ص ٧٤–٧٥',goal:'أسمّي الأنشطة الخارجية ومعداتها',
+vocab:[['hiking','المشي في الجبال'],['camping','التخييم'],['climbing','التسلق'],['fishing','صيد السمك'],['canoeing','التجديف بقارب'],['surfing','ركوب الأمواج'],['hiking boots','حذاء التسلق'],['fishing rod','صنارة'],['sleeping bag','كيس نوم'],['surfboard','لوح أمواج'],['tent','خيمة'],['helmet','خوذة'],['canoe','قارب كانو']],
+explain:[E('الأنشطة والمعدات','<p><b>go fishing</b> ← fishing rod · <b>go surfing</b> ← surfboard · <b>go hiking</b> ← hiking boots · <b>go camping</b> ← tent, sleeping bag · <b>go climbing</b> ← helmet · <b>go canoeing</b> ← canoe.</p>','🏞️'),E('أغنية The Great Outdoors','<p>What do you do in the great outdoors? I like to go fishing by the river so I take my fishing rod. Or I go surfing on the waves and try out my new surfboard. (ملخّص: كل مقطع نشاط ومعداته).</p>','🎶')],
+examples:[{q:'ماذا تأخذ لصيد السمك؟',s:['rod'],a:'a fishing rod'},{q:'ماذا تلبس للمشي في الجبال؟',s:['boots'],a:'hiking boots'},{q:'ماذا تنام فيه في المخيم؟',s:['sleeping bag'],a:'a sleeping bag'}],
+facts:[['للتسلق نلبس:','helmet',['surfboard','rod','canoe']],['صنارة:','fishing rod',['tent','boots','canoe']],['للنوم:','sleeping bag',['helmet','rod','canoe']],['للأمواج:','surfboard',['tent','boots','rod']]],
+tfs:[['hiking boots are for hiking.',true],['A surfboard is for fishing.',false,'لوح الأمواج لركوب الأمواج.'],['A tent is used for camping.',true]],
+pairs:[['صل النشاط بمعداته',[['fishing','fishing rod'],['surfing','surfboard'],['camping','tent'],['hiking','hiking boots']]]],
+real:rl([['⛺','تنام في الغابة في:','a tent','a canoe','a rod','a helmet']]),
+act:[O('Look and write: 1 I wear hiking boots. (2–14 حسب الصور)','1 I wear hiking boots.',{tag:'Student’s Book ص ٧١',free:true,note:'تعتمد على الصور'})]}));
+U6.push(enL({title:'Outdoor Activities: Simple past, past progressive, when and while',ic:'🌲',kind:'Unit 6 ص ٧٦–٨١',goal:'أميّز الماضي البسيط من المستمر وأستخدم when وwhile',
+vocab:[['when','عندما'],['while','بينما'],['was fishing','كنت أصطاد'],['heard','سمعت'],['saw','رأيت'],['felt','شعرت'],['backpack','حقيبة ظهر'],['flashlight','مصباح يدوي'],['campfire','نار المخيم'],['life jacket','سترة نجاة'],['raft','طوف'],['hot dog','نقانق']],
+explain:[E('Simple past مقابل past progressive','<p><b>Simple Past</b> للأحداث القصيرة المنتهية: <b>I saw a bear! I didn’t know what to do!</b><br><b>Past progressive</b> للأحداث الطويلة (قد تُقاطع): <b>They were hiking in the forest. She wasn’t reading the map.</b></p>','⏳'),E('when و while','<p><b>While</b> + past progressive: <b>While we were camping, we met lots of people.</b> · <b>When</b> + simple past: <b>She was taking photos when we saw her.</b> <b>When they arrived, they set up the tents.</b></p>','🔗'),E('جدول','<p>Long actions: was fishing, was looking, was waiting. Short actions: heard, thought, decided, felt, saw.</p>','📋')],
+examples:[{q:'أكمل: While we ___ , we met people. (camp)',s:['were camping'],a:'were camping'},{q:'أكمل: She was taking photos when we ___ her. (see)',s:['saw'],a:'saw'},{q:'العمل القصير في: I was fishing when I heard a sound',s:['heard'],a:'heard'}],
+facts:[['While I ___ , I fell. (climb)','was climbing',['climbed','climb','am climbing']],['When they arrived, they ___ the tents.','set up',['were setting up','are setting','sets up']],['العمل الطويل:','was fishing',['heard','felt','saw']],['العمل القصير:','heard',['was waiting','was looking','were hiking']]],
+tfs:[['While is followed by past progressive.',true],['«I was see a bear» صحيحة.',false,'الصحيح: I saw a bear.'],['A short action uses simple past.',true]],
+pairs:[['صل العمل بنوعه',[['was fishing','long action'],['heard','short action'],['was waiting','long action'],['decided','short action']]]],
+real:rl([['🎣','كنت أصطاد عندما سمعت صوتاً:','I was fishing when I heard a sound.','I fished when I was hearing.','I am fishing when I heard.','I fish when I hear.']]),
+act:[O('Underline the actions and write them in the table: I was fishing … I heard a strange sound … I was looking around … I decided … I was waiting … I felt the boat move … I saw my sister …','Long: was fishing · was looking · was waiting · Short: heard · thought · decided · felt · saw',{tag:'Student’s Book ص ٧٣',note:'جزء من الجدول؛ راجع الكتاب'})]}));
+U6.push(enL({title:'Outdoor Activities: Outdoor safety and landscapes',ic:'🏔️',kind:'Unit 6 ص ٧٨–٨٥',goal:'أقرأ مدونة عن السلامة في الطبيعة وأصف المناظر الطبيعية',
+vocab:[['safety','سلامة'],['helmet','خوذة'],['life jacket','سترة نجاة'],['landscape','منظر طبيعي'],['cliff','جرف'],['forest','غابة'],['mountain','جبل'],['lake','بحيرة'],['backpacking','السفر بحقيبة الظهر'],['mountain biking','دراجة جبلية'],['horseback riding','ركوب الخيل'],['rafting','التجديف على الطوف']],
+explain:[E('Outdoor safety','<p>Last week we had an outdoor training day at the youth center. We learned how to stay safe: <b>Always wear a helmet when …</b> (mountain biking, climbing) and wear a life jacket when rafting.</p>','🦺'),E('Landscapes','<p>A landscape is everything you can see outdoors. A <b>cliff</b> is where the land stops and there is a drop to the water or land below. While we were looking at the sea from the top of the cliff, I got scared.</p>','🏞️'),E('Riley','<p>Riley was nervous about her school’s camping trip, excited about her new hiking boots but couldn’t sleep; her biggest fear was that the others would laugh at her (ملخّص القصة).</p>','🏕️')],
+examples:[{q:'ما الـ cliff؟',s:['drop'],a:'المكان الذي تنتهي عنده الأرض ويوجد انحدار حاد'},{q:'ماذا تلبس في ركوب الدراجة الجبلية؟',s:['helmet'],a:'helmet'},{q:'ماذا نلبس عند التجديف على الطوف؟',s:['life jacket'],a:'life jacket'}],
+facts:[['منظر طبيعي:','landscape',['safety','campfire','raft']],['جرف:','cliff',['lake','raft','tent']],['السلامة عند التسلق:','wear a helmet',['wear sandals','sleep','run']],['rafting تعني:','التجديف على طوف',['صيد','تسلق','تخييم']]],
+tfs:[['A cliff has a drop below.',true],['Landscape means only the sea.',false,'يعني كل ما تراه في الخارج.'],['Riley was nervous about the trip.',true]],
+pairs:[['صل المعدات بالنشاط',[['helmet','mountain biking'],['life jacket','rafting'],['fishing rod','fishing'],['sleeping bag','camping']]]],
+real:rl([['🧗','للسلامة في التسلق:','wear a helmet','run fast','ignore rules','climb alone at night']]),
+act:[O('Complete the mind map: nouns such as camping · adjectives … (Words with -ing: hiking, camping; hiking boots, a fishing rod)','nouns: camping, hiking boots, a fishing rod, a sleeping bag · -ing words: mountain biking, go surfing, learn canoeing',{tag:'Student’s Book ص ٧٩'}),
+O('Write a blog post about outdoor safety (Safety Fact · My Experience).','Always wear a helmet when I go mountain biking. …',{tag:'Student’s Book ص ٧٩',free:true})]}));
+})();
+
+(()=>{
+globalThis.GL=globalThis.GL||{};
+const O=(q,a,x)=>Object.assign({q,a},x||{});
+const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
+const E=(t,h,i)=>({i:i||'📘',t,h});
+const U7=(GL.e7=GL.e7||[]),U8=(GL.e8=GL.e8||[]),UG=(GL.e9=GL.e9||[]);
+U7.push(enL({title:'Trips: Vocabulary',ic:'✈️',kind:'Unit 7 ص ٨٢–٨٣',goal:'أسمّي وسائل السفر وأماكنه وما يحتاجه المسافر',
+vocab:[['terminal','صالة المطار'],['platform','رصيف القطار'],['subway','مترو'],['railroad','سكة حديد'],['taxi','سيارة أجرة'],['passport','جواز سفر'],['suitcase','حقيبة سفر'],['passenger','راكب'],['security','أمن'],['station','محطة'],['tour','جولة'],['hurry','يسرع'],['traffic','مرور']],
+explain:[E('المطار والمحطة','<p>Put everything in a <b>suitcase</b>. Take your <b>passport</b>. Go through <b>security</b>. Wait at the <b>terminal</b> (airport) or the <b>platform</b> (train). <b>Passengers</b> travel by <b>subway</b>, <b>taxi</b>, <b>railroad</b>, or airplane.</p>','🧳'),E('أغنية','<p>We are going on a trip around the world. How are we going to travel? Let’s take a taxi to the terminal, hurry to the platform … (ملخّص: الأغنية تذكر وسائل السفر).</p>','🎶')],
+examples:[{q:'ماذا يُظهر هوية المسافر؟',s:['passport'],a:'passport'},{q:'أين ينتظر مسافر القطار؟',s:['platform'],a:'on the platform'},{q:'ما معنى hurry؟',s:['hurry'],a:'يسرع'}],
+facts:[['حقيبة السفر:','suitcase',['passport','platform','taxi']],['رصيف القطار:','platform',['terminal','taxi','tour']],['صالة المطار:','terminal',['platform','subway','railroad']],['ركاب المترو يركبون:','subway',['canoe','tent','camel']]],
+tfs:[['A passport is needed for travel abroad.',true],['A taxi runs on rails.',false,'القطار يمشي على السكة.'],['Passengers travel.',true]],
+pairs:[['صل الكلمة بمعناها',[['suitcase','حقيبة سفر'],['passport','جواز سفر'],['taxi','سيارة أجرة'],['subway','مترو']]]],
+ords:[['رتب خطوات السفر',['Pack your suitcase','Take a taxi','Go through security','Get on the plane']]],
+real:rl([['🧳','تضع ملابسك في:','a suitcase','a platform','a terminal','a tour']]),
+act:[O('Look and write full sentences: 1 Put everything in a suitcase. (2–14 حسب الصور)','1 Put everything in a suitcase.',{tag:'Student’s Book ص ٨٣',free:true,note:'تعتمد على الصور'})]}));
+U7.push(enL({title:'Trips: Present perfect, already, just, yet',ic:'🎫',kind:'Unit 7 ص ٨٨–٩٣',goal:'أستخدم المضارع التام (have/has + past participle) مع already وjust وyet',
+vocab:[['have visited','زرتُ'],['have bought','اشتريتُ'],['has called','اتصل'],['have packed','حزمتُ'],['has not traveled','لم يسافر'],['already','بالفعل'],['just','للتو'],['yet','بعد (في النفي والسؤال)'],['check in','يسجّل الدخول'],['take off','تقلع'],['check out','يغادر الفندق'],['find out','يكتشف']],
+explain:[E('الصيغة','<p><b>have/has + past participle</b> للخبرات وللأفعال التي لها نتيجة الآن: <b>I have visited the beach. He has called the taxi. We have bought the tickets. You have not traveled on an airplane. He has not packed his suitcase.</b></p>','✅'),E('already / just / yet','<p><b>already</b> و<b>just</b> بين have والتصريف الثالث: <b>We have just arrived. We have already landed!</b> · <b>yet</b> في النهاية في النفي والأسئلة: <b>The plane hasn’t departed yet. I haven’t found my suitcase yet.</b></p>','⏱️'),E('Phrasal verbs','<p>take off (تقلع) · check in (تسجّل) · check out (تغادر) · get away (تبتعد للراحة) · find out (تكتشف) · go on (تستمر).</p>','🔤')],
+examples:[{q:'أكمل: I ___ (visit) the beach before.',s:['have visited'],a:'have visited'},{q:'أكمل: The plane hasn’t departed ___ .',s:['yet'],a:'yet'},{q:'أكمل: We have ___ arrived at the hotel. (للتو)',s:['just'],a:'just'}],
+facts:[['He ___ called the taxi.','has',['have','is','does']],['We have ___ landed! (بالفعل)','already',['yet','ago','never']],['The plane hasn’t left ___ .','yet',['already','just','ago']],['I have ___ (buy) the tickets.','bought',['buyed','buy','buying']]],
+tfs:[['yet يأتي في نهاية الجملة المنفية.',true],['«He have called» صحيحة.',false,'الصحيح: He has called.'],['check in means to register at a hotel.',true]],
+pairs:[['صل Phrasal verb بمعناه',[['check in','arrive and register'],['take off','go up in the sky'],['find out','discover a fact'],['get away','leave a routine']]]],
+real:rl([['🛬','وصلنا للتو إلى الفندق:','We have just arrived at the hotel.','We just arriving.','We arrived just have.','We have yet arrive.']]),
+act:[O('Complete using the present perfect: I 1 ___ (visit) the beach before, but I 2 ___ (not travel) with my friends. We 3 ___ (book) subway tickets … we 4 ___ (print) our tickets … my friend 5 ___ (not buy) a swimsuit … I 6 ___ (pack) … my mom 7 ___ (call) a taxi','1 have visited · 2 have not traveled · 3 have booked · 4 have printed · 5 has not bought · 6 have packed · 7 has called',{tag:'Student’s Book ص ٨٥'}),
+O('Match: take/check/go/get/find with away/out/in/off','take off · check in · go away · get away · find out (الربط بحسب المعنى)',{tag:'Student’s Book ص ٩١',note:'تطابق الكلمات حسب الصفحة'})]}));
+U7.push(enL({title:'Trips: Field trips, reading and calculations',ic:'🚌',kind:'Unit 7 ص ٩٠–٩٧',goal:'أقرأ عن رحلات مدرسية وأستخدم الرياضيات الأساسية في التخطيط',
+vocab:[['field trip','رحلة مدرسية'],['museum','متحف'],['multiply','يضرب'],['add','يجمع'],['divide','يقسم'],['subtract','يطرح'],['calculate','يحسب'],['how to get there','كيف تصل']],
+explain:[E('رحلة James','<p>James is excited about his trip; he has packed his suitcase and passport. “Hurry up, James!” his mom shouts. They’ve called the taxi, but his dad says: <b>“Wait! I’ve forgotten the tickets.”</b> (ملخّص القصة: بداية صعبة للإجازة).</p>','🧳'),E('Field Trips for All Schools','<p>Many schools have already visited the Science Museum. It is close to the subway station, so it’s best to take the subway. We haven’t taken the railroad tour yet.</p>','🏛️'),E('رياضيات','<p><b>add</b> 9+3=12 · <b>divide</b> 50÷10=5 · <b>multiply</b> 20×5=100 · <b>subtract</b> 12−2=10. نستعمل الرياضيات لحساب عدد الأشخاص والأيام والمال.</p>','🧮')],
+examples:[{q:'اجمع: 9 + 3',s:['12'],a:'12 (add)'},{q:'اضرب: 20 × 5',s:['100'],a:'100 (multiply)'},{q:'اقسم: 50 ÷ 10',s:['5'],a:'5 (divide)'}],
+facts:[['9 + 3 =','12',['6','93','13']],['12 − 2 =','10',['14','24','9']],['20 × 5 =','100',['25','15','10']],['50 ÷ 10 =','5',['500','40','60']]],
+tfs:[['multiply means to make a larger number by repeated adding.',true],['subtract means to add.',false,'subtract يطرح.'],['The museum is close to the subway station.',true]],
+pairs:[['صل العملية بالكلمة',[['9+3','add'],['12−2','subtract'],['20×5','multiply'],['50÷10','divide']]]],
+real:rl([['➗','كلمة القسمة:','divide','add','multiply','subtract']]),
+act:[O('Match: 1 multiply 2 add 3 divide 4 calculate 5 subtract with a 9+3=12 b 50÷10=5 c 20×5=100 d 12−2=10 e all of the above','1 c · 2 a · 3 b · 4 e · 5 d',{tag:'Student’s Book ص ٩٢'}),
+O('Write your post about a field trip (I imagine … They have … You can … How to get there …).','نكتب عن رحلة متخيلة.',{tag:'Student’s Book ص ٩١',free:true})]}));
+U8.push(enL({title:'Outfits: Vocabulary and the poem',ic:'👗',kind:'Unit 8 ص ٩٤–٩٩',goal:'أسمّي الإكسسوارات والملابس وأقرأ القصيدة',
+vocab:[['necklace','قلادة'],['bracelet','سوار'],['ring','خاتم'],['earrings','أقراط'],['crown','تاج'],['belt','حزام'],['tie','ربطة عنق'],['umbrella','مظلة'],['purse','حقيبة يد'],['comb','مشط'],['brush','فرشاة'],['costume','زي تنكري'],['uniform','زي موحد'],['striped','مخطط']],
+explain:[E('القصيدة','<p>تصف القصيدة ما أرتديه: أحياناً أضع <b>necklace</b> حول عنقي و<b>bracelet</b> حول معصمي، وإذا أردت زياً تنكرياً أضع <b>crown</b>، وأضع <b>belt</b> كي لا يسقط بنطالي، وقد آخذ <b>umbrella</b> مخططة أو سادة، وأضيف <b>tie</b> إلى <b>uniform</b> (ملخّص: لا أرتدي الشيء نفسه أبداً).</p>','📜'),E('جمل عني','<p><b>I’ve never worn a ring.</b> · I’ve never worn a crown. — نستعمل never مع الخبرة.</p>','👤')],
+examples:[{q:'ما الذي نلبسه حول المعصم؟',s:['bracelet'],a:'bracelet'},{q:'ما الذي يمنع البنطال من السقوط؟',s:['belt'],a:'belt'},{q:'ما الذي نضعه على الرأس في الزي التنكري؟',s:['crown'],a:'crown'}],
+facts:[['حول العنق:','necklace',['bracelet','belt','tie']],['حول المعصم:','bracelet',['necklace','crown','ring']],['للشعر:','brush / comb',['tie','belt','ring']],['striped تعني:','مخطط',['منقط','سادة','لامع']]],
+tfs:[['A belt is for the head.',false,'الحزام للخصر.'],['A crown is worn on the head.',true],['earrings are worn on ears.',true]],
+pairs:[['صل الكلمة بمعناها',[['necklace','قلادة'],['earrings','أقراط'],['umbrella','مظلة'],['uniform','زي موحد']]]],
+real:rl([['👑','للزي التنكري على الرأس:','crown','belt','brush','ring']]),
+act:[O('Look and write sentences about you: 1 I’ve never worn a ring. (2–14)','1 I’ve never worn a ring.',{tag:'Student’s Book ص ٩٥',free:true,note:'تعتمد على الصور وعلى تجربتك'})]}));
+U8.push(enL({title:'Outfits: Present perfect questions and the story',ic:'🧵',kind:'Unit 8 ص ١٠٠–١٠٣',goal:'أسأل بـ Have you …? وHow long have you …? وأتابع قصة The Belt',
+vocab:[['Have you …?','هل …؟'],['How long have you …?','منذ متى …؟'],['for','لمدة'],['since','منذ'],['shiny','لامع'],['colorful','ملون'],['amazed','مندهش'],['figurative','مجازي'],['literal','حرفي']],
+explain:[E('أسئلة المضارع التام','<p><b>Have/Has + subject + past participle?</b> Have you bought a new umbrella? Has she tried her new earrings? (حدث واحد له نتيجة الآن) · <b>How long have/has + subject + past participle?</b> How long have you had that purse? How long has she liked earrings? (مدة حالة مستمرة). الإجابة: <b>Yes, I have. / No, he hasn’t. / I’ve had it for a month.</b></p>','❓'),E('The Belt','<p>Mia was amazed by Nadia’s shiny, colorful, striped belt. Nadia: “Have you bought a new belt?” Mia: “Oh, about two years.” Nadia laughed, and Mia turned red and went home angry (ملخّص القصة).</p>','📖')],
+examples:[{q:'اسأل: منذ متى تملك هذا التاج؟',s:['How long'],a:'How long have you had that crown?'},{q:'أجب: Have you seen my other ones? (نعم)',s:['have'],a:'Yes, I have.'},{q:'أجب عن المدة: أسبوع',s:['week'],a:'I’ve had it for about a week.'}],
+facts:[['How long ___ you had that purse?','have',['has','do','did']],['How long ___ she liked earrings?','has',['have','did','is']],['الإجابة القصيرة:','Yes, I have.',['Yes, I do.','Yes, I did.','Yes, I am.']],['«for a month» تعني:','لمدة شهر',['منذ أمس','غداً','قريباً']]],
+tfs:[['How long asks about duration.',true],['Has she tried …? سؤال مع they.',false,'has مع she.'],['Mia turned red.',true]],
+pairs:[['صل السؤال بجوابه',[['Have you seen my other ones?','Yes, I have.'],['How long have you had them?','For about a month.'],['Has she bought a belt?','No, she hasn’t.'],['How long has it been broken?','Two months.']]]],
+real:rl([['👛','تسأل عن مدة امتلاك صديقك لحقيبته:','How long have you had that purse?','How long you have purse?','How many have you had?','When have you had?']]),
+act:[O('Read and complete: 1 How long ___ you ___ them? 2 ___ you see my other ones? 3 Yes, I ___ .','1 have · had 2 Have 3 have',{tag:'Student’s Book ص ١٠١',note:'جزء من الحوار'})]}));
+U8.push(enL({title:'Outfits: Materials and Be made of',ic:'🧶',kind:'Unit 8 ص ١٠٤–١٠٩',goal:'أصف المواد التي تصنع منها الأشياء وأقرأ عن الموضة والبيئة',
+vocab:[['silk','حرير'],['gold','ذهب'],['silver','فضة'],['plastic','بلاستيك'],['cotton','قطن'],['leather','جلد'],['metal','معدن'],['wool','صوف'],['wood','خشب'],['spotted','منقط'],['made of','مصنوع من'],['fashion','موضة']],
+explain:[E('Be made of','<p><b>Subject + is/are + made of + material.</b> The earrings <b>are made of</b> silver. The brown belt <b>is made of</b> leather. The spotted tie <b>isn’t made of</b> metal. The shirts <b>aren’t made of</b> wool. المفرد is والجمع are، والفعل made لا يتغير.</p>','🧵'),E('الموضة','<p>Fashion has changed a lot. Jewelry has been popular for thousands of years: in Ancient Greece people wore necklaces made of metal and stones. Fast fashion affects the planet: it takes more than 2,500 liters of water to make one cotton T-shirt (≈ 70 showers).</p>','🌍'),E('-tion / -sion','<p>decide → <b>decision</b> · create → <b>creation</b> · confuse → <b>confusion</b> · invent → <b>invention</b> · tense → <b>tension</b> · expand → <b>expansion</b> · promote → <b>promotion</b> · act → <b>action</b> · divide → <b>division</b> · instruct → <b>instruction</b> · discuss → <b>discussion</b>.</p>','🔠')],
+examples:[{q:'اكتب جملة: الأقراط من فضة',s:['made of'],a:'The earrings are made of silver.'},{q:'اكتب اسماً من decide',s:['decision'],a:'decision'},{q:'كم لتراً ماء لقميص قطني واحد؟',s:['2,500'],a:'أكثر من 2,500 لتر'}],
+facts:[['The belt ___ made of leather.','is',['are','be','am']],['The shirts ___ made of cotton.','are',['is','be','am']],['invent → ?','invention',['invention','inventon','inventsion']],['من الأشياء الطبيعية:','cotton',['plastic','metal only','synthetic']]],
+tfs:[['The verb made does not change in “be made of”.',true],['The earrings is made of silver.',false,'الأقراط جمع: are.'],['Fast fashion affects the planet.',true]],
+pairs:[['صل الفعل بالاسم',[['decide','decision'],['create','creation'],['invent','invention'],['discuss','discussion']]],['صل المادة بمعناها',[['silk','حرير'],['leather','جلد'],['wool','صوف'],['cotton','قطن']]]],
+sorts:[['صنّف المواد',['طبيعية','صناعية'],[['cotton',0],['wool',0],['silk',0],['plastic',1],['metal',1],['synthetic',1]]]],
+real:rl([['🧣','وشاح من الصوف:','a wool scarf','a plastic scarf','a metal scarf','a wood scarf']]),
+act:[O('Read and complete: is / be / are / made / of. 1 We use ___ made ___ when we talk about materials. 2 We only change the verb ___ . 3 We use ___ for one thing and ___ for many.','1 be made of · 2 be · 3 is · are',{tag:'Student’s Book ص ١٠٥'}),
+O('Look and make words: decide, create, confuse, invent, tense, expand, promote, act, divide, instruct, discuss.','decision · creation · confusion · invention · tension · expansion · promotion · action · division · instruction · discussion',{tag:'Student’s Book ص ١٠٧'})]}));
+UG.push(enL({title:'Goodbye! Review of the year',ic:'👋',kind:'Goodbye ص ١٠٦–١١١',goal:'أراجع المحادثات والقواعد وأحكي قصة الإجازة',
+vocab:[['hiking boots','حذاء التسلق'],['flashlight','مصباح'],['tent','خيمة'],['helmet','خوذة'],['subway tickets','تذاكر المترو'],['scared','خائف'],['snoring','يشخر'],['bear','دب'],['vacation','إجازة'],['setting','مكان وزمان القصة']],
+explain:[E('الحوارات','<p><b>I’m excited about camping! — We’re going to go hiking! — I’ll take my hiking boots. — You’d better take a flashlight! — Let’s take a taxi to the station. — Do you have the subway tickets? — Yes, I do!</b> وفي المساء: <b>I saw a bird while I was climbing!</b> · <b>I was scared while I was coming down!</b> (ملخّص).</p>','🏕️'),E('قصة الخيمة','<p>ليلاً سمع A-J صوتاً بينما كان نائماً فظنوا أنه دب، لكن اتضح أن صديقهم A-J كان يشخر، وانتهت القصة بحثهم عن الفطور (ملخّص).</p>','😴'),E('أكمل لنفسك','<p>My favorite vacation activity is … · If I go camping, I’ll … · I get scared when …</p>','✏️')],
+examples:[{q:'نصيحة: خذ المصباح',s:['better'],a:'You’d better take a flashlight!'},{q:'قرار لحظي: سآخذ حذائي',s:['will','’ll'],a:'I’ll take my hiking boots.'},{q:'رأيت طائراً أثناء التسلق',s:['while'],a:'I saw a bird while I was climbing.'}],
+facts:[['I’ll تعني:','I will',['I had','I are','I am']],['You’d better take a flashlight تعبّر عن:','نصيحة / تحذير',['ماضي','سؤال','شكر']],['I saw a bird ___ I was climbing.','while',['yet','ago','since']],['A-J كان:','يشخر',['يرقص','يغني','يأكل']]],
+tfs:[['The All Sorts went on a camping vacation.',true],['The scary sound was a bear.',false,'كان A-J يشخر.'],['will is for decisions at the moment.',true]],
+pairs:[['صل الجملة بوظيفتها',[['I’ll take my boots.','قرار لحظي'],['We’re going to go hiking.','خطة'],['You’d better take a flashlight.','تحذير'],['I saw a bird while I was climbing.','ماضي مستمر']]]],
+real:rl([['🔦','تحذّر صديقك:','You’d better take a flashlight!','You taking flashlight better.','You should to flashlight.','You will to take.']]),
+act:[O('Read and answer: 1 Where did the All Sorts go on their vacation? 2 How did they get there? 3 What outdoor activity did they do?','1 camping (a camping trip) · 2 by taxi/subway to the station · 3 hiking and climbing',{tag:'Student’s Book ص ١٠٧',note:'مأخوذة من الحوار؛ راجع الكتاب'}),
+O('Complete for you: My favorite vacation activity is … If I go camping, I’ll … I get scared when …','نكتب بحسب تجربتنا.',{tag:'Student’s Book ص ١٠٧',free:true})]}));
+})();
+
+(()=>{const G=globalThis.GL||{};
+const R=(i,n,t,c,ic,k)=>{if(G['e'+k]&&G['e'+k].length)reg('en',{id:'e'+i,n,title:t,color:c,icon:ic,lessons:G['e'+k]});};
+R(0,0,'Welcome!','#16a34a','👋',0);
+R(1,1,'Unit 1: Personal Interests','#0ea5e9','🎨',1);
+R(2,2,'Unit 2: House Designs','#7c3aed','🏠',2);
+R(3,3,'Unit 3: Job Paths','#b45309','💼',3);
+R(4,4,'Unit 4: Glorious Food','#db2777','🍪',4);
+R(5,5,'Unit 5: Storylines','#ea580c','🎬',5);
+R(6,6,'Unit 6: Outdoor Activities','#0d9488','⛺',6);
+R(7,7,'Unit 7: Trips','#2563eb','✈️',7);
+R(8,8,'Unit 8: Outfits','#c026d3','👗',8);
+R(9,9,'Goodbye!','#475569','👋',9);
 })();
 
 

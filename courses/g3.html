@@ -260,6 +260,9 @@ body{overflow-x:hidden}
 .fr{direction:ltr;font-family:inherit}.fr i{min-width:1.1em;text-align:center;line-height:1.2}.fr i:first-child{border-bottom:2px solid currentColor;padding-bottom:1px}.fr i:last-child{padding-top:1px}
 .sj.sc{background:linear-gradient(135deg,#059669,#0ea5e9 70%,#6366f1)}
 .openbox{width:100%;min-height:90px;resize:vertical;text-align:right;font-family:inherit;font-size:1.05rem}
+
+.sj.en{background:linear-gradient(135deg,#7c3aed,#2563eb 60%,#0ea5e9)}
+.sj.en .ubar span{width:150px}
 </style></head><body><script>window.__LAUNCH=1;try{var p=sessionStorage.getItem('__PRE');if(p){window.__PRE=JSON.parse(p);sessionStorage.removeItem('__PRE')}}catch(e){}</script><script>/* ===== مكتبة مشتركة (بدون DOM) ===== */
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[R(0,a.length-1)];
@@ -341,7 +344,7 @@ function tape(n,o){o=o||{}; // شريط مجموعات (للضرب/النسبة)
 if(false)module.exports={R,pick,shuf,uniq,M,sg,sp,par,gcd,sup,fx,mc,mcn,tf,nm,ord,pairsQ,sortQ,qkey,toMC,toTF,pull,normIn,checkNum,svgW,numLine,coordPlane,barModel,tape};
 
 /* ===== المحرك: الحالة، الصوت، الأدوات ===== */
-const SUBJ={m:{id:'m',name:'الرياضيات',icon:'🧮',mascot:'🤖',units:[]},a:{id:'a',name:'لغتي - الصف الثالث',icon:'📖',mascot:'🦉',units:[]},sc:{id:'sc',name:'العلوم',icon:'🔬',mascot:'🧑‍🔬',units:[]}};
+const SUBJ={m:{id:'m',name:'الرياضيات',icon:'🧮',mascot:'🤖',units:[]},a:{id:'a',name:'لغتي - الصف الثالث',icon:'📖',mascot:'🦉',units:[]},sc:{id:'sc',name:'العلوم',icon:'🔬',mascot:'🧑‍🔬',units:[]},en:{id:'en',name:'English',icon:'🔤',mascot:'🐻',units:[]}};
 const GRADE='الصف الثالث الابتدائي';
 function reg(sid,u){u.sid=sid;u.lessons.forEach((l,i)=>{l.id=u.id+'.'+(i+1);l.num=(sid==='m'?u.n+'-'+(i+1):(i+1));l.uid=u.id;l.sid=sid;l.ic=l.ic||u.icon;});SUBJ[sid].units.push(u)}
 const allLessons=sid=>SUBJ[sid].units.flatMap(u=>u.lessons);
@@ -352,6 +355,7 @@ const $=(s,e)=>(e||document).querySelector(s),$$=(s,e)=>[...(e||document).queryS
 const KEY='g3p_v3';let store,P,TEACH=false,MEM={};
 function loadStore(){try{store=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=null}
   if(!store||!store.profiles)store={profiles:{},cur:null,set:{sound:1,speech:1,unlock:0,pres:0,pin:'1234',fs:1}};
+  store.set=store.set||{sound:1,speech:1,unlock:0,pres:0,pin:'1234',fs:1};store.set.unlock=0; /* فتح الأقسام إعداد مؤقت للجلسة فقط */
   P=store.profiles[store.cur]||null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -395,8 +399,17 @@ let VOICE=null;function pickVoice(){const vs=speechSynthesis.getVoices();VOICE=v
 try{if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
 function plain(h){const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('svg,script,style').forEach(x=>x.remove());d.querySelectorAll('.fr').forEach(x=>{const k=x.querySelectorAll('i');x.replaceWith(document.createTextNode(' '+k[0].textContent+' على '+k[1].textContent+' '))});let t=d.textContent;
   t=t.replace(/×/g,' ضرب ').replace(/÷/g,' قسمة ').replace(/\+/g,' زائد ').replace(/−/g,' ناقص ').replace(/ - /g,' ناقص ').replace(/=/g,' يساوي ').replace(/≠/g,' لا يساوي ').replace(/</g,' أصغر من ').replace(/>/g,' أكبر من ').replace(/\//g,' على ').replace(/\s+/g,' ');return t.trim()}
+let EVOICE=null;function pickEV(){try{const vs=speechSynthesis.getVoices();EVOICE=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{if('speechSynthesis' in window){pickEV();speechSynthesis.addEventListener('voiceschanged',pickEV)}}catch(e){}
 function speak(h){if(!store.set.speech||!('speechSynthesis' in window))return toast('🔇 القراءة الصوتية غير متاحة في هذا المتصفح');
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(h));u.lang='ar-SA';if(VOICE)u.voice=VOICE;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+  try{speechSynthesis.cancel();const t=plain(h);
+   /* تقسيم النص إلى مقاطع إنجليزية وعربية، لكل مقطع صوت ولغة مناسبة */
+   const parts=[];const re=/[A-Za-z][A-Za-z0-9'’\-\.,!?:;\s]*/g;let last=0,m;
+   while((m=re.exec(t))){if(m.index>last)parts.push([0,t.slice(last,m.index)]);parts.push([1,m[0]]);last=m.index+m[0].length}
+   if(last<t.length)parts.push([0,t.slice(last)]);
+   parts.forEach(p=>{const x=p[1].trim();if(!x||!/[A-Za-z\u0600-\u06FF0-9]/.test(x))return;const u=new SpeechSynthesisUtterance(x);
+    if(p[0]){u.lang='en-US';if(EVOICE)u.voice=EVOICE;u.rate=.8}else{u.lang='ar-SA';if(VOICE)u.voice=VOICE;u.rate=.9}
+    speechSynthesis.speak(u)})}catch(e){}}
 /* ==== مؤثرات بصرية ==== */
 function toast(t,ms){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms||1800)}
 let cfc,cfx,cfp=[],cfr;
@@ -418,7 +431,7 @@ const FRRE=/(^|[^\u0600-\u06FF\d.\/])([0-9\u0660-\u0669]+|[سصعأبجدمنك�
 function stackFr(n){const v=n.nodeValue;FRRE.lastIndex=0;let m,last=0,f=null;while((m=FRRE.exec(v))){if(!f)f=document.createDocumentFragment();f.appendChild(document.createTextNode(v.slice(last,m.index)+m[1]));const sp=document.createElement('span');sp.className='fr';const t=document.createElement('i'),u=document.createElement('i');t.textContent=m[2];u.textContent=m[3];sp.appendChild(t);sp.appendChild(u);f.appendChild(sp);last=FRRE.lastIndex}
   if(!f)return;f.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(f,n)}
 function arDigits(root){if(!root)return;const ns=[];if(root.nodeType===3)ns.push(root);else if(root.nodeType===1){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())ns.push(n)}
-  ns.forEach(n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName))return;let v=n.nodeValue;if(/[0-9]/.test(v)){v=v.replace(/[0-9]/g,d=>ADG[d]);n.nodeValue=v}if(v.indexOf('/')>=0&&!(p.closest&&p.closest('.fr,.qn')))stackFr(n)})}
+  ns.forEach(n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p.nodeName)||(p.closest&&p.closest('bdi.en')))return;let v=n.nodeValue;if(/[0-9]/.test(v)){v=v.replace(/[0-9]/g,d=>ADG[d]);n.nodeValue=v}if(v.indexOf('/')>=0&&!(p.closest&&p.closest('.fr,.qn')))stackFr(n)})}
 function startAr(){arDigits(document.body);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==='characterData')arDigits(m.target);else m.addedNodes.forEach(arDigits)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 
 /* ===== عرض الأسئلة ===== */
@@ -586,7 +599,7 @@ V.home=main=>{
   const sm=stat('m'),sa=stat('a'),en=enthusiasm();const l=level(P.xp);
   const tot=P.ans?Math.round(P.cor/P.ans*100):0;
   const quotes=['اليوم أفضل من أمس بإذن الله 🌱','خطوة صغيرة كل يوم = إنجاز كبير 🏔️','أنت قادر على أكثر مما تتخيّل 🚀','العلم نور يضيء دربك 💡'];
-  const sj=(s,st)=>`<div class="sj ${s.id}" data-s="${s.id}"><div class="ic">${s.icon}</div><div class="row"><div class="ring" style="--p:${st.pct}"><b>${st.pct}%</b></div><div class="grow"><h2>${s.icon} ${s.name}</h2><div style="opacity:.9">${st.done} من ${st.n} درساً مكتملاً</div></div></div><div class="mini"><div><b>${st.acc}%</b>الدقة</div><div><b>${st.stars}</b>⭐ نجوم</div><div><b>${s.units.length}</b>وحدات</div></div><div class="ubars" style="margin-top:10px">${s.units.map(u=>{const ls=u.lessons;const p=Math.round(ls.reduce((a,x)=>a+SECS.filter(k=>LP(x.id).s[k[0]]).length,0)/(ls.length*6)*100);return `<div class="ubar" style="color:#fff"><span>${u.title.slice(0,16)}</span><div class="bar" style="background:rgba(255,255,255,.3)"><i style="width:${p}%;background:#fff"></i></div></div>`}).join('')}</div><div class="center" style="margin-top:10px"><span class="btn" style="background:#fff;color:#0f172a;box-shadow:0 4px 0 rgba(0,0,0,.2)">ادخل ›</span></div></div>`;
+  const sj=(s,st)=>`<div class="sj ${s.id}" data-s="${s.id}"><div class="ic">${s.icon}</div><div class="row"><div class="ring" style="--p:${st.pct}"><b>${st.pct}%</b></div><div class="grow"><h2>${s.icon} ${s.name}</h2><div style="opacity:.9">${st.done} من ${st.n} درساً مكتملاً</div></div></div><div class="mini"><div><b>${st.acc}%</b>الدقة</div><div><b>${st.stars}</b>⭐ نجوم</div><div><b>${s.units.length}</b>وحدات</div></div><div class="ubars" style="margin-top:10px">${s.units.map(u=>{const ls=u.lessons;const p=Math.round(ls.reduce((a,x)=>a+SECS.filter(k=>LP(x.id).s[k[0]]).length,0)/(ls.length*6)*100);return `<div class="ubar" style="color:#fff"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%">${s.id==='en'?`<bdi class="en" dir="ltr">${u.title}</bdi>`:u.title.slice(0,16)}</span><div class="bar" style="background:rgba(255,255,255,.3)"><i style="width:${p}%;background:#fff"></i></div></div>`}).join('')}</div><div class="center" style="margin-top:10px"><span class="btn" style="background:#fff;color:#0f172a;box-shadow:0 4px 0 rgba(0,0,0,.2)">ادخل ›</span></div></div>`;
   const last=P.lastLes&&findL(P.lastLes);
   main.innerHTML=`<div class="mascot"><div class="face">🧑‍🎓</div><div class="bubble">أهلاً ${esc(P.name)}! ${P.streak>1?`أنت في اليوم ${P.streak} من التعلّم المتواصل 🔥`:pick(quotes)}</div></div>
   <div class="stats"><div class="stat"><b>⭐ ${P.xp}</b>نقطة</div><div class="stat"><b>م${l}</b>${lvName(l)}</div><div class="stat"><b>🔥 ${P.streak}</b>أيام متتالية</div><div class="stat"><b>${tot}%</b>دقة الإجابات</div><div class="stat"><b>${P.ans}</b>سؤالاً أجبتَ</div></div>
@@ -753,10 +766,10 @@ V.arcade=(main,uid)=>{const{u,s}=findU(uid);setColor(u.color);
 /* ===== لوحة المعلم ===== */
 const sw=(k,t,d)=>`<div class="switch"><div><b>${t}</b><div class="sub">${d||''}</div></div><button class="tg ${store.set[k]?'on':''}" data-k="${k}"></button></div>`;
 V.teacher=main=>{if(!TEACH)return go('home');setColor('#334155');const ps=Object.values(store.profiles);
-  const row=p=>{const sv=P;P=p;const m=stat('m'),a=stat('a'),c=stat('sc');P=sv;return `<tr><td>${p.av} ${esc(p.name)}</td><td>${p.xp}</td><td>${m.done}∕${m.n}<br><small>${m.acc}%</small></td><td>${a.done}∕${a.n}<br><small>${a.acc}%</small></td>${SUBJ.sc.units.length?`<td>${c.done}∕${c.n}<br><small>${c.acc}%</small></td>`:''}<td>${p.ans?Math.round(p.cor/p.ans*100):0}%</td></tr>`};
+  const row=p=>{const sv=P;P=p;const m=stat('m'),a=stat('a'),c=stat('sc'),e=stat('en');P=sv;return `<tr><td>${p.av} ${esc(p.name)}</td><td>${p.xp}</td><td>${m.done}∕${m.n}<br><small>${m.acc}%</small></td><td>${a.done}∕${a.n}<br><small>${a.acc}%</small></td>${SUBJ.sc.units.length?`<td>${c.done}∕${c.n}<br><small>${c.acc}%</small></td>`:''}${SUBJ.en.units.length?`<td>${e.done}∕${e.n}<br><small>${e.acc}%</small></td>`:''}<td>${p.ans?Math.round(p.cor/p.ans*100):0}%</td></tr>`};
   main.innerHTML=`<div class="row"><h1 class="grow">👩‍🏫 لوحة المعلم</h1><button class="btn gray" id="ex">🔒 خروج</button></div>
   <div class="card"><h2>⚙️ إعدادات العرض والتجربة</h2>${sw('unlock','فتح جميع الأقسام والاختبارات','للتجربة أو العرض أمام الطلاب بدون التقيّد بالتسلسل')}${sw('pres','وضع العرض على السبورة','خط أكبر وزر «إظهار الإجابة» على كل سؤال')}${sw('sound','المؤثرات الصوتية')}${sw('speech','القراءة الصوتية 🔊','تعتمد على أصوات المتصفح العربية')}<div class="switch"><b>حجم الخط</b><div class="row"><button class="ib" id="fm">A−</button><b id="fv">${Math.round((store.set.fs||1)*100)}%</b><button class="ib" id="fp">A+</button></div></div></div>
-  <div class="card"><h2>📊 متابعة الطلاب</h2><div style="overflow:auto"><table class="tt"><tr><th>الطالب</th><th>النقاط</th><th>الرياضيات<br><small>دروس مكتملة/الدقة</small></th><th>لغتي<br><small>دروس مكتملة/الدقة</small></th>${SUBJ.sc.units.length?'<th>العلوم<br><small>دروس مكتملة/الدقة</small></th>':''}<th>الدقة الكلية</th></tr>${ps.map(row).join('')||'<tr><td colspan=6>لا يوجد طلاب بعد</td></tr>'}</table></div>
+  <div class="card"><h2>📊 متابعة الطلاب</h2><div style="overflow:auto"><table class="tt"><tr><th>الطالب</th><th>النقاط</th><th>الرياضيات<br><small>دروس مكتملة/الدقة</small></th><th>لغتي<br><small>دروس مكتملة/الدقة</small></th>${SUBJ.sc.units.length?'<th>العلوم<br><small>دروس مكتملة/الدقة</small></th>':''}${SUBJ.en.units.length?'<th>English<br><small>دروس مكتملة/الدقة</small></th>':''}<th>الدقة الكلية</th></tr>${ps.map(row).join('')||'<tr><td colspan=6>لا يوجد طلاب بعد</td></tr>'}</table></div>
   ${P?`<h3>تفاصيل ${esc(P.name)}</h3>${Object.values(SUBJ).map(s=>`<b>${s.icon} ${s.name}</b>${s.units.map(u=>{const ls=u.lessons;const a=ls.reduce((x,l)=>x+LP(l.id).a,0),c=ls.reduce((x,l)=>x+LP(l.id).c,0);const p=Math.round(ls.reduce((x,l)=>x+Object.keys(LP(l.id).s).length,0)/(ls.length*6)*100);return `<div class="ubar" style="--uc:${u.color}"><span>${u.title.slice(0,18)}</span><div class="bar"><i style="width:${p}%"></i></div><b style="width:90px;font-size:.8rem">${p}% • دقة ${a?Math.round(c/a*100):0}%</b></div>`}).join('')}`).join('')}`:''}</div>
   <div class="card"><h2>🧭 انتقال سريع لأي درس</h2>${Object.values(SUBJ).map(s=>`<h3>${s.icon} ${s.name}</h3>${s.units.map(u=>`<div style="${unitColor(u)}"><b style="color:var(--ucd)">${u.title}</b><div class="jump">${u.lessons.map(l=>`<button data-j="${l.id}">${l.num}</button>`).join('')}<button data-e="${u.id}" style="background:#fde68a">📝 اختبار</button></div></div>`).join('')}`).join('')}</div>
   <div class="card"><h2>🗂️ إدارة البيانات</h2><div class="row"><button class="btn sec" id="pn">🔑 تغيير الرمز السري</button><button class="btn sec" id="exp">⬇️ تصدير التقدّم</button><button class="btn sec" id="imp">⬆️ استيراد</button>${P?'<button class="btn gray" id="rs">↺ تصفير تقدّم الطالب الحالي</button><button class="btn gray" id="dl">🗑 حذف الطالب الحالي</button>':''}</div><textarea id="io" style="display:none;width:100%;height:100px;margin-top:10px" placeholder="الصق بيانات التقدّم هنا"></textarea></div>`;
@@ -947,6 +960,53 @@ function scL(o){
     real:o.real||[],act:o.act&&o.act.length?o.act:undefined,
     mem:V.length>=4?(()=>aPick(V,6).map(z=>[z[0],z[1]])):undefined};
 }
+
+/* دروس الإنجليزي: غلاف فوق scL + مولّدات أسئلة للمفردات */
+globalThis.enL=function(o){
+  const V=o.vocab||[];
+  o.gens=(o.gens||[]).slice();
+  if(V.length>=4){
+    o.gens.push(()=>{const v=pick(V);return mc('ما معنى الكلمة: '+v[0],v[1],aPick(V.filter(z=>z[0]!==v[0]).map(z=>z[1]),3),'')});
+    o.gens.push(()=>{const v=pick(V);return mc('كيف نقول بالإنجليزية: '+v[1],v[0],aPick(V.filter(z=>z[0]!==v[0]).map(z=>z[0]),3),'')});
+  }
+  o.kind=o.kind||'English';
+  if(!o.explain||o.explain.length<2){o.explain=(o.explain||[]);while(o.explain.length<2)o.explain.push({i:'🔊',t:'نصيحة للنطق',h:'<p>اضغط على أي كلمة أو جملة إنجليزية لتسمعها (يعتمد على صوت الجهاز).</p>'})}
+  return scL(o);
+};
+
+/* دعم اللغة الإنجليزية: اتجاه LTR للنصوص اللاتينية + نطق بالضغط */
+(()=>{
+const LAT=/[A-Za-z][A-Za-z0-9\u0660-\u0669’'‘.,!?;:()\/&_\-+=%$@#*"“”…→—–]*(?:[ \u00a0]+[A-Za-z0-9\u0660-\u0669’'‘.,!?;:()\/&_\-+=%$@#*"“”…→—–]+)*/g;
+const AR=/[\u0600-\u06FF]/;
+function active(){try{const v=VIEW||[];if(v[0]==='subject')return v[1]==='en';const id=v[1];if(typeof id==='string'){const f=findL(id)||findU(id);return !!(f&&f.s&&f.s.id==='en')}}catch(e){}return false}
+let busy=false;
+function proc(root){
+  if(!active())return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentNode;if(!p)return 2;const t=p.nodeName;if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='INPUT'||t==='OPTION')return 2;if(p.closest&&p.closest('bdi.en'))return 2;return /[A-Za-z]/.test(n.nodeValue)?1:2}});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const s=n.nodeValue;LAT.lastIndex=0;if(!LAT.test(s))return;LAT.lastIndex=0;
+    const f=document.createDocumentFragment();let last=0,m;
+    while((m=LAT.exec(s))){const t=m[0];if(t.length<2&&!/^[A-Za-z]$/.test(t)){continue}
+      if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));
+      const b=document.createElement('bdi');b.className='en';b.dir='ltr';b.textContent=t.replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-1632));f.appendChild(b);last=m.index+t.length}
+    if(last===0)return;if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));
+    n.parentNode.replaceChild(f,n)});
+  /* كتل إنجليزية خالصة تُحاذى لليسار */
+  root.querySelectorAll&&root.querySelectorAll('p,li,.q,.opt,.bubble,h3,td,.txt').forEach(e=>{
+    if(e.dataset.ltrd)return;const t=e.textContent;e.dataset.ltrd='1';
+    if(/[A-Za-z]/.test(t)){const m=t.match(/[A-Za-z\u0600-\u06FF]/);const l=m&&/[A-Za-z]/.test(m[0]);e.dir=l?'ltr':'rtl';e.style.textAlign='start'}});
+}
+function run(){if(busy)return;busy=true;try{const m=document.getElementById('main');if(m)proc(m)}finally{setTimeout(()=>{busy=false},0)}}
+document.addEventListener('DOMContentLoaded',()=>{
+  const m=document.getElementById('main');if(!m)return;
+  new MutationObserver(()=>{run()}).observe(m,{childList:true,subtree:true,characterData:false});
+});
+let EV=null;function pickEn(){try{const vs=speechSynthesis.getVoices();EV=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{pickEn();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickEn)}catch(e){}
+window.speakEn=function(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(EV)u.voice=EV;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('bdi.en');if(b&&active())window.speakEn(b.textContent)},true);
+})();
+const _st=document.createElement('style');_st.textContent='bdi.en{unicode-bidi:isolate;cursor:pointer;font-family:"Segoe UI",Arial,sans-serif}';document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(_st));
 
 (()=>{
 const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
@@ -2810,6 +2870,346 @@ O('نشاط – نموذج الطبعات (١) أقطع قطعة صغيرة من
 if(G.u1&&G.u1.length)reg('sc',{id:'c1',n:1,title:'الوحدة الأولى: المخلوقات الحية',color:'#16a34a',icon:'🌿',lessons:G.u1});
 if(G.u2&&G.u2.length)reg('sc',{id:'c2',n:2,title:'الوحدة الثانية: النظام البيئي',color:'#0ea5e9',icon:'🦎',lessons:G.u2});
 if(G.u3&&G.u3.length)reg('sc',{id:'c3',n:3,title:'الوحدة الثالثة: الأرض ومواردها',color:'#b45309',icon:'🌋',lessons:G.u3});
+})();
+
+(()=>{
+globalThis.GL=globalThis.GL||{};
+const O=(q,a,x)=>Object.assign({q,a},x||{});
+const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
+const U1=(GL.e1=GL.e1||[]),U2=(GL.e2=GL.e2||[]),U3=(GL.e3=GL.e3||[]);
+const E=(t,h,i)=>({i:i||'📘',t,h});
+/* ===== Unit 1 ===== */
+U1.push(enL({title:'Finding Out Time: Meeting someone (Goals 1–2)',ic:'🙋',kind:'Unit 1 ص ٢–٣ + Workbook ص ٧١–٧٢',goal:'أتحدث عن الاسم والعمر ومكان السكن',
+vocab:[['What’s your name?','ما اسمك؟'],['My name’s …','اسمي …'],['How old are you?','كم عمرك؟'],['I’m eleven years old.','عمري أحد عشر عاماً'],['Where do you live?','أين تسكن؟'],['I live in Jeddah.','أسكن في جدة'],['Nice to meet you.','سعدت بلقائك'],['Nice to meet you, too.','وأنا سعيد بلقائك أيضاً']],
+explain:[E('الحوار','<p><b>Hi. I’m Jack. What’s your name?</b> — <b>My name’s Hashim.</b><br><b>How old are you?</b> — <b>I’m eleven years old.</b><br><b>Where do you live?</b> — <b>I live in Jeddah.</b><br><b>Nice to meet you.</b> — <b>Nice to meet you, too.</b></p>','💬'),E('Small Talk مع زميلك','<p>اسأل زميلك: <b>What’s your name?</b> · <b>How old are you?</b> · <b>Where do you live?</b> وأجب بالنمط: <b>My name’s … · I’m … years old · I live in …</b></p>','🗣️'),E('أسئلة عن شخص آخر (to be)','<p><b>Is he / she …?</b> — <b>Yes, he/she is. / No, he/she isn’t.</b><br><b>Are they …?</b> — <b>Yes, they are. / No, they aren’t.</b></p><p>مدن: Madinah · Dammam · Abha · Riyadh · Jizan.</p>','🏙️')],
+examples:[{q:'كيف تسأل عن عمر زميلك؟',s:['old'],a:'How old are you?'},{q:'كيف تقول إنك تسكن في الرياض؟',s:['live'],a:'I live in Riyadh.'},{q:'كيف تسأل عن مكان سكنه؟',s:['live'],a:'Where do you live?'}],
+facts:[['السؤال عن الاسم:','What’s your name?',['How old are you?','Where do you live?','Whose is this?']],['السؤال عن مكان السكن:','Where do you live?',['What’s your name?','How old are you?','Do you have a pen?']],['الجواب على How old are you?','I’m eleven years old.',['I live in Jeddah.','My name’s Hashim.','Nice to meet you.']],['الجواب على Where do you live?','I live in Abha.',['I’m twelve.','My name’s Noura.','Nice to meet you, too.']]],
+tfs:[['«Nice to meet you, too.» جواب على «Nice to meet you.»',true],['«I live in Jeddah.» تعني عمري جدة.',false,'تعني: أسكن في جدة.'],['Is he …? سؤال عن شخص مذكر.',true]],
+pairs:[['صل السؤال بجوابه',[['What’s your name?','My name’s Hashim.'],['How old are you?','I’m eleven years old.'],['Where do you live?','I live in Jeddah.'],['Nice to meet you.','Nice to meet you, too.']]]],
+ords:[['رتب الحوار',['Hi. I’m Jack. What’s your name?','My name’s Hashim.','How old are you?','I’m eleven years old.']]],
+real:rl([['🧒','قابلت طالباً جديداً. ما أول سؤال؟','What’s your name?','Whose hat is this?','Do you have a pen?','What time is it?']]),
+act:[O('Small Talk: What’s your name? / How old are you? / Where do you live?','My name’s … / I’m … years old. / I live in …',{tag:'Student’s Book ص ٢',free:true}),
+O('Workbook Goal 1 — Listen and practice: A: How old are you? B: I’m eleven years old. A: Where do you live? B: I live in …','نقرأ الحوار ونمثله.',{tag:'Workbook ص ٧١',free:true}),
+O('Workbook Goal 2 — Copy: What’s your name? My name’s Saeed. How old are you? I’m eleven years old. Where do you live? I live in Riyadh.','What’s your name? My name’s Saeed. / How old are you? I’m eleven years old. / Where do you live? I live in Riyadh.',{tag:'Workbook ص ٧٢'})]}));
+U1.push(enL({title:'Grammar in Action: my, your, his, her … and Whose? (Goals 3–4)',ic:'👪',kind:'Unit 1 ص ٤–٥ + Workbook ص ٧٣–٧٤',goal:'أستخدم my, your, his, her, our, their وأسأل «Whose …?» وأجيب بـ mine, yours …',
+vocab:[['my','لي (صفة)'],['your','لك / لكم'],['his','له'],['her','لها'],['our','لنا'],['their','لهم'],['mine','لي (ضمير)'],['yours','لك (ضمير)'],['hers','لها (ضمير)'],['theirs','لهم (ضمير)']],
+explain:[E('صفات الملكية','<p>My name is Kim. · Your name is … · <b>His</b> name is Pete. · <b>Her</b> name is Jasmine. · <b>Our</b> names are … · <b>Their</b> names are Judy and Rose.</p>','👤'),E('Whose … is it / are they?','<p><b>Whose clothes are these?</b> — <b>They’re mine / yours / his / hers / ours / theirs / Steve’s.</b><br><b>Whose shoes are these?</b> — <b>They’re Steve’s.</b> / <b>They’re his.</b></p>','❓'),E('الفرق بين my و mine','<p><b>my</b> تأتي قبل اسم: <b>my book</b>. أما <b>mine</b> فتقف وحدها: <b>The book is mine.</b></p>','🔎')],
+examples:[{q:'أكمل: This is Pete. ___ name is Pete.',s:['His'],a:'His'},{q:'أكمل: These are my sisters. ___ names are Judy and Rose.',s:['Their'],a:'Their'},{q:'أكمل: The pen is ___ . (لي)',s:['mine'],a:'mine'}],
+facts:[['She is Jasmine. ___ name is Jasmine.','Her',['His','Their','Our']],['We are brothers. ___ names are Ali and Omar.','Our',['Their','His','Her']],['These shoes are Steve’s. = They’re ___ .','his',['hers','mine','ours']],['Whose scissors are these? They’re ___ . (لي)','mine',['my','me','I']]],
+tfs:[['«mine» تأتي قبل اسم.',false,'my تأتي قبل اسم، وmine وحدها.'],['«Steve’s» تدل على ملكية Steve.',true],['«hers» تعني «لها».',true]],
+pairs:[['صل الضمير بمعناه',[['mine','لي'],['yours','لك'],['his','له'],['theirs','لهم']]],['صل صفة الملكية بالضمير',[['my','mine'],['your','yours'],['her','hers'],['our','ours']]]],
+real:rl([['✂️','تسأل عن صاحب المقص:','Whose scissors are these?','What’s your name?','How old are you?','Where do you live?']]),
+act:[O('Workbook Goal 3 — Listen and circle: Omar and (1) his / her family live in Jeddah. (2) Their / Your apartment is near the center of town.','his · Their',{tag:'Workbook ص ٧٣'}),
+O('Student’s Book — Write: My name is ___ . Your name is ___ . His name is ___ . Her name is ___ .','نكتب الأسماء بحسب الأشخاص.',{tag:'Student’s Book ص ٤',free:true}),
+O('Workbook Goal 4 — Whose scissors are these? A: Do you know? B: Yes. They’re mine.','Whose scissors are these? — They’re mine.',{tag:'Workbook ص ٧٤'}),
+O('Student’s Book — Whose shoes are these? (Steve and Ken)','They’re Steve’s. / They’re his.',{tag:'Student’s Book ص ٥',note:'الإجابة حسب الصورة'})]}));
+U1.push(enL({title:'Rhythms and Reading: I have … You have … (Goals 5–6)',ic:'🔤',kind:'Unit 1 ص ٦–٧ + Workbook ص ٧٥–٧٦',goal:'أردد نشيد الحروف وأحدد الكلمات التي أستطيع كتابتها بالحروف المتاحة',
+vocab:[['I have','أنا أملك'],['you have','أنت تملك'],['he has','هو يملك'],['she has','هي تملك'],['letters','حروف'],['bicycle','دراجة'],['computer','حاسوب'],['We can write …','نستطيع أن نكتب …'],['We can’t write …','لا نستطيع أن نكتب …']],
+explain:[E('have / has','<p><b>I / You / We / They have</b> a letter. <b>He / She has</b> a letter. نستعمل an قبل الحروف المتحركة: <b>an i</b> · <b>an e</b> · <b>an o</b>.</p>','🔤'),E('لعبة تقاسم الحروف','<p><b>I have a d, an e, and an s.</b> — <b>I have an r and an s.</b> — <b>We can write dress.</b> / <b>No, we can’t write hat.</b> نتحقق: هل عندنا كل حروف الكلمة؟</p>','🎲'),E('نصيحة','<p>Advice Time: Show me your friend and I’ll tell you who you are.</p>','💡')],
+examples:[{q:'أكمل: He ___ a c.',s:['has'],a:'has'},{q:'أكمل: You ___ an i.',s:['have'],a:'have'},{q:'عندك الحروف d, r, e, s, s هل تكتب dress؟',s:['can'],a:'Yes, we can write dress.'}],
+facts:[['She ___ a y.','has',['have','is','are']],['You ___ an o.','have',['has','is','does']],['نستعمل an قبل:','حرف متحرك (a, e, i, o, u)',['كل الحروف','حرف ساكن فقط','الأرقام']],['الكلمة التي نكتبها بحروف b-i-c-y-c-l-e:','bicycle',['computer','dress','hat']]],
+tfs:[['«He has a c.» جملة صحيحة.',true],['«She have a y.» جملة صحيحة.',false,'الصحيح: She has a y.'],['«an e» صحيحة لأن e حرف متحرك.',true]],
+pairs:[['صل الضمير بالفعل',[['I','have'],['He','has'],['She','has'],['They','have']]]],
+real:rl([['🔡','أيّ جملة صحيحة؟','She has an e.','He have an e.','They has an e.','I has an e.']]),
+act:[O('Workbook Goal 5 — Listen and chant: I have a b / You have an i / He has a c / She has a y.','I have a b. You have an i. He has a c. She has a y.',{tag:'Workbook ص ٧٥'}),
+O('Student’s Book — Write your own chant. Use words you know.','نكتب نشيداً مثل: I have a … You have an …',{tag:'Student’s Book ص ٦',free:true}),
+O('Workbook Goal 6 — Can you write these words with the letters? Read the questions and write.','نختار الكلمات التي يمكن كتابتها بالحروف المعطاة.',{tag:'Workbook ص ٧٦',free:true,note:'تعتمد على الحروف في الصورة'})]}));
+U1.push(enL({title:'Phonics: ee/ea, i_e/ie, ai/ay (Goals 7–8)',ic:'🧀',kind:'Unit 1 ص ٨–٩ + Workbook ص ٧٧–٧٨',goal:'أقرأ وأكتب كلمات فيها ee وea وi_e وie وai وay',
+vocab:[['meat','لحم'],['read','يقرأ'],['meet','يلتقي'],['cheese','جبن'],['rice','أرز'],['pine','صنوبر'],['pie','فطيرة'],['tie','ربطة عنق'],['rain','مطر'],['train','قطار'],['play','يلعب'],['day','يوم']],
+explain:[E('ee / ea','<p>الصوت /iː/ يُكتب <b>ee</b> في <b>meet, cheese, sleep, sheep</b> وبـ <b>ea</b> في <b>meat, read, seal, peach</b>. انتبه: meet (يلتقي) ≠ meat (لحم).</p>','👂'),E('i_e / ie','<p>الصوت /aɪ/ يُكتب <b>i_e</b> في <b>rice, pine</b> وبـ <b>ie</b> في <b>pie, tie</b>.</p>','🥧'),E('ai / ay','<p>الصوت /eɪ/ يُكتب <b>ai</b> في <b>rain, train</b> وبـ <b>ay</b> في <b>play, day</b> (في آخر الكلمة).</p>','🚂')],
+examples:[{q:'أكمل: s__p (نوم) بـ ee أو ea',s:['ee'],a:'sleep (ee)'},{q:'أكمل: tr__n (قطار)',s:['ai'],a:'train (ai)'},{q:'أكمل: pl__ (يلعب)',s:['ay'],a:'play (ay)'}],
+facts:[['كلمة تعني «لحم»:','meat',['meet','met','mat']],['كلمة تعني «يلتقي»:','meet',['meat','mat','mate']],['فيها ai:','rain',['day','play','pie']],['فيها ie في آخرها:','pie',['pine','rice','rain']]],
+tfs:[['meat و meet نطقهما واحد تقريباً لكن معناهما مختلف.',true],['play تُكتب pl-ai.',false,'play تكتب pl-ay.'],['rice فيها i_e.',true]],
+pairs:[['صل الكلمة بمعناها',[['rice','أرز'],['train','قطار'],['cheese','جبن'],['rain','مطر']]]],
+sorts:[['صنّف الكلمات حسب الصوت',['ee/ea','i_e/ie','ai/ay'],[['meat',0],['sheep',0],['rice',1],['pie',1],['rain',2],['play',2]]]],
+real:rl([['🧀','كلمة تعني الجبن:','cheese','chess','chase','choose']]),
+act:[O('Student’s Book — Write the words using ea or ee: 1. s_ _l (ختم) 2. sl_ _p 3. sh_ _p 4. p_ _ch','seal · sleep · sheep · peach',{tag:'Student’s Book ص ٨'}),
+O('Workbook Goal 7 — Unscramble: Ken is eating cheese. / He goes to school by train. / It is raining today. / Ken is looking at a snail.','Ken is eating cheese. / He goes to school by train. / It is raining today. / Ken is looking at a snail.',{tag:'Workbook ص ٧٧'}),
+O('Workbook Goal 8 — Fill: Hi. I’m ___ . What’s your name? / How old are you? I’m ___ years old. / Where do you live? I live in ___ .','Hi. I’m (name). / My name’s … / I’m … years old. / I live in …',{tag:'Workbook ص ٧٨',free:true}),
+O('Student’s Book — Listen and circle: How old are you? 11/12 · Where do you live? Jeddah/Abha · How do you go to school? by bus / by taxi','نختار حسب الصوت.',{tag:'Student’s Book ص ٩',free:true,note:'تعتمد على الصوت'})]}));
+
+/* ===== Unit 2 Sea Animals ===== */
+U2.push(enL({title:'Finding Out Time: Sea animals (Goals 9–10)',ic:'🐋',kind:'Unit 2 ص ١٠–١١ + Workbook ص ٧٩–٨٠',goal:'أسأل وأجيب عن الحيوانات البحرية وأعبّر عن رأيي',
+vocab:[['walrus','فظ (حيوان بحري)'],['seahorse','حصان البحر'],['shark','قرش'],['whale','حوت'],['seal','فقمة'],['dolphin','دلفين'],['scary','مخيف'],['cute','لطيف'],['fast','سريع'],['slow','بطيء'],['fat','سمين'],['big','كبير']],
+explain:[E('الأسئلة','<p><b>What’s that?</b> — <b>It’s a whale.</b><br><b>What do you think about it?</b> — <b>I think it’s big.</b><br><b>What are those?</b> — <b>They’re seals.</b><br><b>What do you think about them?</b> — <b>I don’t think they’re scary.</b></p>','❓'),E('رأيي','<p><b>I think a seahorse is cute.</b> · <b>I think sharks are scary.</b> · <b>I don’t think whales are fast.</b></p>','💭'),E('الصور','<p>a walrus / fat · a seahorse / slow · sharks / scary · a whale / big · seals / cute · dolphins / fast.</p>','🖼️')],
+examples:[{q:'أبدِ رأيك في أن القروش مخيفة',s:['scary'],a:'I think sharks are scary.'},{q:'عبّر عن أن الحيتان ليست سريعة',s:['don’t'],a:'I don’t think whales are fast.'},{q:'اسأل عن حيوانين بعيدين',s:['those'],a:'What are those?'}],
+facts:[['للسؤال عن شيء مفرد:','What’s that?',['What are those?','What do you do?','Where is it?']],['للسؤال عن أشياء جمع:','What are those?',['What’s that?','Whose is it?','How are you?']],['كلمة تعني «بطيء»:','slow',['fast','cute','scary']],['I ___ think sharks are cute. (لا أعتقد)','don’t',['doesn’t','isn’t','not']]],
+tfs:[['A seahorse is slow (في الكتاب).',true],['dolphins are slow (في الكتاب).',false,'dolphins are fast.'],['cute تعني لطيف.',true]],
+pairs:[['صل الحيوان بالوصف الوارد في الكتاب',[['walrus','fat'],['seahorse','slow'],['shark','scary'],['dolphin','fast']]]],
+real:rl([['🦈','تعتقد أن القرش مخيف. تقول:','I think sharks are scary.','I think sharks are cute.','Sharks is scary.','I am a shark.']]),
+act:[O('Small Talk: What’s that? It’s a ___ . What do you think about it? I think it’s ___ .','What’s that? It’s a whale. What do you think about it? I think it’s big.',{tag:'Student’s Book ص ١٠',free:true}),
+O('Student’s Book — My Opinion: say three sentences about sea animals.','I think a seahorse is cute. I think sharks are scary. I don’t think whales are fast.',{tag:'Student’s Book ص ١١'}),
+O('Workbook Goal 9 — Listen and fill: A: What’s that? B: It’s a ___ . A: What do you think about it? B: I think it’s ___ .','It’s a whale. / I think it’s big. (مثال)',{tag:'Workbook ص ٧٩',free:true}),
+O('Workbook Goal 10 — Write four sentences of your own: I think ___ is/are ___ .','I think seals are cute. I think a walrus is fat. …',{tag:'Workbook ص ٨٠',free:true})]}));
+U2.push(enL({title:'Grammar in Action: Comparisons (Goals 11–12)',ic:'📏',kind:'Unit 2 ص ١٢–١٣ + Workbook ص ٨١–٨٢',goal:'أستخدم cuter / the cutest وscarier / the scariest وfaster / the fastest وbigger / the biggest',
+vocab:[['cute','لطيف'],['cuter','ألطف'],['the cutest','الأكثر لطفاً'],['scary','مخيف'],['scarier','أكثر إخافة'],['the scariest','الأكثر إخافة'],['fast','سريع'],['faster','أسرع'],['the fastest','الأسرع'],['big','كبير'],['bigger','أكبر'],['the biggest','الأكبر']],
+explain:[E('الصيغ الثلاث','<p>cute → <b>cuter</b> → <b>the cutest</b> · scary → <b>scarier</b> → <b>the scariest</b> · fast → <b>faster</b> → <b>the fastest</b> · big → <b>bigger</b> → <b>the biggest</b>. لاحظ: نضاعف الحرف الأخير في big → bigger، ونحوّل y إلى i في scary → scarier.</p>','📊'),E('نشيد Sea Animals','<p>I think a dolphin is cute. · A seahorse is cuter than a dolphin. · A baby seal is the cutest. · Whales are fast. · Sharks are faster than whales. · Dolphins are the fastest.</p>','🎶'),E('لعبة Three Hints','<p>نستمع إلى ثلاثة تلميحات ونخمّن الحيوان: starfish · crab · jellyfish · octopus · squid · shark.</p>','🔍')],
+examples:[{q:'ما صيغة المقارنة من fast؟',s:['faster'],a:'faster'},{q:'ما صيغة التفضيل من cute؟',s:['cutest'],a:'the cutest'},{q:'أكمل: A shark is ___ than a whale. (fast)',s:['faster'],a:'faster'}],
+facts:[['scary → ?','scarier',['more scary','scarer','scaryer']],['big → ?','bigger',['biger','more big','biggest']],['fast → ? (الأعلى)','the fastest',['the faster','fastest the','more fast']],['A seahorse is ___ than a dolphin. (cute)','cuter',['cutest','cute','more cute']]],
+tfs:[['The biggest = الأكبر.',true],['«the scariest» تعني «أكثر إخافة».',false,'تعني الأكثر إخافة.'],['sharks are faster than whales.',true]],
+pairs:[['صل الصفة بصيغة التفضيل',[['cute','the cutest'],['scary','the scariest'],['fast','the fastest'],['big','the biggest']]]],
+ords:[['رتب بحسب السرعة (الأبطأ → الأسرع)',['a seahorse','whales','sharks','dolphins']]],
+real:rl([['🐬','الدلفين أسرع الحيوانات في النشيد، نقول:','Dolphins are the fastest.','Dolphins are fast than.','Dolphins fastest.','Dolphins is more fast.']]),
+act:[O('Workbook Goal 11 — Listen, practice, and copy the chant: 1. I think a dolphin is cute. 2. I think a seahorse is cuter than a dolphin. 3. I think a baby seal is the cutest. 4. I think whales are fast. 5. I think sharks are faster than whales. …','I think a dolphin is cute. / I think a seahorse is cuter than a dolphin. / I think a baby seal is the cutest. / I think whales are fast. / I think sharks are faster than whales. / I think dolphins are the fastest.',{tag:'Workbook ص ٨١'}),
+O('Workbook Goal 12 — Listen and write the matching number: It’s scary. It has big teeth. It can bite! It’s a shark. / It can walk and swim. It has suckers. It has eight legs. It’s an octopus.','shark · octopus',{tag:'Workbook ص ٨٢',note:'الأرقام تعتمد على الصور'})]}));
+U2.push(enL({title:'Rhythms and Reading: Just Like Something (Goals 13–14)',ic:'🦭',kind:'Unit 2 ص ١٤–١٥ + Workbook ص ٨٣–٨٤',goal:'أقرأ وأطابق جملاً بـ as … as عن الحيوانات',
+vocab:[['slippery','زلق'],['eel','ثعبان البحر'],['walrus','فظ'],['seagull','نورس'],['snail','حلزون'],['as … as','مثل / بنفس درجة'],['white','أبيض'],['quiet','هادئ'],['gray','رمادي'],['wind','ريح']],
+explain:[E('التشبيه as … as','<p>نقارن بالتشبيه: <b>as slippery as an eel</b> · <b>as fat as a walrus</b> · <b>as big as a whale</b> · <b>as fast as a dolphin</b> · <b>as scary as a shark</b> · <b>as cute as a baby seal</b> · <b>as slow as a seahorse</b> · <b>as noisy as a seagull</b>.</p>','🔁'),E('سباق القراءة','<p>A: as white as snow and as strong as a lion · B: as scary as a tiger and as quiet as a fish · C: beautiful and as fast as the wind · D: very quiet and as slow as a snail · E: smaller than a cat and as gray as an elephant.</p>','🏁'),E('نصيحة','<p>Advice Time: The patient fisherman catches the best fish.</p>','💡')],
+examples:[{q:'أكمل: as slow as a ___',s:['seahorse','snail'],a:'seahorse / snail'},{q:'أكمل: as fast as a ___',s:['dolphin'],a:'dolphin'},{q:'أكمل: as big as a ___',s:['whale'],a:'whale'}],
+facts:[['as fat as a ___','walrus',['dolphin','shark','seal']],['as noisy as a ___','seagull',['seahorse','eel','whale']],['as slippery as an ___','eel',['seal','seagull','shark']],['as cute as a baby ___','seal',['shark','eel','walrus']]],
+tfs:[['«as … as» تستعمل للتشبيه.',true],['as scary as a seal.',false,'في النشيد: as scary as a shark.'],['A snail is slow.',true]],
+pairs:[['صل الصفة بالحيوان في النشيد',[['slippery','eel'],['fat','walrus'],['fast','dolphin'],['noisy','seagull']]]],
+real:rl([['🐌','حيوان بطيء جداً:','a snail','a dolphin','a tiger','a seagull']]),
+act:[O('Workbook Goal 13 — Listen and chant. Match with the pictures: as slippery as an eel (a) … as noisy as a seagull.','نربط كل تشبيه بصورته.',{tag:'Workbook ص ٨٣',free:true,note:'التوصيل بالصور'}),
+O('Workbook Goal 14 — Choose land animals and write the chant: an elephant, a snake, a hippo, a rabbit …','as big as an elephant · as slippery as a snake · as fat as a hippo · as fast as a rabbit (مثال)',{tag:'Workbook ص ٨٤',free:true}),
+O('Student’s Book — Reading Race: match A–E with animals.','A: polar bear/white lion? B: (tiger/fish) C: horse/cheetah D: snail E: mouse/elephant — الصور تحدد الحيوان.',{tag:'Student’s Book ص ١٥',free:true,note:'التوصيل بالصور؛ راجع الكتاب'})]}));
+U2.push(enL({title:'Phonics: oa, ow, ou, oe and the rhyme (Goals 15–16)',ic:'🏠',kind:'Unit 2 ص ١٦–١٧ + Workbook ص ٨٥–٨٦',goal:'أقرأ وأكتب كلمات فيها oa وow وou وأكمل القافية',
+vocab:[['goat','ماعز'],['snow','ثلج'],['boat','قارب'],['window','نافذة'],['coat','معطف'],['house','بيت'],['mouse','فأر'],['cow','بقرة'],['brown','بني'],['clown','مهرج'],['now','الآن'],['how','كيف']],
+explain:[E('oa وow','<p>الصوت /əʊ/ يُكتب <b>oa</b> في goat, boat, coat وبـ <b>ow</b> في snow, window, yellow.</p>','⛄'),E('ou وow','<p>الصوت /aʊ/ يُكتب <b>ou</b> في house, mouse وبـ <b>ow</b> في cow, brown, clown, now, how.</p>','🏠'),E('قافية This is Jack’s house','<p>تتكرر الجملة وتطول: <b>This is Jack’s house. This is the cheese that is in Jack’s house. This is the mouse that eats the cheese … This is the cat … the snake … the cow</b> (Words: snake, cat, house, cow, mouse, cheese).</p>','🎵')],
+examples:[{q:'أكمل: b__t (قارب)',s:['oa'],a:'boat'},{q:'أكمل: h__se (بيت)',s:['ou'],a:'house'},{q:'أكمل: br__n (بني)',s:['ow'],a:'brown'}],
+facts:[['كلمة بصوت /əʊ/:','goat',['house','cow','brown']],['كلمة بصوت /aʊ/:','mouse',['snow','boat','coat']],['كلمة فيها ow بصوت /aʊ/:','cow',['snow','window','yellow']],['كلمة فيها ow بصوت /əʊ/:','window',['cow','brown','clown']]],
+tfs:[['snow تنطق مثل cow.',false,'snow /əʊ/ وcow /aʊ/.'],['house فيها ou.',true],['coat فيها oa.',true]],
+pairs:[['صل الكلمة بمعناها',[['goat','ماعز'],['boat','قارب'],['mouse','فأر'],['cow','بقرة']]]],
+sorts:[['صنّف حسب الصوت',['/əʊ/','/aʊ/'],[['goat',0],['snow',0],['boat',0],['house',1],['cow',1],['brown',1]]]],
+ords:[['رتب جملة القافية الأولى',['This','is','Jack’s','house.']]],
+real:rl([['🐄','كلمة تعني البقرة:','cow','coat','goat','boat']]),
+act:[O('Student’s Book — Read and complete: This is Jack’s house. This is the cheese that is in Jack’s (1) ___ . This is the (2) ___ that eats the cheese … (snake, cat, house, cow, mouse)','(1) house · (2) mouse · (3) cat · (4) snake · (5) cow',{tag:'Student’s Book ص ١٧',note:'ترتيب الأقواس كما في القافية: house, mouse, cat, snake, cow'}),
+O('Workbook Goal 15 — Unscramble: There is a mouse on the chair.','There is a mouse on the chair.',{tag:'Workbook ص ٨٥'}),
+O('Workbook Goal 16 — Listen, read and complete the rhyme with: snake cat house cow mouse cheese.','house · mouse · cat · snake · cow',{tag:'Workbook ص ٨٦'})]}));
+
+/* ===== Unit 3 Sports ===== */
+U3.push(enL({title:'Finding Out Time: Sports and activities (Goals 17–18)',ic:'🏀',kind:'Unit 3 ص ١٨–١٩ + Workbook ص ٨٧–٨٨',goal:'أسأل وأجيب عن الرياضات والأنشطة المفضلة',
+vocab:[['tennis','تنس'],['football','كرة قدم'],['basketball','كرة سلة'],['volleyball','كرة طائرة'],['horse riding','ركوب الخيل'],['scuba diving','الغوص'],['hang gliding','التحليق الشراعي'],['bungee jumping','القفز المطاطي'],['rock climbing','تسلق الصخور'],['sky diving','القفز بالمظلات']],
+explain:[E('أسئلة','<p><b>What sport or activity do you like?</b> — <b>I like football.</b><br><b>What sport or activity do you want to try?</b> — <b>I want to try rock climbing.</b><br><b>What sport does your brother like?</b> — <b>He likes horse riding.</b><br><b>What sport does he want to try?</b> — <b>He wants to try hang gliding.</b></p>','❓'),E('نوعان من الرياضة','<p>Common Sports: horse riding · tennis · football · basketball · volleyball. Dangerous Sports: scuba diving · hang gliding · bungee jumping · rock climbing · sky diving.</p>','🏅'),E('فعل المفرد الغائب','<p>مع he/she نضيف s: <b>likes</b>, <b>wants</b>.</p>','➕')],
+examples:[{q:'كيف تقول: أريد تجربة تسلق الصخور؟',s:['want'],a:'I want to try rock climbing.'},{q:'كيف تسأل عن رياضة أخيك المفضلة؟',s:['brother'],a:'What sport does your brother like?'},{q:'أكمل: He ___ horse riding.',s:['likes'],a:'likes'}],
+facts:[['رياضة خطرة:','sky diving',['tennis','football','volleyball']],['رياضة عادية:','tennis',['bungee jumping','hang gliding','scuba diving']],['السؤال عن الرياضة المفضلة:','What sport do you like?',['Where do you live?','How old are you?','What’s that?']],['He ___ to try hang gliding.','wants',['want','wanting','wanted']]],
+tfs:[['rock climbing من الرياضات الخطرة في الكتاب.',true],['football من الرياضات الخطرة في الكتاب.',false,'football رياضة شائعة.'],['«does» تستعمل مع he/she.',true]],
+pairs:[['صل الرياضة بمعناها',[['scuba diving','الغوص'],['horse riding','ركوب الخيل'],['volleyball','كرة طائرة'],['bungee jumping','القفز المطاطي']]]],
+sorts:[['صنّف الرياضات',['Common Sports','Dangerous Sports'],[['tennis',0],['football',0],['basketball',0],['volleyball',0],['hang gliding',1],['rock climbing',1],['sky diving',1],['scuba diving',1]]]],
+real:rl([['🧗','تريد أن تجرب تسلق الصخور. تقول:','I want to try rock climbing.','I like to try rock climbing now.','I wants rock climbing.','I climbing rock.']]),
+act:[O('Small Talk: What sport or activity do you like? I like ___ . What do you want to try? I want to try ___ .','I like football. I want to try rock climbing. (مثال)',{tag:'Student’s Book ص ١٨',free:true}),
+O('Workbook Goal 17 — Listen and copy: What sport do you like? I like tennis. What sport does Omar like? He likes horse riding.','What sport do you like? I like tennis. / What sport does Omar like? He likes horse riding.',{tag:'Workbook ص ٨٧'}),
+O('Workbook Goal 18 — Read and match with the pictures: bungee jumping, football, rock climbing, sky diving, volleyball, scuba diving, hang gliding, horse riding, tennis.','نربط كل نشاط بصورته.',{tag:'Workbook ص ٨٨',free:true,note:'التوصيل بالصور'})]}));
+U3.push(enL({title:'Grammar in Action: Do / Does questions (Goals 19–20)',ic:'🙋‍♂️',kind:'Unit 3 ص ٢٠–٢١ + Workbook ص ٨٩–٩٠',goal:'أستخدم Do / Does في الأسئلة وأجيب إجابات قصيرة',
+vocab:[['Do you …?','هل (أنت) …؟'],['Does he …?','هل هو …؟'],['Does she …?','هل هي …؟'],['Do they …?','هل هم …؟'],['pottery','الفخار'],['painting','الرسم'],['computer games','ألعاب حاسوب'],['word games','ألعاب كلمات'],['golf','غولف'],['ski','تزلج'],['snowboard','تزلج على اللوح'],['jog','يهرول']],
+explain:[E('Verb Helpers','<p><b>Do you …?</b> Yes, I do. / No, I don’t.<br><b>Does he …?</b> Yes, he does. / No, he doesn’t.<br><b>Does she …?</b> Yes, she does. / No, she doesn’t.<br><b>Do we …?</b> Yes, you do. / No, you don’t.<br><b>Do they …?</b> Yes, they do. / No, they don’t.</p>','🧰'),E('مجموعات','<p>Ball Sports: tennis · volleyball · basketball · football · golf. Individual Sports: ski · snowboard · ride a horse · jog. Other Activities (Do/Play): pottery · painting · computer games · word games.</p>','🎾'),E('قاعدة','<p>بعد Do/Does يأتي الفعل بصيغته الأصلية: <b>Does he play tennis?</b> (وليس plays).</p>','⚠️')],
+examples:[{q:'حوّل لسؤال: He plays golf.',s:['Does'],a:'Does he play golf?'},{q:'أجب بالنفي: Do you play tennis?',s:['don’t'],a:'No, I don’t.'},{q:'أجب بالإيجاب: Does she paint?',s:['does'],a:'Yes, she does.'}],
+facts:[['___ your father play golf?','Does',['Do','Is','Are']],['___ they play volleyball?','Do',['Does','Is','Am']],['الجواب القصير السلبي لـ Does he …?','No, he doesn’t.',['No, he don’t.','No, I don’t.','No, he isn’t.']],['الصيغة الصحيحة:','Does she play tennis?',['Does she plays tennis?','Do she play tennis?','Is she play tennis?']]],
+tfs:[['نقول: Does he plays?',false,'الصحيح: Does he play?'],['Do they …? تجاب بـ Yes, they do.',true],['pottery نشاط في الكتاب.',true]],
+pairs:[['صل السؤال بجواب قصير',[['Do you play tennis?','Yes, I do.'],['Does he play golf?','No, he doesn’t.'],['Does she paint?','Yes, she does.'],['Do they play football?','Yes, they do.']]]],
+ords:[['رتب السؤال',['Does','your','brother','play','football?']]],
+real:rl([['🎯','تسأل صديقك عن الغولف:','Do you play golf?','Does you play golf?','You play golf do?','Are you play golf?']]),
+act:[O('Student’s Book — Question and Answer Race: ask six questions (Do you play tennis? Does your father play golf? Do you play computer games? Do you play word games? Does your brother do karate? Does your friend play computer games?).','نسأل ونجيب Yes, he does / No, I don’t …',{tag:'Student’s Book ص ٢١',free:true}),
+O('Workbook Goal 19 — Listen and practice: Does he …? Yes, he does. No, he doesn’t. Does she …? Yes, she does. No, she doesn’t.','Does he …? Yes, he does. No, he doesn’t. / Does she …? Yes, she does. No, she doesn’t.',{tag:'Workbook ص ٨٩'}),
+O('Workbook Goal 20 — Common sports: tennis, football, basketball, horse riding, volleyball. Dangerous sports: scuba diving, sky diving, hang gliding, bungee jumping, rock climbing.','هذه هي التصنيفات الواردة.',{tag:'Workbook ص ٩٠'})]}));
+U3.push(enL({title:'Rhythms and Reading: More and Most; Falconry (Goals 21–22)',ic:'🦅',kind:'Unit 3 ص ٢٢–٢٣ + Workbook ص ٩١–٩٢',goal:'أقرأ نشيد more / most وأتحدث عن رياضة تقليدية',
+vocab:[['exciting','مثير'],['more exciting','أكثر إثارة'],['the most exciting','الأكثر إثارة'],['boring','ممل'],['dangerous','خطير'],['difficult','صعب'],['falcon','صقر'],['falconry','الصيد بالصقور'],['talons','مخالب']],
+explain:[E('صيغ الصفات الطويلة','<p>exciting → <b>more exciting</b> → <b>the most exciting</b> · boring → <b>more boring</b> → <b>the most boring</b> · dangerous → <b>more dangerous</b> → <b>the most dangerous</b> · difficult → <b>more difficult</b> → <b>the most difficult</b>.</p>','📈'),E('نشيد More and Most','<p>Horse riding is more exciting than cycling. · Rock climbing is more dangerous than jogging. · Roller skating is more exciting than running. · Hang gliding is the most dangerous. · What’s the most exciting for you?</p>','🎶'),E('الصقارة','<p>الصقارة رياضة تقليدية محبوبة في المملكة: الصقور طيور قوية تطير بسرعة وتنقضّ أسرع، وترى لمسافات بعيدة، ولها مخالب حادة تصطاد بها. (ملخّص للنص).</p>','🦅')],
+examples:[{q:'ما صيغة التفضيل من dangerous؟',s:['most'],a:'the most dangerous'},{q:'أكمل: Horse riding is ___ than cycling. (exciting)',s:['more'],a:'more exciting'},{q:'ما أخطر رياضة في النشيد؟',s:['hang'],a:'Hang gliding'}],
+facts:[['difficult → ?','more difficult',['difficulter','most difficult','difficulter than']],['Hang gliding is the ___ dangerous.','most',['more','much','very']],['Rock climbing is ___ dangerous than jogging.','more',['most','the','as']],['الصقور تعتمد في الصيد على:','البصر القوي والمخالب',['السباحة','الجري البطيء','الظلام']]],
+tfs:[['Falcons slow down when they dive.',false,'الصقور تغوص أسرع.'],['Falcons can see very far.',true],['Many people in Saudi Arabia like falconry.',true]],
+pairs:[['صل الصفة بصيغة التفضيل',[['exciting','the most exciting'],['dangerous','the most dangerous'],['boring','the most boring'],['difficult','the most difficult']]]],
+real:rl([['🧗','أيهما أخطر؟ rock climbing أم jogging؟','Rock climbing is more dangerous than jogging.','Jogging is the most dangerous of all.','They are the same.','Rock climbing is less.']]),
+act:[O('Student’s Book — Read and say True or False: 1. Many people in Saudi Arabia like falconry. 2. Falcons slow down when they dive to catch an animal. 3. Falcons can see very far.','1 True · 2 False · 3 True',{tag:'Student’s Book ص ٢٣'}),
+O('Workbook Goal 21 — Write your own More and Most chant with different sports and activities.','Swimming is more exciting than walking. Bungee jumping is the most dangerous. (مثال)',{tag:'Workbook ص ٩١',free:true}),
+O('Workbook Goal 22 — Read ‘The Traditional Sport of Falconry’ and copy the missing words.','نعتمد على نص الكتاب.',{tag:'Workbook ص ٩٢',free:true,note:'راجع الكتاب'})]}));
+U3.push(enL({title:'Phonics: oi, oy, ere, ear, air (Goals 23–24)',ic:'🐻',kind:'Unit 3 ص ٢٤–٢٥ + Workbook ص ٩٣–٩٤',goal:'أقرأ وأكتب كلمات فيها oi وoy وere وear وair وأردد I’d like to … but',
+vocab:[['toy','لعبة'],['coin','عملة معدنية'],['boy','ولد'],['point','يشير'],['where','أين'],['hair','شعر'],['bear','دب'],['pair','زوج'],['chair','كرسي'],['wear','يرتدي'],['I’d like to …','أود أن …'],['but','لكن']],
+explain:[E('oi / oy','<p>الصوت /ɔɪ/ يُكتب <b>oi</b> في coin, point وبـ <b>oy</b> في toy, boy.</p>','🪙'),E('ere / ear / air','<p>الصوت /eə/ يُكتب <b>ere</b> في where وبـ <b>ear</b> في bear, wear وبـ <b>air</b> في hair, pair, chair.</p>','🐻'),E('I’d like to … but','<p>I’d like to play tennis <b>but</b> I have no racket. · I’d like to try painting <b>but</b> I don’t know how. · I’d like to try rock climbing <b>but</b> there is no rock.</p>','🎶')],
+examples:[{q:'أكمل: p__r of shoes',s:['air'],a:'pair'},{q:'أكمل: w__ing a coat',s:['ear'],a:'wearing'},{q:'أكمل: ch__r',s:['air'],a:'chair'}],
+facts:[['كلمة فيها oy:','toy',['coin','point','where']],['كلمة فيها oi:','coin',['boy','toy','bear']],['كلمة فيها air:','hair',['bear','where','coin']],['«أين» بالإنجليزية (تكتب بـ ere):','where',['wear','pear','bear']]],
+tfs:[['bear تكتب بـ air.',false,'bear تكتب بـ ear.'],['boy تكتب بـ oy.',true],['where تكتب بـ ere.',true]],
+pairs:[['صل الكلمة بمعناها',[['coin','عملة معدنية'],['chair','كرسي'],['bear','دب'],['toy','لعبة']]]],
+sorts:[['صنّف حسب كتابة الصوت',['oi/oy','ere/ear/air'],[['coin',0],['toy',0],['boy',0],['where',1],['hair',1],['bear',1]]]],
+real:rl([['🪑','نريد الجلوس على:','a chair','a coin','a bear','a toy']]),
+act:[O('Student’s Book — Write ere, ear, or air: 1. I want to eat a p__ . 2. Look at this p__ of shoes. 3. I’d like to sit on that ch__ . 4. He’s w__ ing a blue coat.','pear · pair · chair · wearing',{tag:'Student’s Book ص ٢٤',note:'الكلمة الأولى pear (فاكهة)'}),
+O('Workbook Goal 23 — Unscramble: rwehe · arpe · rahic · otinp · eehrt · nico','where · pear · chair · point · there · coin',{tag:'Workbook ص ٩٣'}),
+O('Workbook Goal 24 — Copy and chant I’d like to … but; write your own verse (3 lines).','I’d like to try swimming but there is no pool. …',{tag:'Workbook ص ٩٤',free:true}),
+O('Advice Time: A healthy mind needs a healthy body.','العقل السليم في الجسم السليم.',{tag:'Student’s Book ص ٢٤'})]}));
+})();
+
+(()=>{
+globalThis.GL=globalThis.GL||{};
+const O=(q,a,x)=>Object.assign({q,a},x||{});
+const rl=(arr)=>arr.map(r=>({sc:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]],a:0,e:r[6]||''}));
+const E=(t,h,i)=>({i:i||'📘',t,h});
+const U4=(GL.e4=GL.e4||[]),U5=(GL.e5=GL.e5||[]),U6=(GL.e6=GL.e6||[]),U7=(GL.e7=GL.e7||[]);
+/* ===== Unit 4 Chores ===== */
+U4.push(enL({title:'Finding Out Time: Chores (Goals 25–26)',ic:'🧹',kind:'Unit 4 ص ٢٦–٢٧ + Workbook ص ٩٥–٩٦',goal:'أسأل عن الأعمال المنزلية وأقول أي نوع من المساعدين أنا',
+vocab:[['feed the fish','يطعم السمك'],['set the table','يجهّز المائدة'],['wash the dishes','يغسل الصحون'],['vacuum the floor','ينظف الأرض بالمكنسة'],['clean up my room','يرتب غرفتي'],['go shopping','يذهب للتسوق'],['take out the trash','يخرج القمامة'],['fold the laundry','يطوي الغسيل'],['always','دائماً'],['sometimes','أحياناً'],['never','أبداً']],
+explain:[E('الحوار','<p><b>What chores do you do?</b> — <b>I feed the fish.</b><br><b>Do you take out the trash, too?</b> — <b>Yes, I do sometimes.</b><br><b>What chores does your sister do?</b> — <b>She folds the laundry.</b><br><b>Does she vacuum the floor, too?</b> — <b>Yes, she does sometimes.</b></p>','💬'),E('أي مساعد أنا؟','<p>نجيب عن ثمانية أسئلة: Yes/Always = 2 نقطة، Sometimes = 1، No/Never = 0. المجموع: <b>13 أو أكثر</b> great helper · <b>9–12</b> good helper · <b>5–8</b> average helper · <b>0–4</b> poor helper.</p>','🧮'),E('الأعمال الثمانية','<p>1 feed the fish · 2 set the table · 3 wash the dishes · 4 vacuum the floor · 5 clean up your room · 6 go shopping · 7 take out the trash · 8 fold the laundry.</p>','📋')],
+examples:[{q:'مجموع نقاطك 10. ما نوع مساعدتك؟',s:['good'],a:'I’m a good helper at home. (9–12)'},{q:'مجموع نقاطك 14',s:['great'],a:'I’m a great helper at home. (13 أو أكثر)'},{q:'مجموعك 3',s:['poor'],a:'I’m a poor helper at home. (0–4)'}],
+facts:[['السؤال عن أعمال المنزل:','What chores do you do?',['Where do you live?','What time is it?','What’s that?']],['I ___ the table. (أجهز المائدة)','set',['feed','fold','wash']],['She ___ the laundry. (تطوي)','folds',['fold','folding','folded']],['معنى sometimes:','أحياناً',['دائماً','أبداً','غداً']]],
+tfs:[['13 نقطة أو أكثر تعني great helper.',true],['«take out the trash» تعني يغسل الصحون.',false,'تعني يخرج القمامة.'],['Does she vacuum …? تجاب بـ Yes, she does.',true]],
+pairs:[['صل العمل بمعناه',[['feed the fish','يطعم السمك'],['set the table','يجهّز المائدة'],['wash the dishes','يغسل الصحون'],['fold the laundry','يطوي الغسيل']]]],
+sorts:[['صنّف النقاط',['2 نقطة','1 نقطة','0 نقطة'],[['Yes (always)',0],['Sometimes',1],['No (never)',2]]]],
+real:rl([['🍽️','تساعد أمك في ترتيب الصحون على الطاولة:','I set the table.','I wash the car.','I feed the fish.','I fold the sky.']]),
+act:[O('Small Talk: What chores do you do? I ___ . Do you ___ , too? Yes, I do sometimes.','I feed the fish. Do you take out the trash, too? Yes, I do sometimes.',{tag:'Student’s Book ص ٢٦',free:true}),
+O('Student’s Book — Check Your Chores: احسب مجموعك (8 أسئلة).','13+ great · 9–12 good · 5–8 average · 0–4 poor',{tag:'Student’s Book ص ٢٧'}),
+O('Workbook Goal 25 — Read and match with the pictures: 1 I feed the fish … 8 I fold the laundry.','نصل كل جملة بصورتها.',{tag:'Workbook ص ٩٥',free:true,note:'التوصيل بالصور'}),
+O('Workbook Goal 26 — Listen and write always, sometimes, or never and the correct verb.','نكتب حسب الاستماع.',{tag:'Workbook ص ٩٦',free:true,note:'تعتمد على الصوت'})]}));
+U4.push(enL({title:'Grammar in Action: Verb forms with s (Goals 27–28)',ic:'🧽',kind:'Unit 4 ص ٢٨–٢٩ + Workbook ص ٩٧–٩٨',goal:'أستخدم صيغة المفرد الغائب (feed/feeds …) وأردد نشيد Chores',
+vocab:[['feed – feeds','يطعم'],['set – sets','يجهّز'],['wash – washes','يغسل'],['vacuum – vacuums','ينظف بالمكنسة'],['clean – cleans','ينظف'],['go – goes','يذهب'],['take – takes','يأخذ'],['fold – folds','يطوي'],['walk – walks','يمشي']],
+explain:[E('القاعدة','<p>مع <b>I, you, we, they</b> نستعمل الفعل الأصلي: <b>I wash.</b> ومع <b>he, she, it</b> نضيف <b>s</b>: <b>He washes.</b> الأفعال التي تنتهي بـ sh أو ch أو o تأخذ <b>es</b>: wash → washes, go → goes.</p>','📐'),E('نشيد Chores','<p>I wash the dishes. · You wash the dishes. · He washes the dishes. · She washes the dishes. · We wash the dishes. · They wash the dishes.</p>','🎶'),E('أمثلة','<p>I feed the fish and take out the trash. · He feeds the fish and goes shopping. · I cook and set the table. · She cooks and sets the table.</p>','📝')],
+examples:[{q:'ضع الصيغة الصحيحة: She ___ the dishes. (wash)',s:['washes'],a:'washes'},{q:'ضع الصيغة الصحيحة: He ___ shopping. (go)',s:['goes'],a:'goes'},{q:'ضع الصيغة الصحيحة: They ___ the table. (set)',s:['set'],a:'set'}],
+facts:[['He ___ the fish.','feeds',['feed','feeding','feedes']],['She ___ the floor.','vacuums',['vacuum','vacuumes','vacuuming']],['I ___ the laundry.','fold',['folds','folding','foldes']],['go مع she تصبح:','goes',['gos','go','going']]],
+tfs:[['He wash the dishes. جملة صحيحة.',false,'الصحيح: He washes the dishes.'],['We wash the dishes. جملة صحيحة.',true],['go تصبح goes مع he.',true]],
+pairs:[['صل الفعل بصيغة he/she',[['feed','feeds'],['wash','washes'],['go','goes'],['fold','folds']]]],
+ords:[['رتب',['She','sets','the','table.']]],
+real:rl([['🍴','تقول عن أختك أنها تجهّز المائدة:','She sets the table.','She set the table now.','She sets table the.','She setting the table.']]),
+act:[O('Workbook Goal 27 — Unscramble and write two forms of the verbs: atek · lofd · wkal · og','take – takes · fold – folds · walk – walks · go – goes',{tag:'Workbook ص ٩٧'}),
+O('Workbook Goal 27 — Copy: 1. I feed the fish and take out the trash. 2. He feeds the fish and goes shopping. 3. I cook and set the table. 4. She cooks and sets the table.','I feed the fish and take out the trash. / He feeds the fish and goes shopping. / I cook and set the table. / She cooks and sets the table.',{tag:'Workbook ص ٩٧'}),
+O('Workbook Goal 28 — Write the missing form: 1. set → ? 2. ? → washes 3. vacuum → ? 4. clean → ? 5. ? → goes','1 sets · 2 wash · 3 vacuums · 4 cleans · 5 go',{tag:'Workbook ص ٩٨',note:'نصف الجدول؛ الأسهم حسب الكتاب'}),
+O('Student’s Book — Make Sentences: I feed the fish. / He washes the dishes. / She sets the table. / They …','I feed the fish. He washes the dishes. She sets the table. They set the table.',{tag:'Student’s Book ص ٢٩',free:true})]}));
+U4.push(enL({title:'Rhythms and Reading: Clever Robot (Goals 29–30)',ic:'🤖',kind:'Unit 4 ص ٣٠–٣١ + Workbook ص ٩٩–١٠٠',goal:'أقرأ نشيد Clever Robot وأكمل What Are They Doing Now؟',
+vocab:[['robot','إنسان آلي'],['smartest','الأذكى'],['dishes','صحون'],['bread','خبز'],['drink','مشروب'],['fire','نار'],['smile','ابتسامة'],['usually','عادةً'],['clean','نظيف']],
+explain:[E('نشيد الروبوت','<p>يصف روبوتاً ذكياً في البيت: <b>يغسل الصحون</b> (washes my dishes) و<b>يحافظ على نظافة البيت</b> (keeps the house clean) و<b>يخبز الخبز</b> (bakes my bread) و<b>يصنع لي مشروباً</b> (makes me a drink) و<b>يجلس قرب النار</b> (sits by the fire) و<b>يمنحني ابتسامة</b> (gives me a smile).</p>','🤖'),E('What Are They Doing Now؟','<p>قصيدة قصيرة تسأل: <b>What is the good helper doing now?</b> فنجيب: <b>She’s eating a snack.</b> / <b>He’s playing games.</b> وتكرر أن الواجبات انتهت (chores all done). كما نقرأ: <b>She usually vacuums and cleans up her room. He usually feeds the fish and goes shopping.</b></p>','📖'),E('الفرق','<p><b>usually</b> = عادةً (حاضر بسيط) و<b>now</b> = الآن (حاضر مستمر: is + ing).</p>','⏳')],
+examples:[{q:'ماذا يفعل الروبوت بالخبز؟',s:['bakes'],a:'He bakes my bread.'},{q:'كيف نسأل عمّا يفعله المساعد الآن؟',s:['doing'],a:'What is the good helper doing now?'},{q:'أكمل: She ___ a snack now. (eat)',s:['eating'],a:'She’s eating a snack.'}],
+facts:[['He ___ my dishes.','washes',['wash','washing','washed']],['The robot gives me a ___ .','smile',['dish','bread','drink']],['للإشارة إلى الفعل الآن:','is + verb-ing',['verb + s فقط','did + verb','will + verb']],['usually تعني:','عادةً',['الآن','أمس','غداً']]],
+tfs:[['The robot bakes bread.',true],['The robot makes a drink.',true],['The robot sits in the garden.',false,'يجلس قرب النار.']],
+pairs:[['صل العبارة بمعناها',[['keeps the house clean','يحافظ على نظافة البيت'],['bakes my bread','يخبز لي الخبز'],['makes me a drink','يصنع لي مشروباً'],['sits by the fire','يجلس قرب النار']]]],
+real:rl([['🤖','الروبوت الذكي يغسل الصحون:','He washes my dishes.','He wash my dish.','He washing dish.','He dishes washes.']]),
+act:[O('Workbook Goal 29 — Read and match with the pictures: 1 robot, 2 dishes, 3 house, 4 bread, 5 drink, 6 smile.','نصل الكلمات بصورها.',{tag:'Workbook ص ٩٩',free:true,note:'التوصيل بالصور'}),
+O('Workbook Goal 30 — Match the words with the pictures: washes my dishes / keeps the house clean / bakes my bread / makes me a drink / sits by the fire.','نصل العبارات بصورها.',{tag:'Workbook ص ١٠٠',free:true,note:'التوصيل بالصور'}),
+O('Student’s Book — What Are They Doing Now? Write each phrase in the right place: (She usually vacuums and cleans up / feeds the fish and goes / playing games and sitting / watching TV and eating).','1 She usually vacuums and cleans up her room. 2 She’s watching TV and eating a snack. 3 He usually feeds the fish and goes shopping. 4 He’s playing games and sitting back.',{tag:'Student’s Book ص ٣١',note:'الترتيب مستنتج من النص؛ راجع الكتاب'})]}));
+U4.push(enL({title:'Phonics: ar, or, er (Goals 31–32)',ic:'🚗',kind:'Unit 4 ص ٣٢–٣٣ + Workbook ص ١٠١–١٠٢',goal:'أقرأ وأكتب كلمات فيها ar وor وer وأتهجّاها',
+vocab:[['car','سيارة'],['fork','شوكة'],['teacher','معلم'],['farm','مزرعة'],['doctor','طبيب'],['brother','أخ'],['sister','أخت'],['park','حديقة'],['dark','مظلم'],['spell','يتهجّى']],
+explain:[E('ar / or / er','<p><b>ar</b> في car, farm, park, dark · <b>or</b> في fork, doctor, work · <b>er</b> في teacher, brother, sister.</p>','🔠'),E('How do you spell …?','<p><b>How do you spell teacher?</b> — <b>t-e-a-c-h-e-r</b>. <b>How do you spell fork?</b> — <b>f-o-r-k</b>.</p>','🐝'),E('نصيحة','<p>Advice Time: Don’t put off until tomorrow what you can do today.</p>','💡')],
+examples:[{q:'أكمل: c__ (سيارة)',s:['ar'],a:'car'},{q:'أكمل: f__k (شوكة)',s:['or'],a:'fork'},{q:'أكمل: teach__',s:['er'],a:'teacher'}],
+facts:[['كلمة فيها ar:','farm',['fork','doctor','teacher']],['كلمة فيها or:','fork',['car','park','sister']],['كلمة فيها er:','sister',['car','fork','dark']],['كيف نتهجّى fork؟','f-o-r-k',['f-a-r-k','f-o-r-c','f-r-o-k']]],
+tfs:[['doctor تنتهي بـ or.',true],['park فيها er.',false,'park فيها ar.'],['teacher فيها er.',true]],
+pairs:[['صل الكلمة بمعناها',[['farm','مزرعة'],['fork','شوكة'],['doctor','طبيب'],['sister','أخت']]]],
+sorts:[['صنّف حسب الحروف',['ar','or','er'],[['car',0],['park',0],['fork',1],['doctor',1],['teacher',2],['brother',2]]]],
+real:rl([['🥄','كلمة للشوكة:','fork','farm','park','dark']]),
+act:[O('Student’s Book — Read and write ar, or, or er: 1. He is playing with a toy c__ . 2. There is a horse on the f__ m. 3. She is a doct__ . 4. Judy has three broth__ s. 5. Do you have a sist__ ? 6. They like to play in the p__ k. 7. He is eating with a f__ k. 8. It’s d__ k at night.','car · farm (ar) · doctor (or) · brothers (er) · sister (er) · park (ar) · fork (or) · dark (ar)',{tag:'Student’s Book ص ٣٢'}),
+O('Workbook Goal 32 — Listen and write the missing words: 1. My brother has a new ___ . 2. Her father is a ___ and her mother is a ___ . 3. He can’t use a ___ . 4. He has a ___ on his ___ .','نكتب بحسب الاستماع.',{tag:'Workbook ص ١٠٢',free:true,note:'تعتمد على الصوت'}),
+O('Student’s Book — Spelling Bee: How do you spell teacher / fork?','t-e-a-c-h-e-r · f-o-r-k',{tag:'Student’s Book ص ٣٣'})]}));
+/* ===== Unit 5 Yesterday and Today ===== */
+U5.push(enL({title:'Finding Out Time: Times and bedtime (Goals 33–34)',ic:'🕒',kind:'Unit 5 ص ٣٤–٣٥ + Workbook ص ١٠٣–١٠٤',goal:'أقول الوقت على رأس الساعة وأسأل عن وقت النوم عادةً وأمس',
+vocab:[['get up','يستيقظ'],['go to bed','ينام'],['usually','عادةً'],['yesterday','أمس'],["o’clock",'تماماً (الساعة)'],['half past','والنصف'],['a quarter past','والربع'],['a quarter to','إلا ربع']],
+explain:[E('أسئلة الروتين','<p><b>What time do you get up in the morning?</b> — <b>I usually get up at …</b><br><b>What time did you get up yesterday?</b> — <b>Yesterday, I got up at …</b><br><b>What time do you go to bed?</b> — <b>I usually go to bed at …</b><br><b>What time did you go to bed yesterday?</b> — <b>Yesterday, I went to bed at …</b></p>','❓'),E('Interview','<p>نسأل المعلم وزميلين ونملأ جدولاً: Name · Usually · Yesterday. مثال: <b>I usually go to bed at nine thirty.</b> — <b>Yesterday, I went to bed at ten o’clock.</b></p>','📋'),E('الوقت','<p>1:00 one o’clock · 2:00 two o’clock … 12:00 twelve o’clock.</p>','⏰')],
+examples:[{q:'كيف تسأل عن وقت نومك أمس؟',s:['did'],a:'What time did you go to bed yesterday?'},{q:'ماذا تقول لـ «عادةً أستيقظ الساعة السابعة»؟',s:['usually'],a:'I usually get up at seven o’clock.'},{q:'ما الماضي من go to bed؟',s:['went'],a:'went to bed'}],
+facts:[['السؤال عن وقت النوم أمس:','What time did you go to bed yesterday?',['What time do you go to bed?','What time is it?','Where do you live?']],['Yesterday, I ___ up at 7.','got',['get','gets','getting']],['usually تعني:','عادةً',['أمس','الآن','غداً']],['went هو ماضي:','go',['get','come','take']]],
+tfs:[['yesterday تدل على الماضي.',true],['I usually went to bed at nine.',false,'usually مع الحاضر: I usually go to bed at nine.'],['What time did you …? سؤال عن الماضي.',true]],
+pairs:[['صل الفعل بماضيه',[['get up','got up'],['go to bed','went to bed'],['come home','came home'],['take a bath','took a bath']]]],
+ords:[['رتب الأحداث الصباحية',['get up','brush my teeth','go to school','come home']]],
+real:rl([['🕘','أمس نمت الساعة العاشرة. تقول:','Yesterday, I went to bed at ten o’clock.','Yesterday, I go to bed at ten.','Yesterday, I going to bed.','Yesterday, I goes to bed.']]),
+act:[O('Small Talk: What time do you get up in the morning? What time did you get up yesterday? What time do you go to bed? What time did you go to bed yesterday?','I usually get up at … / Yesterday, I got up at … / I usually go to bed at … / Yesterday, I went to bed at …',{tag:'Student’s Book ص ٣٤',free:true}),
+O('Workbook Goal 34 — Copy: A: What time do you usually go to bed? B: I usually go to bed at 9 o’clock. A: What time did you go to bed yesterday? B: Yesterday, I went to bed at 9:30.','نكتب الحوار كما هو.',{tag:'Workbook ص ١٠٤'}),
+O('Workbook Goal 34 — Read and write your own answers: 1. What time do you usually go to bed? 2. What time did you go to bed yesterday?','I usually go to bed at 9 o’clock. / Yesterday, I went to bed at 10 o’clock. (مثال)',{tag:'Workbook ص ١٠٤',free:true})]}));
+U5.push(enL({title:'Grammar in Action: Past tense and clock times (Goals 35–36)',ic:'📆',kind:'Unit 5 ص ٣٦–٣٧ + Workbook ص ١٠٥–١٠٦',goal:'أقول جملتين في الماضي بـ yesterday وأقرأ الساعة',
+vocab:[['get up – got up','استيقظ'],['eat lunch – ate lunch','تناول الغداء'],['come home – came home','عاد إلى البيت'],['do my homework – did my homework','حلّ واجبه'],['take a bath – took a bath','استحم'],['go to bed – went to bed','نام']],
+explain:[E('الأفعال الشاذة','<p>get → <b>got</b> · eat → <b>ate</b> · come → <b>came</b> · do → <b>did</b> · take → <b>took</b> · go → <b>went</b>. نستعمل هذه الأفعال مع <b>yesterday</b>.</p>','🔀'),E('عادة وأمس','<p><b>I usually come home at three o’clock.</b> <b>Yesterday, I came home at three thirty.</b><br><b>I usually do my homework at five thirty.</b> <b>Yesterday, I did my homework at eight thirty.</b></p>','🔁'),E('الساعة','<p>12:00 twelve o’clock · 2:20 twenty past two · 1:40 twenty to two · 3:10 ten past three · 5:20 · 6:30 half past six · 7:50 ten to eight.</p>','🕰️')],
+examples:[{q:'ما ماضي take؟',s:['took'],a:'took'},{q:'أكمل: Yesterday, I ___ lunch at one. (eat)',s:['ate'],a:'ate'},{q:'اقرأ 6:30',s:['half'],a:'half past six / six thirty'}],
+facts:[['ماضي eat:','ate',['eated','eats','eating']],['ماضي do:','did',['done','does','doed']],['ماضي go:','went',['goed','gone','going']],['الوقت 6:30 يعني:','half past six',['six o’clock','a quarter to six','half past seven']]],
+tfs:[['ماضي come هو came.',true],['ماضي take هو taked.',false,'الصحيح: took.'],['yesterday تستعمل مع الماضي.',true]],
+pairs:[['صل الفعل بماضيه',[['eat','ate'],['do','did'],['take','took'],['go','went']]]],
+real:rl([['🛁','أمس استحممت الساعة السادسة والنصف:','Yesterday, I took a bath at six thirty.','Yesterday, I take a bath.','Yesterday, I took a bath at six o’clock.','Yesterday, I taked a bath.']]),
+act:[O('Workbook Goal 35 — Write the past tense forms: 1. I take a bath. → I ___ . 2. I do my homework. → I ___ .','I took a bath. · I did my homework.',{tag:'Workbook ص ١٠٥'}),
+O('Workbook Goal 35 — Listen and chant: Yesterday, I ate lunch at one o’clock. I usually come home at three o’clock. Yesterday, I came home at three thirty …','نقرأ النشيد ونكرره.',{tag:'Workbook ص ١٠٥',free:true}),
+O('Workbook Goal 36 — Can you read the time? 2:20 · 1:40 · 3:10 · 5:20 · 6:30 · 7:50','2:20 twenty past two · 1:40 twenty to two · 3:10 ten past three · 5:20 twenty past five · 6:30 half past six · 7:50 ten to eight',{tag:'Workbook ص ١٠٦'}),
+O('Student’s Book — What Time Is It? Listen and point (12 times: 7:00 · 7:30 · 9:00 · 9:30 · 1:10 · 2:20 · 4:15 · 5:30 · 5:10 · 9:25 · 10:15 · 11:45).','نستمع ونشير إلى الوقت.',{tag:'Student’s Book ص ٣٧',free:true,note:'تعتمد على الصوت'})]}));
+U5.push(enL({title:'Rhythms and Reading: What Time Do You Do It? (Goals 37–38)',ic:'🛏️',kind:'Unit 5 ص ٣٨–٣٩ + Workbook ص ١٠٧–١٠٨',goal:'أردد النشيد وأتحدث عن يومي بالساعات',
+vocab:[['jump out of bed','يقفز من السرير'],['brush my teeth','أنظف أسناني'],['finish school','أنهي المدرسة'],['ride the bus home','أركب الحافلة للمنزل'],['eat my lunch','أتناول غدائي'],['meet my friends','ألتقي أصدقائي'],['jump into bed','أقفز إلى السرير'],['dream a lot','أحلم كثيراً']],
+explain:[E('أحداث اليوم','<p>At six o’clock: I jump out of bed and brush my teeth. At one o’clock: I finish school and ride the bus home. At two o’clock: I eat my lunch and meet my friends. At ten o’clock: I jump into bed and dream a lot!</p>','🌞'),E('الأوقات الكسرية','<p><b>a quarter past seven</b> (7:15) · <b>half past twelve</b> (12:30) · <b>three o’clock</b> (3:00) · <b>a quarter to nine</b> (8:45).</p>','⏲️'),E('لعبة التمثيل','<p>Action Game: نمثّل ما نفعله في وقت معين. <b>At a quarter past seven, I jump out of bed!</b></p>','🎭')],
+examples:[{q:'ماذا تفعل الساعة العاشرة في النشيد؟',s:['ten'],a:'I jump into bed and dream a lot.'},{q:'كيف تقول 8:45؟',s:['quarter'],a:'a quarter to nine'},{q:'كيف تقول 12:30؟',s:['half'],a:'half past twelve'}],
+facts:[['7:15 تقال:','a quarter past seven',['a quarter to seven','half past seven','seven o’clock']],['8:45 تقال:','a quarter to nine',['a quarter past eight','half past eight','nine o’clock']],['At two o’clock I ___ my lunch.','eat',['brush','jump','dream']],['«brush my teeth» تعني:','أنظف أسناني',['أغسل يدي','أجلس','أنام']]],
+tfs:[['half past twelve = 12:30.',true],['a quarter past = 15 minutes after.',true],['At one o’clock I jump into bed.',false,'ذلك عند العاشرة.']],
+pairs:[['صل الوقت بما يفعله في النشيد',[['six o’clock','jump out of bed'],['one o’clock','finish school'],['two o’clock','eat my lunch'],['ten o’clock','jump into bed']]]],
+ords:[['رتب اليوم كما في النشيد',['jump out of bed','finish school','eat my lunch','jump into bed']]],
+real:rl([['⏰','الساعة 3:00 تقال:','three o’clock','half past three','a quarter to three','a quarter past three']]),
+act:[O('Workbook Goal 37 — Listen and practice. Match with the clocks (a–d).','نصل مقاطع النشيد بالساعات.',{tag:'Workbook ص ١٠٧',free:true,note:'التوصيل بالصور'}),
+O('Workbook Goal 38 — Rewrite the What Time Do You Do It? chant. Change the times and activities. Write about your day.','At seven o’clock I get up and eat breakfast. (مثال)',{tag:'Workbook ص ١٠٨',free:true}),
+O('Student’s Book — Action Game: At a quarter past seven, I jump out of bed! (half past twelve · three o’clock · a quarter to nine)','نمثّل الأنشطة في الأوقات المعطاة.',{tag:'Student’s Book ص ٣٩',free:true})]}));
+U5.push(enL({title:'Phonics: ng, nk, ck, sh, ch, ph, wh (Goals 39–40)',ic:'🔔',kind:'Unit 5 ص ٤٠–٤١ + Workbook ص ١٠٩–١١٠',goal:'أقرأ وأكتب كلمات تنتهي بـ ng وnk وck وأتعلم sh وch وph وwh',
+vocab:[['think','يفكر'],['ring','خاتم / جرس'],['rock','صخرة'],['clock','ساعة حائط'],['drink','يشرب'],['spring','ربيع'],['ink','حبر'],['thick','سميك'],['back','ظهر'],['swing','أرجوحة'],['wing','جناح'],['sheep','خروف'],['cheese','جبن'],['phone','هاتف'],['whale','حوت']],
+explain:[E('نهايات الكلمات','<p><b>ng</b>: ring, spring, swing, wing · <b>nk</b>: think, drink, ink, thick · <b>ck</b>: rock, clock, back.</p>','🔚'),E('بدايات الكلمات','<p><b>SH</b>: sheep, ship, shark · <b>CH</b>: cheese, chocolate, cherry · <b>PH</b>: phone, photo, elephant · <b>WH</b>: white, whale, whistle.</p>','🔤'),E('نصيحة','<p>Advice Time: Early to sleep, early to rise, makes you healthy and wise.</p>','💡')],
+examples:[{q:'أكمل: clo__ (ساعة)',s:['ck'],a:'clock'},{q:'أكمل: spri__ (ربيع)',s:['ng'],a:'spring'},{q:'أكمل: thi__ (يفكر)',s:['nk'],a:'think'}],
+facts:[['تنتهي بـ ng:','swing',['think','clock','drink']],['تنتهي بـ nk:','drink',['ring','rock','wing']],['تنتهي بـ ck:','back',['ink','wing','spring']],['تبدأ بـ wh:','whale',['phone','sheep','cheese']]],
+tfs:[['phone تبدأ بـ ph.',true],['sheep تبدأ بـ ch.',false,'sheep تبدأ بـ sh.'],['clock تنتهي بـ ck.',true]],
+pairs:[['صل الكلمة بمعناها',[['clock','ساعة حائط'],['swing','أرجوحة'],['wing','جناح'],['sheep','خروف']]]],
+sorts:[['صنّف الكلمات حسب بدايتها',['sh','ch','ph','wh'],[['sheep',0],['ship',0],['cheese',1],['cherry',1],['phone',2],['elephant',2],['whale',3],['white',3]]]],
+real:rl([['⏰','كلمة تعني الساعة الحائطية:','clock','block','rock','sock']]),
+act:[O('Workbook Goal 39 — Read and answer Yes or No: 1. Do you think rock climbing is dangerous? 2. Did you eat chocolate yesterday? 3. Do birds have wings? 4. Is an elephant white? 5. Is there a clock in your classroom?','(3) Yes, they do. (4) No, it isn’t. والباقي حسب الواقع.',{tag:'Workbook ص ١٠٩',free:true}),
+O('Workbook Goal 40 — Write two words starting with SH, CH, PH, WH.','sheep, ship · cheese, chocolate · phone, photo · whale, white',{tag:'Workbook ص ١١٠'}),
+O('Student’s Book — Write the words beside the pictures (ring, think, rock, phone, drink, spring, ink …).','الإجابات تعتمد على الصور.',{tag:'Student’s Book ص ٤١',free:true,note:'راجع الكتاب'})]}));
+/* ===== Unit 6 Jobs ===== */
+U6.push(enL({title:'Finding Out Time: Jobs (Goals 41–42)',ic:'👨‍✈️',kind:'Unit 6 ص ٤٢–٤٣ + Workbook ص ١١١–١١٢',goal:'أسأل عن مهن الآباء والأمهات وأقول مهنة والدي',
+vocab:[['astronaut','رائد فضاء'],['reporter','مراسل'],['architect','مهندس معماري'],['pilot','طيار'],['nurse','ممرضة'],['engineer','مهندس'],['cook','طباخ'],['diver','غواص'],['teacher','معلم'],['computer technician','فني حاسوب'],['firefighter','رجل إطفاء'],['businessman','رجل أعمال'],['housewife','ربة منزل'],['lawyer','محامٍ'],['doctor','طبيب']],
+explain:[E('أسئلة','<p><b>What does your dad do?</b> — <b>He’s a pilot.</b><br><b>What does your mom do?</b> — <b>She’s a teacher.</b><br>نستعمل <b>a</b> قبل الحرف الساكن و<b>an</b> قبل الحرف المتحرك: <b>an architect</b>, <b>an engineer</b>, <b>an astronaut</b>.</p>','❓'),E('مقابلة','<p><b>What’s your dad’s name?</b> — <b>My dad’s name’s Omar.</b><br><b>What does he do?</b> — <b>He’s a pilot.</b></p>','🎤'),E('المهن الخمس عشرة','<p>astronaut · reporter · architect · pilot · nurse · engineer · cook · diver · teacher · computer technician · firefighter · businessman · housewife · lawyer · doctor.</p>','👷')],
+examples:[{q:'كيف تسأل عن مهنة والدك؟',s:['dad'],a:'What does your dad do?'},{q:'قل إن أمك معلمة',s:['teacher'],a:'She’s a teacher.'},{q:'قل إن أخاك مهندس',s:['engineer'],a:'He’s an engineer.'}],
+facts:[['___ architect (مع a أو an):','an',['a','the','any']],['مهنة تقود الطائرات:','pilot',['nurse','cook','diver']],['مهنة تطفئ الحرائق:','firefighter',['lawyer','reporter','teacher']],['What does your dad do? الجواب:','He’s a pilot.',['He’s Omar.','He’s fine.','He’s eleven.']]],
+tfs:[['«an engineer» صحيحة.',true],['«a architect» صحيحة.',false,'الصحيح: an architect.'],['diver تعني غواص.',true]],
+pairs:[['صل المهنة بمعناها',[['pilot','طيار'],['nurse','ممرضة'],['lawyer','محامٍ'],['cook','طباخ']]]],
+real:rl([['✈️','أبوك يقود الطائرات، تقول:','He’s a pilot.','He’s a nurse.','He’s a cook.','He’s a diver.']]),
+act:[O('Small Talk: What does your dad do? He’s a(n) ___ . What does your mom do? She’s a(n) ___ .','He’s a pilot. She’s a teacher. (مثال)',{tag:'Student’s Book ص ٤٢',free:true}),
+O('Workbook Goal 41 — Unscramble: or–o–c–d–t · oo–k–c · t–o–i–l–p · ch–ea–t–er · st–r–a–o–t–n–au · er–v–d–i','doctor · cook · pilot · teacher · astronaut · diver',{tag:'Workbook ص ١١١'}),
+O('Workbook Goal 42 — Write about your dad’s, uncle’s or brother’s job: My dad ___ .','My dad is a pilot. (مثال)',{tag:'Workbook ص ١١٢',free:true})]}));
+U6.push(enL({title:'Grammar in Action: Space Station Crew (Goals 43–44)',ic:'🚀',kind:'Unit 6 ص ٤٤–٤٥ + Workbook ص ١١٣–١١٤',goal:'أسأل Who/What/Where عن مهن الناس وأصف عمل مهنتين',
+vocab:[['space station','محطة فضاء'],['train station','محطة قطار'],['hospital','مستشفى'],['restaurant','مطعم'],['fast-food restaurant','مطعم وجبات سريعة'],['laboratory','مختبر'],['airport','مطار'],['office','مكتب'],['Who’s he?','من هو؟'],['Where does he work?','أين يعمل؟']],
+explain:[E('الأسئلة الثلاثة','<p><b>Who’s he?</b> — <b>He’s Abdullah.</b><br><b>What does he do?</b> — <b>He’s the pilot.</b><br><b>Where does he work?</b> — <b>In a station.</b> — <b>In the train station?</b> — <b>No, in the space station!</b></p>','❓'),E('الجمع','<p><b>Who are they?</b> — <b>They’re Ali and Omar.</b> <b>What do they do?</b> — <b>They’re the cooks.</b> <b>Where do they work?</b> — <b>In a restaurant.</b></p>','👥'),E('ماذا يفعلون؟','<p>A doctor helps sick people and works in a hospital. A pilot flies airplanes and works in an airport. A scientist studies things and works in a laboratory. A cook cooks food and works in a restaurant. An architect designs buildings and works in an office. A firefighter puts out fires.</p>','🛠️')],
+examples:[{q:'أين يعمل الطبيب؟',s:['hospital'],a:'A doctor works in a hospital.'},{q:'ماذا يفعل الطيار؟',s:['flies'],a:'A pilot flies airplanes.'},{q:'ماذا يفعل المهندس المعماري؟',s:['designs'],a:'An architect designs buildings.'}],
+facts:[['A cook works in a ___ .','restaurant',['hospital','airport','laboratory']],['A scientist works in a ___ .','laboratory',['office','restaurant','airport']],['A doctor ___ sick people.','helps',['help','helping','helped']],['السؤال عن مكان العمل:','Where does he work?',['What does he do?','Who’s he?','How old is he?']]],
+tfs:[['A pilot works in an airport.',true],['An architect designs planes.',false,'يصمم المباني.'],['Who are they? سؤال عن جمع.',true]],
+pairs:[['صل المهنة بالمكان',[['doctor','hospital'],['pilot','airport'],['cook','restaurant'],['scientist','laboratory']]]],
+real:rl([['🧑‍🍳','الطباخ يعمل في:','a restaurant','a hospital','an airport','a laboratory']]),
+act:[O('Workbook Goal 43 — Listen to the questions and say the answers (Space Station Crew).','Who’s he? He’s Abdullah. What does he do? He’s the pilot. Where does he work? In a station … No, the space station!',{tag:'Workbook ص ١١٣'}),
+O('Workbook Goal 44 — Choose three jobs and write sentences: A doctor helps … A pilot flies …','A cook cooks food. He works in a restaurant. (مثال)',{tag:'Workbook ص ١١٤',free:true}),
+O('Student’s Book — What Do They Do? Match jobs and places: They put out fires. They fly planes. He helps sick people.','They put out fires — firefighters · They fly planes — pilots · He helps sick people — a doctor',{tag:'Student’s Book ص ٤٥',note:'الصور تحدد الأماكن'})]}));
+U6.push(enL({title:'Rhythms and Reading: When I grow up (Goals 45–46)',ic:'🎓',kind:'Unit 6 ص ٤٦–٤٧ + Workbook ص ١١٥–١١٦',goal:'أقرأ نشيد Jobs وأتحدث عمّا يريد شخص أن يصبحه',
+vocab:[['designer','مصمم'],['baker','خباز'],['TV reporter','مراسل تلفزيوني'],['scientist','عالِم'],['writer','كاتب'],['presenter','مقدّم برامج'],['programmer','مبرمج'],['When I grow up','عندما أكبر'],['I want to be …','أريد أن أصبح …']],
+explain:[E('النشيد','<p><b>When I grow up, I want to be a designer / a baker / a TV reporter / a scientist / a writer / a doctor / a presenter / a teacher.</b></p>','🎶'),E('لعبة تخمين المهنة','<p>نسأل صديقنا: <b>Where do you want to work?</b> (in my country / in different countries) · <b>What do you want to do?</b> (travel and meet people / live in the city and work in an office) · <b>Do you want to learn many languages?</b> · <b>Are you planning to study?</b> · <b>Do you like to travel?</b> · <b>Do you like to help people?</b></p>','🎲'),E('عن المستقبل','<p><b>When I grow up, I want to be an engineer.</b> · … <b>a computer programmer</b> · … <b>a businessman</b> · … <b>a cook</b>.</p>','🔮')],
+examples:[{q:'ماذا تقول إن أردت أن تصبح مهندساً؟',s:['engineer'],a:'When I grow up, I want to be an engineer.'},{q:'ماذا تسأل صديقك عن رغبته في السفر؟',s:['travel'],a:'Do you like to travel?'},{q:'كيف تسأل أين يريد أن يعمل؟',s:['Where'],a:'Where do you want to work?'}],
+facts:[['When I grow up, I want to be ___ engineer.','an',['a','the','any']],['When I grow up, I want to be ___ baker.','a',['an','the','any']],['معنى presenter:','مقدّم برامج',['خباز','مصمم','كاتب']],['I want to ___ a scientist.','be',['am','is','are']]],
+tfs:[['«When I grow up» تعني عندما أكبر.',true],['designer تعني خباز.',false,'designer مصمم، وbaker خباز.'],['«an engineer» صحيحة.',true]],
+pairs:[['صل المهنة بمعناها',[['baker','خباز'],['writer','كاتب'],['scientist','عالِم'],['designer','مصمم']]]],
+real:rl([['🧑‍🏫','تريد أن تكون معلماً:','When I grow up, I want to be a teacher.','I want teacher grow.','When I am grow teacher.','I wants a teacher.']]),
+act:[O('Workbook Goal 45 — How many times can you read Jobs in one minute? Copy the underlined sentences.','When I grow up, I want to be a designer. …',{tag:'Workbook ص ١١٥',free:true}),
+O('Workbook Goal 46 — Write about what you want to be: When I grow up, I ___ , or maybe ___ . But most of all, I ___ .','When I grow up, I want to be an engineer, or maybe a pilot. But most of all, I want to help people. (مثال)',{tag:'Workbook ص ١١٦',free:true}),
+O('Student’s Book — Job Guessing Game: Where do you want to work? What do you want to do? Do you want to learn many languages? …','نسأل ونخمّن مهنة سعيد.',{tag:'Student’s Book ص ٤٧',free:true})]}));
+U6.push(enL({title:'Phonics: kn, gh, silent letters, -s endings, numbers to 1000 (Goals 47–48)',ic:'🔢',kind:'Unit 6 ص ٤٨–٤٩ + Workbook ص ١١٧–١١٨',goal:'أقرأ كلمات فيها حروف صامتة وأنطق نهاية s وأعدّ حتى ألف',
+vocab:[['knob','مقبض'],['knee','ركبة'],['knock','يطرق'],['knife','سكين'],['night','ليل'],['right','صحيح / يمين'],['light','ضوء'],['hundred','مئة'],['thousand','ألف']],
+explain:[E('الحروف الصامتة','<p>في <b>kn</b> يُنطق n فقط: knob, knee, knock, knife. وفي <b>gh</b> لا يُنطق gh: night, right, light.</p>','🤫'),E('نهاية الفعل -s','<p>/z/ في reads, plays, comes, cleans, folds, goes · /s/ في walks, sleeps, eats · /ɪz/ في teaches, brushes, washes, watches, catches.</p>','🔊'),E('الأعداد','<p>10 ten · 20 twenty · 30 thirty · 40 forty · 50 fifty · 60 sixty · 70 seventy · 80 eighty · 90 ninety · 100 one hundred · 200 two hundred … 1000 one thousand.</p>','🔢')],
+examples:[{q:'ما الحرف الصامت في knee؟',s:['k'],a:'k'},{q:'ما الحروف الصامتة في night؟',s:['gh'],a:'gh'},{q:'اكتب 500 بالكلمات',s:['five'],a:'five hundred'}],
+facts:[['الحرف الصامت في knife:','k',['n','f','e']],['نطق s في teaches:','/ɪz/',['/s/','/z/','/k/']],['نطق s في walks:','/s/',['/z/','/ɪz/','/g/']],['1000 تُقرأ:','one thousand',['one hundred','ten hundred','one million']]],
+tfs:[['night فيها حرفا gh صامتان.',true],['knife تنطق كأن k تُنطق.',false,'k صامتة.'],['100 = one hundred.',true]],
+pairs:[['صل الكلمة بمعناها',[['knee','ركبة'],['knife','سكين'],['night','ليل'],['light','ضوء']]]],
+sorts:[['صنّف نطق نهاية -s',['/z/','/s/','/ɪz/'],[['reads',0],['plays',0],['walks',1],['sleeps',1],['teaches',2],['washes',2]]]],
+real:rl([['🔪','كلمة تعني السكين:','knife','night','knee','knob']]),
+act:[O('Student’s Book — Write kn or gh: __ob · ri__t · __ee · __ock · ni__t · li__t · __ife','knob · right · knee · knock · night · light · knife',{tag:'Student’s Book ص ٤٨',note:'الترتيب مبني على الكلمات المعطاة'}),
+O('Workbook Goal 47 — Listen and check the right box /z/ /s/ /ɪz/: reads walks teaches sleeps eats brushes comes washes cleans plays watches goes catches.','/z/: reads, comes, cleans, plays, goes · /s/: walks, sleeps, eats · /ɪz/: teaches, brushes, washes, watches, catches',{tag:'Workbook ص ١١٧'}),
+O('Workbook Goal 48 — Read and write the stars chant using numbers: Ten at a time: 10, 20, 30 … One hundred at a time: 100, 200, 300 … 1000.','10, 20, 30, 40, 50, 60, 70, 80, 90, 100 · 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000',{tag:'Workbook ص ١١٨'}),
+O('Advice Time: Winners work hard.','الفائزون يعملون بجد.',{tag:'Student’s Book ص ٤٨'})]}));
+/* ===== Phonics Practice & Picture Dictionary ===== */
+U7.push(enL({title:'Phonics Practice: Vowel teams and clusters',ic:'🧩',kind:'Phonics Practice ص ٥٠–٦١',goal:'أراجع ee/ea/ie وai/ay وow/oa/oe وie/ue/ui وow/ou/oi/oy وcl/cr وar/or/er وng/ck وحروفاً صامتة',
+vocab:[['sleep','ينام'],['read','يقرأ'],['tie','ربطة عنق'],['train','قطار'],['day','يوم'],['snow','ثلج'],['boat','قارب'],['toe','إصبع القدم'],['cow','بقرة'],['house','بيت'],['coin','عملة'],['toy','لعبة'],['sign','لافتة'],['whistle','صفارة'],['wrist','معصم'],['catch','يمسك']],
+explain:[E('مجموعات الأصوات','<p>ee/ea/ie · ai/ay/a_e · ow/oa/oe · ie/ue/ui (pie, Tuesday, fruit, blue) · ow/ou/oi/oy · cl/cr · ar/or/er · ng/ck/g · silent g, gh, k, h.</p>','🧩'),E('حروف صامتة','<p>silent <b>g</b>: sign · silent <b>gh</b>: night · silent <b>k</b>: knee · silent <b>h</b>: whistle (w صامتة)، architect (h ليست صامتة هنا حسب الكتاب)، wrist (w صامتة)، write (w صامتة).</p>','🤫'),E('قوافي','<p>A Rainy Day · Piece of Cake! · On, no! She can’t go! · He’s Going Camping · To the Market — قوافٍ قصيرة للتدرب على الأصوات (مراجعتها في الكتاب).</p>','🎵')],
+examples:[{q:'أي كلمة فيها silent k؟',s:['knee'],a:'knee'},{q:'أي كلمة فيها silent w؟',s:['write'],a:'write / wrist'},{q:'أي مجموعة صوتية في train؟',s:['ai'],a:'ai'}],
+facts:[['كلمة فيها silent g:','sign',['night','knee','wrist']],['كلمة فيها silent gh:','night',['knee','sign','write']],['كلمة فيها oi:','coin',['toy','boy','house']],['كلمة فيها ue:','blue',['pie','tie','fruit']]],
+tfs:[['wrist فيها w صامتة.',true],['knee تنطق k.',false,'k صامتة.'],['toy فيها oy.',true]],
+pairs:[['صل الكلمة بمعناها',[['catch','يمسك'],['wrist','معصم'],['whistle','صفارة'],['toe','إصبع القدم']]]],
+real:rl([['🔤','كلمة فيها silent k:','knife','kite','key','kid']]),
+act:[O('Phonics Practice — Words with silent letters: complete with knee, wrist, catch, future, station, write.','station · catch · wrist · knee · (future/write حسب النص)',{tag:'Phonics Practice ص ٦١',free:true,note:'نص الفراغات؛ راجع الكتاب'}),
+O('Words with ng, ck, g — write the words (bug, swing, sock, dog, bang, clock, wig, bag).','bug · swing · sock · dog · bag · clock · wig · bang (حسب الصور)',{tag:'Phonics Practice ص ٥٨',free:true,note:'تعتمد على الصور'})]}));
+U7.push(enL({title:'Picture Dictionary: Word List',ic:'📖',kind:'Picture Dictionary ص ٦٢–٦٦',goal:'أراجع كلمات الكتاب ومعانيها',
+vocab:[['architect','مهندس معماري'],['astronaut','رائد فضاء'],['bake bread','يخبز الخبز'],['boat','قارب'],['brush my teeth','أنظف أسناني'],['businessman','رجل أعمال'],['clean up your room','رتّب غرفتك'],['coin','عملة معدنية'],['come home','يعود للبيت'],['cook','طباخ'],['dolphin','دلفين'],['do my homework','أحلّ واجبي'],['dream','يحلم'],['eat lunch','يتناول الغداء'],['engineer','مهندس'],['feed the fish','يطعم السمك'],['fold the laundry','يطوي الغسيل'],['fork','شوكة'],['get up','يستيقظ'],['go shopping','يتسوق'],['go to bed','ينام'],['jump into bed','يقفز إلى السرير'],['knife','سكين'],['knock','يطرق'],['mouse','فأر'],['nurse','ممرضة'],['pilot','طيار'],['polar bear','دب قطبي'],['reporter','مراسل'],['ride the bus home','يركب الحافلة للبيت'],['seahorse','حصان البحر'],['seal','فقمة'],['set the table','يجهّز المائدة'],['snail','حلزون'],['snow','ثلج'],['take a bath','يستحم'],['take out the trash','يخرج القمامة'],['turtle','سلحفاة'],['vacuum the floor','ينظف الأرض'],['wash the dishes','يغسل الصحون'],['window','نافذة']],
+explain:[E('كيف أستخدم القاموس؟','<p>كل كلمة معها رقم صفحتها في الكتاب (مثل: dolphin p12). ارجع للصفحة لترى الكلمة في سياقها.</p>','📖'),E('مجموعات','<p><b>مهن</b>: architect, astronaut, businessman, cook, engineer, nurse, pilot, reporter · <b>أعمال منزلية</b>: feed the fish, set the table, wash the dishes, vacuum the floor, fold the laundry, take out the trash · <b>روتين</b>: get up, eat lunch, come home, take a bath, go to bed.</p>','🗂️')],
+examples:[{q:'ما معنى turtle؟',s:['turtle'],a:'سلحفاة'},{q:'ما معنى polar bear؟',s:['polar'],a:'دب قطبي'},{q:'ما معنى snail؟',s:['snail'],a:'حلزون'}],
+facts:[['معنى engineer:','مهندس',['طبيب','طيار','معلم']],['معنى dolphin:','دلفين',['حوت','قرش','فقمة']],['معنى reporter:','مراسل',['كاتب','مصمم','خباز']],['معنى take a bath:','يستحم',['يستيقظ','ينام','يأكل']]],
+tfs:[['seahorse يعني حصان البحر.',true],['knock تعني سكين.',false,'knock يطرق، وknife سكين.'],['mouse يعني فأر.',true]],
+sorts:[['صنّف الكلمات',['مهن','أعمال منزلية'],[['pilot',0],['nurse',0],['engineer',0],['feed the fish',1],['wash the dishes',1],['fold the laundry',1]]]],
+real:rl([['📖','ما معنى seal؟','فقمة','حوت','حلزون','سلحفاة']]),
+act:[O('Picture Dictionary: اقرأ الكلمات مع أرقام الصفحات: architect p42 · astronaut p42 · bake bread p30 · boat p16 · brush my teeth p38 …','نراجع الكلمة في صفحتها.',{tag:'Student’s Book ص ٦٢',free:true})]}));
+})();
+
+(()=>{const G=globalThis.GL||{};
+if(G.e1&&G.e1.length)reg('en',{id:'e1',n:1,title:'Unit 1: It’s Nice To Meet You!',color:'#16a34a',icon:'🙋',lessons:G.e1});
+if(G.e2&&G.e2.length)reg('en',{id:'e2',n:2,title:'Unit 2: Sea Animals',color:'#0ea5e9',icon:'🐋',lessons:G.e2});
+if(G.e3&&G.e3.length)reg('en',{id:'e3',n:3,title:'Unit 3: Sports and Activities',color:'#7c3aed',icon:'🏀',lessons:G.e3});
+if(G.e4&&G.e4.length)reg('en',{id:'e4',n:4,title:'Unit 4: Chores',color:'#b45309',icon:'🧹',lessons:G.e4});
+if(G.e5&&G.e5.length)reg('en',{id:'e5',n:5,title:'Unit 5: Yesterday and Today',color:'#db2777',icon:'⏰',lessons:G.e5});
+if(G.e6&&G.e6.length)reg('en',{id:'e6',n:6,title:'Unit 6: Jobs',color:'#ea580c',icon:'👩‍🚀',lessons:G.e6});
+if(G.e7&&G.e7.length)reg('en',{id:'e7',n:7,title:'Phonics Practice & Picture Dictionary',color:'#0d9488',icon:'📚',lessons:G.e7});
 })();
 
 
