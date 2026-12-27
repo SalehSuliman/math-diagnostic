@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاختبار الشامل — الفصل الدراسي الأول</title>
+<style>:root{--uc:#2f6df6;--ucd:#1e4bc4;--ucl:#e8efff;--bg:#f3f6fd;--ink:#1e293b;--mut:#64748b;--card:#fff;--ok:#16a34a;--bad:#ef4444;--gold:#f59e0b;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(17px*var(--fs))}
+body{margin:0;font-family:'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);direction:rtl;min-height:100vh;overflow-x:hidden;line-height:1.7}
+body.sm{--bg:#eef3ff;--sub1:#2f6df6;--sub2:#7c3aed}
+body.sa{--bg:#fff6ee;--sub1:#e11d48;--sub2:#f59e0b}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,var(--ucl),transparent 45%),radial-gradient(circle at 90% 90%,color-mix(in srgb,var(--uc) 14%,transparent),transparent 40%)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.m{direction:rtl;unicode-bidi:isolate;font-weight:800;font-family:'Segoe UI',Tahoma,Arial,sans-serif;white-space:nowrap}
+.mm{font-size:1.35em}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 90px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(15,23,42,.08);padding:8px 12px}
+.top .in{max-width:980px;margin:auto;display:flex;align-items:center;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sub1,#2f6df6),var(--sub2,#7c3aed));display:grid;place-items:center;font-size:26px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.xpbox{flex:1;min-width:0}
+.xpbox b{font-size:.85rem;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.bar{height:11px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--uc),color-mix(in srgb,var(--uc) 50%,#fff));border-radius:99px;transition:width .7s cubic-bezier(.2,.9,.3,1.2)}
+.ib{width:42px;height:42px;border-radius:12px;background:#fff;border:2px solid #e2e8f0;font-size:20px;display:grid;place-items:center;flex:none;transition:.15s}
+.ib:hover{transform:translateY(-2px);border-color:var(--uc)}
+.chip{color:#0f172a;display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:3px 11px;font-weight:800;font-size:.9rem;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+/* cards & buttons */
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);margin:12px 0}
+.btn{background:linear-gradient(180deg,var(--uc),var(--ucd));color:#fff;padding:12px 24px;border-radius:16px;font-weight:800;font-size:1.05rem;box-shadow:0 5px 0 color-mix(in srgb,var(--ucd) 80%,#000);transition:.1s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ucd)}
+.btn.sec{background:#fff;color:var(--ucd);border:2px solid var(--uc);box-shadow:0 4px 0 var(--ucl)}
+.btn.gray{background:#e2e8f0;color:#475569;box-shadow:0 4px 0 #cbd5e1}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.big{font-size:1.25rem;padding:15px 34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}.grow{flex:1}
+h1,h2,h3{margin:.3em 0;line-height:1.35}
+.sub{color:var(--mut);font-size:.92rem}
+/* welcome */
+.hero{text-align:center;padding:26px 10px}
+.hero .big{font-size:4.2rem;animation:bob 2.5s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.avs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.avs button{width:58px;height:58px;font-size:32px;border-radius:50%;background:#fff;border:3px solid #e2e8f0;transition:.15s}
+.avs button.on{border-color:var(--sub1,#2f6df6);transform:scale(1.18);background:#eef2ff;box-shadow:0 4px 14px rgba(47,109,246,.35)}
+input.txt{font:inherit;font-size:1.2rem;padding:12px 16px;border-radius:14px;border:3px solid #cbd5e1;width:min(100%,360px);text-align:center;outline:none}
+input.txt:focus{border-color:var(--sub1,#2f6df6)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.pcard{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.1);cursor:pointer;transition:.2s;border:3px solid transparent}
+.pcard:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--sub1,#2f6df6)}
+.pcard .av{margin:0 auto 6px;width:62px;height:62px;font-size:36px}
+/* home */
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.sj{border-radius:26px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:pointer;transition:.25s}
+.sj:hover{transform:translateY(-5px) scale(1.01)}
+.sj.m{background:linear-gradient(135deg,#2f6df6,#7c3aed 70%,#06b6d4)}
+.sj.a{background:linear-gradient(135deg,#e11d48,#f59e0b 75%,#16a34a)}
+.sj .ic{position:absolute;left:-12px;bottom:-24px;font-size:7.5rem;opacity:.22;transform:rotate(-12deg)}
+.sj h2{font-size:1.7rem;margin:0}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0);display:grid;place-items:center;flex:none}
+.ring b{width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.18);display:grid;place-items:center;font-size:1.1rem}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mini div{background:rgba(255,255,255,.2);border-radius:14px;padding:6px;text-align:center;font-size:.85rem}
+.mini b{display:block;font-size:1.3rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.stat b{display:block;font-size:1.6rem;color:var(--sub1)}
+.ubar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ubar span{width:110px;font-size:.85rem;font-weight:700;flex:none}
+.ubar .bar{flex:1}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.bdg{text-align:center;font-size:.8rem;font-weight:800;position:relative}
+.bdg svg{width:84px;height:84px;display:block;margin:auto;transition:filter .5s}
+.bdg small{display:block;color:var(--mut);font-weight:600;font-size:.72rem;line-height:1.3}
+.wave{animation:wv 3s linear infinite}
+@keyframes wv{to{transform:translateX(-40px)}}
+/* map */
+.unit{border-radius:24px;margin:16px 0;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.1);background:#fff}
+.unit>header{background:linear-gradient(135deg,var(--uc),var(--ucd));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.unit>header .ic{font-size:2.2rem;background:rgba(255,255,255,.2);width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.unit>header h3{margin:0;font-size:1.15rem}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:14px}
+.les{background:var(--ucl);border-radius:18px;padding:12px;cursor:pointer;transition:.2s;border:3px solid transparent;position:relative;display:flex;flex-direction:column;gap:6px}
+.les:hover{transform:translateY(-4px);border-color:var(--uc)}
+.les .n{font-size:.78rem;color:var(--ucd);font-weight:800}
+.les .t{font-weight:800;line-height:1.35}
+.stars{letter-spacing:2px;font-size:1.05rem;filter:grayscale(1) opacity(.35)}
+.stars.s1{filter:none;background:none}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:7px;border-radius:9px;background:#fff}.dots i.on{background:var(--uc)}
+.examcard{margin:0 14px 14px;border-radius:18px;background:linear-gradient(135deg,#fef3c7,#fde68a);padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:800}
+.examcard.lock{filter:grayscale(1);opacity:.6}
+/* lesson */
+.lhead{background:linear-gradient(135deg,var(--uc),var(--ucd));color:#fff;border-radius:26px;padding:16px 20px;position:relative;overflow:hidden;box-shadow:0 8px 24px color-mix(in srgb,var(--uc) 45%,transparent)}
+.lhead h1{font-size:1.5rem;margin:0}
+.lhead .goal{opacity:.92;font-size:.95rem}
+.lhead .ic{position:absolute;left:10px;top:-4px;font-size:6rem;opacity:.18}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+.tab{flex:1;min-width:92px;background:#fff;border-radius:16px;padding:8px 6px;text-align:center;font-weight:800;font-size:.85rem;border:3px solid transparent;position:relative;transition:.2s}
+.tab .e{display:block;font-size:1.5rem}
+.tab.on{border-color:var(--uc);background:var(--ucl);transform:translateY(-3px)}
+.tab.lock{filter:grayscale(1);opacity:.55}
+.tab.done::after{content:"✓";position:absolute;top:-6px;left:-4px;background:var(--ok);color:#fff;width:22px;height:22px;border-radius:50%;font-size:.8rem;display:grid;place-items:center}
+.tab.pop{animation:pop .7s}
+@keyframes pop{30%{transform:scale(1.25) rotate(-5deg)}60%{transform:scale(.95)}}
+.pane{animation:fadeup .4s}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.ecard{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.08);border-top:8px solid var(--uc);min-height:240px}
+.ecard h2{color:var(--ucd);margin-top:0;display:flex;gap:8px;align-items:center}
+.ecard p,.ecard li{font-size:1.05rem}
+.ecard ul{padding-inline-start:22px}
+.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--gold) 55%,transparent) 0);font-weight:800;padding:0 3px}
+.def{background:var(--ucl);border-right:7px solid var(--uc);padding:10px 14px;border-radius:12px;margin:10px 0}
+.tip{background:#fff7ed;border-right:7px solid var(--gold);padding:10px 14px;border-radius:12px;margin:10px 0}
+.dots2{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots2 i{width:12px;height:12px;border-radius:50%;background:#cbd5e1;transition:.3s}.dots2 i.on{background:var(--uc);transform:scale(1.4)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.vis{width:100%;max-width:640px;display:block;margin:10px auto;height:auto}
+.vis.coord{max-width:400px}
+.tbl{border-collapse:collapse;margin:10px auto;font-weight:700}
+.tbl td,.tbl th{border:2px solid var(--uc);padding:6px 14px;text-align:center;min-width:56px}
+.tbl th{background:var(--uc);color:#fff}
+.tbl tr:nth-child(even) td{background:var(--ucl)}
+.say{position:absolute;top:10px;left:10px}
+.ecard{position:relative}
+.widget{background:var(--ucl);border-radius:18px;padding:12px;margin:10px 0;text-align:center}
+.widget input[type=range]{width:min(100%,380px);accent-color:var(--uc);height:30px}
+.big-eq{font-size:2rem;font-weight:900;direction:rtl;unicode-bidi:isolate;color:var(--ucd);padding:6px;word-break:keep-all}
+.blk{display:inline-block;width:34px;height:34px;border-radius:9px;margin:2px;background:var(--uc);color:#fff;font-weight:900;line-height:34px;text-align:center;box-shadow:0 3px 0 var(--ucd);transition:.4s}
+.blk.x{background:#f59e0b;box-shadow:0 3px 0 #b45309}
+.blk.out{transform:scale(0) rotate(90deg);width:0;margin:0;opacity:0}
+/* questions */
+.qcard{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,.09);position:relative;border-top:8px solid var(--uc)}
+.qcard .qn{position:absolute;top:-14px;right:16px;background:var(--uc);color:#fff;border-radius:99px;padding:1px 14px;font-weight:800;font-size:.9rem}
+.qtext{font-size:1.2rem;font-weight:700;margin:6px 0 12px}
+.claim{background:#fef3c7;border-radius:12px;padding:6px 12px;margin-top:8px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:#f8fafc;border:3px solid #e2e8f0;border-radius:16px;padding:12px 14px;font-weight:700;font-size:1.1rem;text-align:center;transition:.15s;min-height:52px}
+.opt:hover{border-color:var(--uc);background:var(--ucl);transform:translateY(-2px)}
+.opt.ok{background:#dcfce7;border-color:var(--ok);animation:pop .6s}
+.opt.no{background:#fee2e2;border-color:var(--bad);animation:shake .45s}
+.opt.dim{opacity:.5;pointer-events:none}
+@keyframes shake{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;animation:fadeup .3s;font-weight:700}
+.fb.ok{background:#dcfce7;color:#14532d}.fb.no{background:#fee2e2;color:#7f1d1d}
+.fb .ex{font-weight:500;color:#334155;margin-top:4px}
+.numin{display:flex;flex-direction:column;align-items:center;gap:10px}
+.numdisp{min-width:200px;font-size:2rem;font-weight:900;text-align:center;background:#f1f5f9;border:3px solid var(--uc);border-radius:16px;padding:6px 14px;direction:rtl;min-height:60px}
+.kp{display:grid;grid-template-columns:repeat(4,64px);gap:7px;direction:ltr}
+.kp button{height:50px;border-radius:13px;background:#fff;border:2px solid #cbd5e1;font-size:1.3rem;font-weight:800;box-shadow:0 3px 0 #cbd5e1}
+.kp button:active{transform:translateY(3px);box-shadow:none}
+.kp .go{grid-column:span 2;background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:0 3px 0 #166534}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;min-height:52px}
+.chipw{background:#fff;border:3px solid var(--uc);color:var(--ucd);padding:8px 14px;border-radius:14px;font-weight:800;font-size:1.1rem;box-shadow:0 3px 0 var(--ucl);transition:.15s}
+.chipw:hover{transform:translateY(-2px)}
+.ansline{border:3px dashed var(--uc);border-radius:16px;padding:8px;background:var(--ucl)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.pairs .opt{padding:8px}
+.pairs .opt.sel{border-color:var(--gold);background:#fef9c3}
+.pairs .opt.done{background:#dcfce7;border-color:var(--ok);pointer-events:none}
+.sortzone{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.bin{min-height:90px;border:3px dashed var(--uc);border-radius:16px;padding:8px;background:var(--ucl);text-align:center;cursor:pointer}
+.bin h4{margin:0 0 4px;color:var(--ucd)}
+.bin .chipw{font-size:.95rem;padding:3px 9px;margin:2px}
+.chipw.sel{background:#fef9c3;border-color:var(--gold)}
+.hintb{background:none;color:var(--mut);font-size:.9rem;text-decoration:underline}
+.lvbar{display:flex;gap:4px;margin:8px 0}.lvbar i{flex:1;height:10px;border-radius:5px;background:#e2e8f0}.lvbar i.on{background:var(--uc)}
+.timerb{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-bottom:8px}.timerb i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--gold),var(--bad));width:100%;transform-origin:right}
+/* mascot */
+.mascot{display:flex;gap:12px;align-items:flex-end;margin:10px 0}
+.mascot .face{font-size:3.4rem;animation:bob 2.8s ease-in-out infinite;flex:none}
+.bubble{background:#fff;border-radius:20px 20px 20px 4px;padding:10px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.1);position:relative}
+/* result */
+.result{text-align:center;padding:10px}
+.bigstars{font-size:3.4rem;letter-spacing:6px}
+.bigstars span{display:inline-block;opacity:.25;filter:grayscale(1);transition:.5s}
+.bigstars span.on{opacity:1;filter:none;animation:pop .8s}
+.gridgames{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.gcard{border-radius:20px;padding:16px;color:#fff;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.gcard:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.gcard .e{font-size:2.8rem;display:block}
+.gcard.lock{filter:grayscale(1);opacity:.5}
+/* games */
+.arena{border-radius:24px;background:#0f172a;color:#fff;padding:14px;position:relative;overflow:hidden;min-height:420px}
+.arena .qt{font-size:1.25rem;font-weight:800;background:rgba(255,255,255,.1);border-radius:16px;padding:10px;text-align:center;margin:8px 0}
+.arena .opts .opt{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.arena .opts .opt:hover{background:rgba(255,255,255,.25)}
+.arena .opts .opt.ok{background:#16a34a}.arena .opts .opt.no{background:#dc2626}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.track{background:linear-gradient(#475569,#334155);border-radius:14px;margin:10px 0;padding:6px 0;position:relative}
+.lane{height:54px;border-bottom:3px dashed rgba(255,255,255,.35);position:relative}
+.lane:last-child{border:0}
+.car{position:absolute;top:2px;font-size:2.6rem;transition:right 1s cubic-bezier(.3,1.4,.5,1);transform:scaleX(-1)}
+.flag{position:absolute;left:6px;top:0;font-size:2.4rem}
+.monster{font-size:6rem;text-align:center;transition:.2s;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))}
+.monster.hit{animation:shake .4s;filter:brightness(2) drop-shadow(0 0 20px red)}
+.hp{height:18px;background:#450a0a;border-radius:99px;overflow:hidden;border:2px solid #fff;max-width:340px;margin:0 auto}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .5s}
+.hearts{font-size:1.7rem}
+.sky{height:330px;position:relative;overflow:hidden;background:linear-gradient(#0ea5e9,#bae6fd);border-radius:18px;margin-top:8px}
+.balloon{position:absolute;bottom:-90px;width:min(46%,185px);padding:22px 6px;border-radius:50% 50% 48% 48%;color:#fff;font-weight:900;text-align:center;font-size:1.1rem;box-shadow:inset -10px -10px 0 rgba(0,0,0,.15);animation:rise linear forwards;cursor:pointer;line-height:1.3}
+.balloon::after{content:"";position:absolute;bottom:-18px;left:50%;width:2px;height:20px;background:#fff}
+@keyframes rise{to{bottom:340px}}
+.balloon.pop{animation:none;transform:scale(1.5);opacity:0;transition:.3s}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1/1;perspective:600px;cursor:pointer;min-height:70px}
+.mc div{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:.45s}
+.mc.f div{transform:rotateY(180deg)}
+.mc span{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:.95rem;padding:4px}
+.mc .fr{background:linear-gradient(135deg,var(--uc),var(--ucd));font-size:2rem;color:#fff}
+.mc .bk{background:#fff;color:#0f172a;transform:rotateY(180deg)}
+.mc.m div .bk{background:#bbf7d0}
+/* toast & modal */
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 22px;border-radius:99px;font-weight:800;z-index:99;animation:fadeup .4s;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center;max-width:92vw}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:80;display:grid;place-items:center;padding:14px}
+.modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto;margin:0}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:90}
+.tt{width:100%;border-collapse:collapse;font-size:.92rem}.tt td,.tt th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:center}.tt th{background:var(--ucl)}
+.pres .qtext{font-size:1.7rem}.pres .opt{font-size:1.5rem}.pres .ecard p,.pres .ecard li{font-size:1.4rem}
+.lock-ic{position:absolute;top:6px;left:6px;font-size:1.1rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(4,58px)}.ubar span{width:80px}.lhead h1{font-size:1.2rem}.mem{grid-template-columns:repeat(3,1fr)}}
+@media print{.top{display:none}}
+.scene{font-size:3.4rem;text-align:center;margin:-4px 0 4px}
+.steps .def{animation:fadeup .4s}
+.ok-banner{background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-radius:18px;padding:12px;text-align:center;font-weight:800;margin:10px 0;animation:pop .8s}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0;gap:8px}
+.tg{width:54px;height:30px;border-radius:99px;background:#cbd5e1;position:relative;transition:.2s;flex:none}.tg::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--ok)}.tg.on::after{right:27px}
+.jump{display:flex;flex-wrap:wrap;gap:6px}.jump button{background:var(--ucl);border-radius:10px;padding:4px 10px;font-size:.85rem;font-weight:700}
+.cardx{background:#fff;border-radius:14px;padding:8px 12px;margin:6px 0;display:flex;gap:10px;align-items:center}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:2px solid currentColor}
+.qcard .chip,.fb .chip{color:#0f172a}
+.emo{display:flex;flex-wrap:wrap;gap:3px 5px;font-size:1.7rem;justify-content:center;margin:8px 0}.emo i{width:14px}
+.tapz .tp{cursor:pointer;transition:.2s;filter:grayscale(.9);opacity:.55}.tapz .tp.on{filter:none;opacity:1;transform:scale(1.2)}
+.pblk{display:flex;gap:18px;justify-content:center;align-items:flex-end;margin:8px 0;min-height:60px}.pblk .tg10{display:flex;gap:5px}.pblk .tn{display:block;width:16px;height:92px;border-radius:4px;background:repeating-linear-gradient(#38bdf8 0 8px,#0284c7 8px 9px);box-shadow:0 2px 0 #075985}.pblk .tg1{display:grid;grid-template-columns:repeat(5,18px);gap:4px}.pblk .pu{display:block;width:18px;height:18px;border-radius:4px;background:#f59e0b;box-shadow:0 2px 0 #b45309}
+.bigno{font-size:2.6rem;font-weight:900;text-align:center;color:var(--ucd)}
+.tenf{display:grid;grid-template-columns:repeat(5,32px);gap:4px;justify-content:center;margin:6px auto}.tenf b{display:block;height:32px;border:3px solid var(--uc);border-radius:6px;background:#fff}.tenf b.f{background:var(--uc)}
+.barsv{display:flex;gap:14px;align-items:flex-end;justify-content:center;border-bottom:4px solid #94a3b8;padding:6px 10px 0;margin:10px 0;min-height:150px}.barsv>div{display:flex;flex-direction:column;align-items:center;gap:4px}.bv{display:flex;align-items:flex-start;justify-content:center;width:44px;border-radius:8px 8px 0 0;color:#fff;font-weight:900;padding-top:3px}
+.vert{display:inline-block;direction:ltr;text-align:right;font-size:1.9rem;font-weight:900;line-height:1.35;margin:6px 12px;min-width:92px}.vert u{text-decoration:none;float:left;margin-right:8px;color:var(--ucd)}.vert .ln{border-top:4px solid #334155}
+
+.pairw{position:relative}.pairw .pl{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.pl .plo{stroke:#16a34a;stroke-width:6;stroke-linecap:round;opacity:.85}
+.pl .plh{stroke:#f59e0b;stroke-width:7;stroke-linecap:round;stroke-dasharray:4 14;animation:dashmove .7s linear infinite;filter:drop-shadow(0 0 4px #fbbf24)}
+@keyframes dashmove{to{stroke-dashoffset:-36}}
+.pairs.vp{gap:14px 70px}.opt.vt{display:flex;align-items:center;justify-content:center;width:100%;margin:6px 0;min-height:68px;font-size:1.25rem;padding:8px}
+.opt.hint{animation:hintp .8s ease-in-out infinite;border-color:#f59e0b!important;background:#fef3c7}
+@keyframes hintp{50%{transform:scale(1.07)}}
+.opt.vt .emo{margin:0;font-size:1.35rem;gap:1px 3px;max-width:130px}.opt.vt .pblk{margin:0;transform:scale(.55);transform-origin:center}
+.prim .qtext{font-size:1.35rem}.prim .opt{font-size:1.3rem;padding:14px}.prim .btn{font-size:1.15rem}
+.qcard .qtext{padding-top:30px}
+.pairw+.center .hintb{padding:9px 18px;border-radius:14px;background:#fff7ed;border:2px solid #f59e0b;color:#92400e;font-weight:800;text-decoration:none;font-size:1rem}
+.pvt{border-collapse:separate;border-spacing:4px;margin:6px auto}.pvt th{color:#fff;font-size:.72rem;padding:3px 5px;border-radius:8px}.pvt td{font-size:1.5rem;font-weight:900;text-align:center;border:3px solid;border-radius:8px;background:#fff}
+.arrg{display:inline-grid;gap:2px;font-size:1.15rem}.grps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.grp{border:2px dashed var(--uc);border-radius:12px;padding:3px 6px;font-size:1.1rem}
+.fbar{display:flex;direction:ltr;border:3px solid #334155;border-radius:8px;overflow:hidden;height:26px;width:140px;margin:auto}.fbar i{flex:1;border-inline-end:2px solid #334155;background:#fff}.fbar i:last-child{border:0}
+.dgr{display:grid;grid-template-columns:repeat(10,8px);gap:1px;margin:auto;direction:ltr}.dgr i{width:8px;height:8px;background:#e2e8f0}.dgr i.f{background:var(--uc)}
+.opt.vt .pvt{transform:scale(.7);transform-origin:center;margin:-8px auto}.opt.vt .dgr{transform:scale(.9)}
+.pvt.pvs{border-spacing:2px}.pvt.pvs th{font-size:.5rem;padding:2px 2px}.pvt.pvs td{font-size:1.05rem}
+.pairs.vp>div{min-width:0}.opt.vt{overflow:hidden;min-width:0;word-break:break-word}.opt.vt .pvt th{font-size:.42rem;padding:2px 1px}.opt.vt .pvt td{font-size:.95rem}
+body{overflow-x:hidden}
+
+.pvt{direction:rtl}
+
+.pblk{direction:ltr}
+
+.fr{direction:ltr;font-family:inherit}.fr i{min-width:1.1em;text-align:center;line-height:1.2}.fr i:first-child{border-bottom:2px solid currentColor;padding-bottom:1px}.fr i:last-child{padding-top:1px}
+.sj.sc{background:linear-gradient(135deg,#059669,#0ea5e9 70%,#6366f1)}
+.openbox{width:100%;min-height:90px;resize:vertical;text-align:right;font-family:inherit;font-size:1.05rem}
+
+.sj.en{background:linear-gradient(135deg,#7c3aed,#2563eb 60%,#0ea5e9)}
+.sj.en .ubar span{width:150px}
+</style>
+<style>
+:root{--uc:#334155;--ucd:#0f172a;--ucl:#e2e8f0;--s:1}
+html{font-size:16px}
+body{background:#d9dee8!important;margin:0;padding:0;color:#000;line-height:1.5;min-height:0!important;overflow:visible!important}
+body::before{display:none!important}
+@page{size:A4;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xbar{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#xbar b{font-size:1.05rem}
+#xbar button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#334155;color:#fff}
+#xbar button.on{background:#f59e0b;color:#0f172a}
+#xbar button.pr{background:#22c55e;color:#06260f}
+#xbar label{display:flex;gap:5px;align-items:center;font-size:.9rem}
+#xhint{background:#fef3c7;color:#78350f;padding:8px 14px;font-size:.88rem;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#xpages{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0 40px}
+.xp{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.25);font-family:'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;direction:rtl;color:#000;flex:none}
+.xp .x-in{position:absolute;inset:9mm 10mm 9mm 10mm;display:flex;flex-direction:column}
+[contenteditable]{outline:none;border-bottom:1px dotted #94a3b8;min-width:14mm;display:inline-block;padding:0 2px}
+[contenteditable]:focus{background:#fffbe6;border-bottom:1px solid #f59e0b}
+.xh{border:1.2px solid #000;border-radius:4mm;padding:2.5mm 4mm;font-size:calc(9.6pt);flex:none}
+.xh .r1{display:flex;justify-content:space-between;align-items:center;gap:4mm}
+.xh .r1>div{line-height:1.55;font-weight:700}
+.xh .logo{width:20mm;height:15mm;border:1px dashed #94a3b8;display:grid;place-items:center;font-size:7pt;color:#94a3b8;text-align:center}
+.xh h1{margin:1.5mm 0 1mm;text-align:center;font-size:13pt;font-weight:900}
+.xh .r3{display:flex;flex-wrap:wrap;gap:1.5mm 6mm;font-weight:700;align-items:baseline;margin-top:1mm}
+.xh .nm{flex:1 1 70mm;display:flex;gap:2mm;align-items:baseline}
+.xh .nm [contenteditable]{flex:1;min-width:50mm;border-bottom:1px solid #000}
+.xins{font-size:8.2pt;margin:1.6mm 0 1.6mm;font-weight:700;text-align:center}
+.xs{display:flex;justify-content:space-between;font-size:9pt;font-weight:800;border-bottom:1.2px solid #000;padding-bottom:1.5mm;margin-bottom:2mm;flex:none}
+.xc{display:flex;gap:6mm;flex:1;min-height:0}
+.xcol{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.xcol+.xcol{border-right:1px solid #cbd5e1;padding-right:5mm}
+.xcol.sp{justify-content:space-between}
+.xq{display:flex;gap:2mm;padding:1.6mm 0;border-bottom:1px dotted #cbd5e1;font-size:calc(12pt*var(--s));line-height:1.55;break-inside:avoid;flex:none}
+.xq .n{flex:none;width:6.2mm;height:6.2mm;border-radius:50%;border:1.2px solid #000;display:grid;place-items:center;font-weight:900;font-size:.82em;margin-top:.5mm}
+.xq .b{flex:1;min-width:0}
+.xq .qt{font-weight:600}
+.xq .qt .vis,.xq .vis{max-width:60mm;margin:1mm auto}
+.xo{display:grid;gap:.6mm 3mm;margin-top:1mm;font-weight:600}
+.xo.o4{grid-template-columns:repeat(4,auto);justify-content:space-between}
+.xo.o2{grid-template-columns:1fr 1fr}
+.xo.o1{grid-template-columns:1fr}
+.xo span{display:flex;gap:1.2mm;align-items:baseline;min-width:0}
+.xo span.ltr{display:inline;direction:ltr;unicode-bidi:isolate}
+.qt .ltr{direction:ltr;unicode-bidi:isolate}
+.qt .qen{text-align:left;direction:ltr}
+.xo span i{font-style:normal;font-weight:900;flex:none}
+.xsh .tx{position:absolute;font-weight:800;color:#000}
+.xkey table{border-collapse:collapse;width:100%;font-size:10pt}
+.xkey td,.xkey th{border:1px solid #000;padding:1.2mm 2mm;text-align:center}
+.xnote{position:absolute;bottom:1.5mm;left:0;right:0;text-align:center;font-size:7pt;color:#475569}
+@media print{
+ body{background:#fff!important}
+ #xbar,#xhint{display:none!important}
+ #xpages{display:block;padding:0;gap:0}
+ .xp{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+ .xp:last-child{break-after:auto;page-break-after:auto}
+ [contenteditable]{border-bottom-color:transparent}
+ .xh .nm [contenteditable]{border-bottom:1px solid #000}
+}
+</style></head><body>
+<div id="xbar"><b id="xtl">📝 الاختبار الشامل — الفصل الدراسي الأول</b>
+ <span id="xtabs"></span>
+ <label><input type="checkbox" id="cQ" checked> الأسئلة (٤ ورقات)</label>
+ <label><input type="checkbox" id="cS" checked> ورقة التظليل</label>
+ <label><input type="checkbox" id="cK"> مفتاح الإجابة (للمعلم)</label>
+ <button class="pr" id="xprint">🖨️ طباعة</button></div>
+<div id="xhint">✏️ اضغط على أي نص في الترويسة (اسم المدرسة، الإدارة، الزمن، التاريخ…) لتعديله — يُحفظ تلقائياً. عند الطباعة: ورق A4 • الهوامش «بلا» • المقياس 100% • فعّل «الرسومات الخلفية». الاسم يُكتب بخط اليد.</div>
+<div id="xpages"></div>
+<script>/* ===== OMR: تخطيط ورقة التظليل + الباركود + قراءة الصورة (بدون اعتماد على DOM) ===== */
+const OMR=(()=>{
+const C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn'};
+const REV={};Object.keys(C39).forEach(k=>REV[C39[k]]=k);
+const A43='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+const chk=t=>{let s=0;for(const c of t)s+=A43.indexOf(c);return A43[s%43]};
+const full=code=>code+chk(code);
+function widths(text){const s='*'+text+'*',o=[];s.split('').forEach((ch,i)=>{const p=C39[ch];for(let k=0;k<9;k++)o.push(p[k]==='w'?3:1);if(i<s.length-1)o.push(1)});return o}
+const MARKS=[[11,11],[199,11],[199,286],[11,286]]; // TL,TR,BR,BL مراكز المربعات السوداء (مم)
+const BR=2.5, U=0.85; // نصف قطر الدائرة، وحدة الباركود
+function spec(N,code){
+  const cols=Math.max(1,Math.ceil(N/25)),rows=Math.ceil(N/cols),colW=178/cols,bp=Math.min(9.5,(colW-16)/4);
+  const bub=[],num=[];
+  for(let i=0;i<N;i++){const c=Math.floor(i/rows),r=i%rows,right=194-c*colW,y=84+r*7.6+Math.floor(r/5)*2;
+    num.push([right-3.2,y]);bub.push([0,1,2,3].map(j=>[right-12-j*bp,y]))}
+  const w=widths(full(code)),tw=w.reduce((a,b)=>a+b,0)*U,bx=105-tw/2;
+  const hdr=[];for(let c=0;c<cols;c++){const right=194-c*colW;hdr.push([0,1,2,3].map(j=>[right-12-j*bp,77]))}
+  return{N,cols,rows,colW,bp,bub,num,hdr,marks:MARKS,R:BR,bar:{x:bx,y:30,w:tw,h:14,u:U,widths:w,text:full(code)}}
+}
+function sheetSVG(N,code,ink){
+  const s=spec(N,code),L=['أ','ب','ج','د'];let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm" style="display:block;position:absolute;inset:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif" direction="ltr">`;
+  s.marks.forEach(m=>o+=`<rect x="${m[0]-4}" y="${m[1]-4}" width="8" height="8" fill="#000"/>`);
+  o+=`<rect x="${s.bar.x-6}" y="${s.bar.y-2}" width="${s.bar.w+12}" height="${s.bar.h+10}" fill="#fff"/>`;
+  let x=s.bar.x;s.bar.widths.forEach((w,i)=>{if(i%2===0)o+=`<rect x="${x.toFixed(3)}" y="${s.bar.y}" width="${(w*U).toFixed(3)}" height="${s.bar.h}" fill="#000"/>`;x+=w*U});
+  o+=`<text x="105" y="${s.bar.y+s.bar.h+5}" font-size="3.4" text-anchor="middle" fill="#000">${s.bar.text.slice(0,-1)}</text>`;
+  s.hdr.forEach(h=>h.forEach((p,j)=>o+=`<text x="${p[0]}" y="${p[1]+1.2}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#000">${L[j]}</text>`));
+  s.bub.forEach((b,i)=>{o+=`<text x="${s.num[i][0]}" y="${s.num[i][1]+1.3}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#000">${ink?ink(i+1):i+1}</text>`;b.forEach(p=>o+=`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${BR-.2}" fill="none" stroke="#000" stroke-width=".4"/>`)});
+  return o+'</svg>'}
+/* ---------- قراءة الصورة ---------- */
+function solveH(src,dst){ // يربط src(مم) → dst(بكسل)
+  const A=[],b=[];for(let i=0;i<4;i++){const [X,Y]=src[i],[x,y]=dst[i];A.push([X,Y,1,0,0,0,-x*X,-x*Y]);b.push(x);A.push([0,0,0,X,Y,1,-y*X,-y*Y]);b.push(y)}
+  const n=8;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+    if(Math.abs(A[i][i])<1e-12)return null;for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+  const h=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*h[c];h[i]=s/A[i][i]}
+  return h}
+const proj=(h,X,Y)=>{const d=h[6]*X+h[7]*Y+1;return[(h[0]*X+h[1]*Y+h[2])/d,(h[3]*X+h[4]*Y+h[5])/d]};
+function samp(g,w,h,x,y){if(x<0||y<0||x>w-1||y>h-1)return 255;const x0=x|0,y0=y|0,x1=Math.min(x0+1,w-1),y1=Math.min(y0+1,h-1),fx=x-x0,fy=y-y0;
+  return(g[y0*w+x0]*(1-fx)+g[y0*w+x1]*fx)*(1-fy)+(g[y1*w+x0]*(1-fx)+g[y1*w+x1]*fx)*fy}
+function toGray(d,w,h){const g=new Uint8ClampedArray(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g}
+function findMarks(g,w,h){
+  const ii=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=g[y*w+x];ii[(y+1)*(w+1)+x+1]=ii[y*(w+1)+x+1]+r}}
+  const rad=Math.max(10,Math.round(Math.max(w,h)/30)),m=new Uint8Array(w*h);
+  for(let y=0;y<h;y++){const y0=Math.max(0,y-rad),y1=Math.min(h,y+rad+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-rad),x1=Math.min(w,x+rad+1);
+    const s=ii[y1*(w+1)+x1]-ii[y0*(w+1)+x1]-ii[y1*(w+1)+x0]+ii[y0*(w+1)+x0],mean=s/((x1-x0)*(y1-y0));
+    if(g[y*w+x]<mean*0.6&&g[y*w+x]<130)m[y*w+x]=1}}
+  const cand=[],st=[];
+  for(let i=0;i<m.length;i++)if(m[i]===1){let minx=w,maxx=0,miny=h,maxy=0,a=0,sx=0,sy=0;m[i]=2;st.push(i);
+    while(st.length){const p=st.pop(),px=p%w,py=(p/w)|0;a++;sx+=px;sy+=py;if(px<minx)minx=px;if(px>maxx)maxx=px;if(py<miny)miny=py;if(py>maxy)maxy=py;
+      if(px>0&&m[p-1]===1){m[p-1]=2;st.push(p-1)}if(px<w-1&&m[p+1]===1){m[p+1]=2;st.push(p+1)}if(py>0&&m[p-w]===1){m[p-w]=2;st.push(p-w)}if(py<h-1&&m[p+w]===1){m[p+w]=2;st.push(p+w)}}
+    const bw=maxx-minx+1,bh=maxy-miny+1;if(bw<8||bh<8||bw>w/4||bh>h/4)continue;const ar=bw/bh;if(ar<.65||ar>1.55)continue;if(a/(bw*bh)<.78)continue;
+    cand.push({x:sx/a,y:sy/a,a,bw,bh})}
+  cand.sort((p,q)=>q.a-p.a);const top=cand.slice(0,12);let best=null;
+  const order=ps=>{const cx=ps.reduce((s,p)=>s+p.x,0)/4,cy=ps.reduce((s,p)=>s+p.y,0)/4;return ps.slice().sort((p,q)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(q.y-cy,q.x-cx))};
+  for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++)for(let c=b+1;c<top.length;c++)for(let d=c+1;d<top.length;d++){
+    const ps=[top[a],top[b],top[c],top[d]],ars=ps.map(p=>p.a);if(Math.max(...ars)/Math.min(...ars)>2.6)continue;
+    const o=order(ps);let A=0;for(let i=0;i<4;i++){const p=o[i],q=o[(i+1)%4];A+=p.x*q.y-q.x*p.y}A=Math.abs(A)/2;
+    const L=[0,1,2,3].map(i=>Math.hypot(o[i].x-o[(i+1)%4].x,o[i].y-o[(i+1)%4].y));const s1=(L[0]+L[2])/2,s2=(L[1]+L[3])/2,ra=Math.min(s1,s2)/Math.max(s1,s2);
+    if(ra<.5||ra>.9)continue;if(!best||A>best.A)best={A,o}}
+  return best?best.o:null}
+function decodeBar(g,w,h,H,sp){
+  const b=sp.bar,x0=b.x-4,x1=b.x+b.w+4,step=.1,vals=[];
+  for(let X=x0;X<=x1;X+=step){let s=0;for(let k=0;k<5;k++){const p=proj(H,X,b.y+2+k*(b.h-4)/4);s+=samp(g,w,h,p[0],p[1])}vals.push(s/5)}
+  const so=vals.slice().sort((p,q)=>p-q),lo=so[Math.floor(so.length*.04)],hi=so[Math.floor(so.length*.96)];if(hi-lo<40)return null;const th=(lo+hi)/2;
+  const runs=[];let cur=vals[0]<th,len=0;vals.forEach(v=>{const d=v<th;if(d===cur)len++;else{runs.push([cur,len*step]);cur=d;len=1}});runs.push([cur,len*step]);
+  let i=runs.findIndex(r=>r[0]&&r[1]>b.u*.5);if(i<0)return null;const el=runs.slice(i).map(r=>r[1]<2*b.u?'n':'w');
+  let out='',pos=0;while(pos+9<=el.length){const k=REV[el.slice(pos,pos+9).join('')];if(!k)return null;out+=k;pos+=10;if(k==='*'&&out.length>1)break}
+  if(out.length<4||out[0]!=='*'||out[out.length-1]!=='*')return null;const t=out.slice(1,-1);if(t.length<2||chk(t.slice(0,-1))!==t[t.length-1])return null;return t.slice(0,-1)}
+function readBubbles(g,w,h,H,sp){
+  const d=[];
+  sp.bub.forEach(row=>{const r=[];row.forEach(p=>{let si=0,ni=0;const ins=[[0,0]];[.7,1.3,1.7].forEach(rr=>{for(let k=0;k<8;k++){const t=k*Math.PI/4+rr;ins.push([rr*Math.cos(t),rr*Math.sin(t)])}});
+    ins.forEach(q=>{const c=proj(H,p[0]+q[0],p[1]+q[1]);si+=samp(g,w,h,c[0],c[1]);ni++});
+    const bgv=[];[3.5,3.9].forEach(rr=>{for(let k=0;k<16;k++){const t=k*Math.PI/8+rr;const c=proj(H,p[0]+rr*Math.cos(t),p[1]+rr*Math.sin(t));bgv.push(samp(g,w,h,c[0],c[1]))}});
+    bgv.sort((a,b)=>a-b);const bg=(bgv[Math.floor(bgv.length*.6)]+bgv[Math.floor(bgv.length*.8)])/2;r.push(Math.max(0,Math.min(1,(bg-si/ni)/Math.max(bg,40))))});d.push(r)});
+  const all=d.flat().slice().sort((a,b)=>a-b),base=all[Math.floor(all.length*.5)]||0;
+  const ans=d.map(r=>{const e=r.map(v=>Math.max(0,v-base)),o=e.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+    if(o[0][0]<.14)return -1;if(o[1][0]>.14&&o[1][0]>.55*o[0][0])return -2;return o[0][1]});
+  return{ans,d,base}}
+function scan(img,N,code){ // img: {data,width,height}
+  const w=img.width,h=img.height,g=toGray(img.data,w,h),sp=spec(N,code),pts=findMarks(g,w,h);
+  if(!pts)return{ok:false,err:'marks'};
+  for(let r=0;r<4;r++){const q=[0,1,2,3].map(i=>pts[(i+r)%4]),H=solveH(sp.marks,q.map(p=>[p.x,p.y]));if(!H)continue;
+    const t=decodeBar(g,w,h,H,sp);if(t){const rd=readBubbles(g,w,h,H,sp);return{ok:true,text:t,H,ans:rd.ans,d:rd.d,base:rd.base,spec:sp,rot:r}}}
+  return{ok:false,err:'barcode',pts}}
+return{spec,sheetSVG,scan,full,chk,decodeBar,solveH,proj,toGray,findMarks,widths,MARKS}
+})();
+</script>
+<script>
+const SB={"ar": "لغتي", "pfx": "a:", "key": "a"};
+const STAGES={"g2": {"name": "الصف الثاني الابتدائي", "code": "L2", "qs": [{"u": "a1", "l": "a1.1", "a": 0, "h": "ما الفكرة التي عرضها فوّاز على أبيه؟", "v": "", "o": ["تخصيص يوم لزيارة الأرحام", "السفر إلى مكة", "الذهاب إلى السوق", "شراء سيارة"]}, {"u": "a1", "l": "a1.1", "a": 3, "h": "ما معنى صلة الرحم؟", "v": "", "o": ["اللعب مع الأصدقاء", "شراء الهدايا فقط", "البعد عنهم", "زيارة الأقارب والسؤال عنهم"]}, {"u": "a1", "l": "a1.1", "a": 1, "h": "كيف قابل الأب فكرة فوّاز؟", "v": "", "o": ["رفضها", "قال إنه رأي جميل وبارك فيه", "لم يرد", "غضب منها"]}, {"u": "a1", "l": "a1.1", "a": 2, "h": "أي كلمة تعني: عونهم عند الحاجة؟", "v": "", "o": ["أفراحهم", "أحزانهم", "مساعدتهم", "الرحم"]}, {"u": "a1", "l": "a1.2", "a": 3, "h": "أي الكلمات التالية ليست من لام قمرية؟", "v": "", "o": ["اليوم", "الخال", "الحاجة", "النار"]}, {"u": "a1", "l": "a1.2", "a": 2, "h": "أي الكلمات التالية ليست من لام شمسية؟", "v": "", "o": ["الرحم", "الرسول", "الكتاب", "الدار"]}, {"u": "a1", "l": "a1.3", "a": 1, "h": "أي الكلمات التالية ليست من تنوين فتح؟", "v": "", "o": ["رأياً", "بيتٌ", "كتاباً", "قلماً"]}, {"u": "a1", "l": "a1.3", "a": 0, "h": "أي الكلمات التالية ليست من تنوين ضم؟", "v": "", "o": ["رأيٍ", "بيتٌ", "يومٌ", "كتابٌ"]}, {"u": "a1", "l": "a1.3", "a": 1, "h": "أي الكلمات التالية ليست من تنوين كسر؟", "v": "", "o": ["رأيٍ", "قلماً", "كتابٍ", "بيتٍ"]}, {"u": "a1", "l": "a1.4", "a": 2, "h": "أي الكلمات التالية ليست من تاء مربوطة؟", "v": "", "o": ["الأسرة", "مدرسة", "بنت", "الحاجة"]}, {"u": "a1", "l": "a1.4", "a": 0, "h": "أي الكلمات التالية ليست من تاء مفتوحة؟", "v": "", "o": ["الحاجة", "بنت", "زيت", "وقت"]}, {"u": "a1", "l": "a1.5", "a": 3, "h": "أي جملة دعاؤها «اللهم احفظ أمي وأبي»؟", "v": "", "o": ["أدعو الله أن يحرس وطني", "أدعو الله أن يشفي أمي", "أدعو الله أن يوفقني", "أدعو الله أن يحفظ أمي وأبي"]}, {"u": "a1", "l": "a1.5", "a": 1, "h": "كيف أدعو بأسلوب الدعاء: «أدعو الله أن يشفي أمي»؟", "v": "", "o": ["اللهم احرس وطني", "اللهم اشفِ أمي", "اللهم احفظ أمي وأبي", "اللهم وفقني"]}, {"u": "a1", "l": "a1.5", "a": 3, "h": "أي جملة دعاؤها «اللهم اشفِ أمي»؟", "v": "", "o": ["أدعو الله أن يحفظ أمي وأبي", "أدعو الله أن يحرس وطني", "أدعو الله أن يوفقني", "أدعو الله أن يشفي أمي"]}, {"u": "a1", "l": "a1.6", "a": 0, "h": "كيف جلس فوّاز في المكتبة؟", "v": "", "o": ["حزيناً", "فرحاً", "ضاحكاً", "نائماً"]}, {"u": "a1", "l": "a1.6", "a": 2, "h": "أي كلمة تعني: كثير العطف والحنان؟", "v": "", "o": ["اصطحب", "حنون", "عطوف", "تعتذر"]}, {"u": "a1", "l": "a1.6", "a": 2, "h": "كيف وصف المعلم الجد؟", "v": "", "o": ["مسافر", "شديد غاضب", "عطوف حنون", "بعيد"]}, {"u": "a1", "l": "a1.6", "a": 1, "h": "أي كلمة تعني: تطلب العفو والسماح؟", "v": "", "o": ["اصطحب", "تعتذر", "طاعة", "نادم"]}, {"u": "a1", "l": "a1.7", "a": 3, "h": "ضد كلمة «صحب»:", "v": "", "o": ["عصيان", "سعيد", "أرفع", "ترك"]}, {"u": "a1", "l": "a1.7", "a": 0, "h": "ضد كلمة «عصيان»:", "v": "", "o": ["طاعة", "حزين", "صحب", "أخفض"]}, {"u": "a1", "l": "a1.7", "a": 2, "h": "ضد كلمة «حزين»:", "v": "", "o": ["فَرِح", "امتناع", "سعيد", "عصيان"]}, {"u": "a1", "l": "a1.8", "a": 0, "h": "أؤكد الجملة: «الجد عطوف»:", "v": "", "o": ["إنّ الجد عطوف", "إنّ طاعة الجد واجبة", "إنّ الأب رحيم", "إنّ الصلة واجبة"]}, {"u": "a1", "l": "a1.8", "a": 1, "h": "أؤكد الجملة: «الصلة واجبة»:", "v": "", "o": ["إنّ الأب رحيم", "إنّ الصلة واجبة", "إنّ طاعة الجد واجبة", "إنّ الجد عطوف"]}, {"u": "a1", "l": "a1.8", "a": 3, "h": "أؤكد الجملة: «طاعة الجد واجبة»:", "v": "", "o": ["إنّ الجد عطوف", "إنّ الصلة واجبة", "إنّ الأب رحيم", "إنّ طاعة الجد واجبة"]}, {"u": "a1", "l": "a1.9", "a": 2, "h": "حوّل الجملة: «يجلس فوّاز حزيناً»:", "v": "", "o": ["يقبّل جدي اعتذاري", "يستمع فوّاز إلى نصح جده", "تجلس نورة حزينة", "تصطحب المعلمة التلميذات"]}, {"u": "a1", "l": "a1.9", "a": 0, "h": "حوّل الجملة: «يصطحب المعلم التلاميذ»:", "v": "", "o": ["تصطحب المعلمة التلميذات", "يقبّل جدي اعتذاري", "تجلس نورة حزينة", "يستمع فوّاز إلى نصح جده"]}, {"u": "a1", "l": "a1.9", "a": 1, "h": "حوّل الجملة: «تستمع نورة إلى نصح جدتها»:", "v": "", "o": ["تصطحب المعلمة التلميذات", "يستمع فوّاز إلى نصح جده", "تجلس نورة حزينة", "يقبّل جدي اعتذاري"]}, {"u": "a1", "l": "a1.9", "a": 3, "h": "حوّل الجملة: «تقبّل جدتي اعتذاري»:", "v": "", "o": ["يستمع فوّاز إلى نصح جده", "تجلس نورة حزينة", "تصطحب المعلمة التلميذات", "يقبّل جدي اعتذاري"]}, {"u": "a2", "l": "a2.1", "a": 1, "h": "ماذا قالت الأم لعمّار؟", "v": "", "o": ["سأعاقبك", "ستشتري له قطاراً جديداً لكنه سيفقد صديقاً مثل خالد", "لا تلعب", "اذهب للنوم"]}, {"u": "a2", "l": "a2.1", "a": 0, "h": "أي كلمة تعني: يطلب العفو؟", "v": "", "o": ["يعتذر", "قصد", "القطار", "ندم"]}, {"u": "a2", "l": "a2.1", "a": 2, "h": "ما سبب غضب عمّار من صديقه خالد؟", "v": "", "o": ["نسي موعده", "تأخر", "سقط القطار فتكسّر", "أخذ كتابه"]}, {"u": "a2", "l": "a2.1", "a": 3, "h": "ماذا فعل عمّار بعد ذلك؟", "v": "", "o": ["هرب", "لم يهتم", "غضب أكثر", "ندم واعتذر"]}, {"u": "a2", "l": "a2.1", "a": 1, "h": "لماذا دعا عمّار صديقه خالداً؟", "v": "", "o": ["ليأكل", "ليلعب معه بقطاره الجديد", "ليدرس", "ليسافر"]}, {"u": "a2", "l": "a2.1", "a": 3, "h": "أي كلمة تعني: سكة يسير عليها القطار؟", "v": "", "o": ["ندم", "قصد", "تسرّع", "القضبان"]}, {"u": "a2", "l": "a2.2", "a": 0, "h": "أي الكلمات التالية كلمة مشددة؟", "v": "", "o": ["شدّ", "قلم", "لعبة", "مدرسة"]}, {"u": "a2", "l": "a2.2", "a": 2, "h": "أي الكلمات التالية غير مشددة؟", "v": "", "o": ["حبَّة", "شدّ", "قلم", "أُمّ"]}, {"u": "a2", "l": "a2.4", "a": 0, "h": "أي كلمة تعني: ما يفعله الإنسان؟", "v": "", "o": ["تصرّف", "كثيف", "مكروه", "مذعور"]}, {"u": "a2", "l": "a2.4", "a": 2, "h": "ماذا شاهد فوّاز؟", "v": "", "o": ["سيارة", "طائرة", "دخاناً كثيفاً يتصاعد من منزل جارهم", "قطاراً"]}, {"u": "a2", "l": "a2.4", "a": 1, "h": "لماذا شكر صاحب المنزل جاره؟", "v": "", "o": ["لأنه نام", "لحسن تصرفه", "لأنه ضحك", "لأنه سافر"]}, {"u": "a2", "l": "a2.4", "a": 3, "h": "ما رقم هاتف الدفاع المدني؟", "v": "", "o": ["١١١", "٣٣٣", "٩٩٩", "٩٩٨"]}, {"u": "a2", "l": "a2.5", "a": 0, "h": "ضد كلمة «مكروه»:", "v": "", "o": ["خير", "إشعال", "أمان", "مطمئناً"]}, {"u": "a2", "l": "a2.5", "a": 1, "h": "ضد كلمة «إشعال»:", "v": "", "o": ["مذعوراً", "إخماد", "خطر", "مكروه"]}, {"u": "a2", "l": "a2.5", "a": 3, "h": "ضد كلمة «كثيف»:", "v": "", "o": ["أمان", "مطمئناً", "إشعال", "قليل"]}, {"u": "a2", "l": "a2.5", "a": 2, "h": "ضد كلمة «خطر»:", "v": "", "o": ["إشعال", "مطمئناً", "أمان", "خير"]}, {"u": "a3", "l": "a3.1", "a": 2, "h": "ما قبلة المسلمين في صلاتهم؟", "v": "", "o": ["المسجد النبوي", "الأقصى", "الكعبة المشرفة", "عرفات"]}, {"u": "a3", "l": "a3.1", "a": 3, "h": "أي كلمة تعني: عرفات ومنى ومزدلفة؟", "v": "", "o": ["يفد", "البلد الأمين", "طيبة الطيبة", "المشاعر المقدسة"]}, {"u": "a3", "l": "a3.1", "a": 0, "h": "لماذا يأتي الحجاج إلى مكة كل عام؟", "v": "", "o": ["لأداء مناسك الحج", "للدراسة", "للتجارة", "للسياحة"]}, {"u": "a3", "l": "a3.1", "a": 1, "h": "أذكر بعض المشاعر المقدسة في مكة:", "v": "", "o": ["أبها والدمام", "عرفات ومنى ومزدلفة", "تبوك وحائل", "الرياض وجدة"]}, {"u": "a3", "l": "a3.1", "a": 1, "h": "إلى أين هاجر الرسول ﷺ؟", "v": "", "o": ["إلى الرياض", "إلى المدينة المنورة", "إلى الطائف", "إلى جدة"]}, {"u": "a3", "l": "a3.2", "a": 3, "h": "احذف (ال) ونوّن «المكرمة» تنوين ضم:", "v": "", "o": ["حجاجٌ", "مدينةٌ", "بلدٌ", "مكرمةٌ"]}, {"u": "a3", "l": "a3.2", "a": 2, "h": "احذف (ال) ونوّن «الحجاج» تنوين ضم:", "v": "", "o": ["بلدٌ", "مدينةٌ", "حجاجٌ", "مسجدٌ"]}, {"u": "a3", "l": "a3.2", "a": 0, "h": "أي كلمة أصلها «مكرمةٌ»؟", "v": "", "o": ["المكرمة", "البلد", "الحجاج", "المسجد"]}, {"u": "a3", "l": "a3.2", "a": 1, "h": "أي كلمة أصلها «مسجدٌ»؟", "v": "", "o": ["المكرمة", "المسجد", "الحجاج", "المدينة"]}, {"u": "a3", "l": "a3.3", "a": 0, "h": "أي الكلمات التالية ليست من مفرد؟", "v": "", "o": ["كتابان", "حجرة", "مسجد", "مدينة"]}, {"u": "a3", "l": "a3.3", "a": 2, "h": "أي الكلمات التالية ليست من مثنى؟", "v": "", "o": ["حجرتان", "بابان", "مسجد", "مدينتان"]}, {"u": "a3", "l": "a3.3", "a": 3, "h": "أي الكلمات التالية ليست من جمع؟", "v": "", "o": ["أبواب", "حجرات", "أقلام", "مسجدان"]}, {"u": "a3", "l": "a3.4", "a": 3, "h": "بم سيشارك فوّاز في معرض اليوم الوطني؟", "v": "", "o": ["بقصيدة", "بمسرحية", "بلعبة", "برسم علم الوطن"]}, {"u": "a3", "l": "a3.4", "a": 0, "h": "متى يوم العلم السعودي؟", "v": "", "o": ["الحادي عشر من مارس", "العشرين من أغسطس", "الأول من رمضان", "الأول من يناير"]}, {"u": "a3", "l": "a3.4", "a": 1, "h": "ماذا كُتب في علم المملكة؟", "v": "", "o": ["نشيد وطني", "كلمة التوحيد", "اسم المدينة", "اسم الملك"]}, {"u": "a3", "l": "a3.5", "a": 2, "h": "ضد كلمة «أُحافظ»:", "v": "", "o": ["أفتخر", "عدل", "أُغيّر", "أحب"]}, {"u": "a3", "l": "a3.5", "a": 1, "h": "ضد كلمة «أخجل»:", "v": "", "o": ["أحب", "أفتخر", "قوة", "أُغيّر"]}, {"u": "a3", "l": "a3.5", "a": 0, "h": "ضد كلمة «عدل»:", "v": "", "o": ["ظلم", "أُحافظ", "أكره", "أخجل"]}, {"u": "a3", "l": "a3.5", "a": 3, "h": "ضد كلمة «قوة»:", "v": "", "o": ["أكره", "أخجل", "أُحافظ", "ضعف"]}, {"u": "a3", "l": "a3.6", "a": 2, "h": "مفرد كلمة «ألوان»:", "v": "", "o": ["علَم", "سيف", "لون", "بلد"]}, {"u": "a3", "l": "a3.6", "a": 2, "h": "جمع كلمة «علَم»:", "v": "", "o": ["ألوان", "سيوف", "أعلام", "ملوك"]}, {"u": "a3", "l": "a3.6", "a": 1, "h": "مفرد كلمة «ملوك»:", "v": "", "o": ["لون", "ملك", "علَم", "بلد"]}, {"u": "a3", "l": "a3.6", "a": 0, "h": "جمع كلمة «بلد»:", "v": "", "o": ["بلاد", "أعلام", "سيوف", "ملوك"]}, {"u": "a4", "l": "a4.1", "a": 3, "h": "كيف يزرع الفلاح حبة القمح؟", "v": "", "o": ["يرميها", "يحرقها", "يتركها", "يبذرها ويغطيها بالتراب ويسقيها"]}, {"u": "a4", "l": "a4.1", "a": 3, "h": "كيف تتحول حبات القمح إلى دقيق؟", "v": "", "o": ["بالغسل", "بالحرق", "بالسقي", "بالطحن"]}, {"u": "a4", "l": "a4.1", "a": 2, "h": "ماذا يصنع الخباز من الدقيق؟", "v": "", "o": ["الحليب", "الزيت", "العجين ثم الخبز", "العصير"]}, {"u": "a4", "l": "a4.1", "a": 1, "h": "إلى أين تُحمل الحبات بعد الحصاد؟", "v": "", "o": ["إلى السوق", "إلى المطحنة", "إلى المدرسة", "إلى البيت"]}, {"u": "a4", "l": "a4.1", "a": 0, "h": "أي كلمة تعني: بذرة نبات القمح؟", "v": "", "o": ["حبة القمح", "الفرن", "الطحين", "يحصد"]}, {"u": "a4", "l": "a4.1", "a": 2, "h": "ما صفة حبة القمح؟", "v": "", "o": ["حمراء", "سوداء", "صفراء ناعمة الملمس", "خضراء"]}, {"u": "a4", "l": "a4.3", "a": 1, "h": "أي الجمل التالية ليست من ثم؟", "v": "", "o": ["ذهب إلى السوق ثم عاد", "طلع الصباح فاستيقظت", "كتب الدرس ثم قرأه", "طُحن القمح ثم أخذه الخباز"]}, {"u": "a4", "l": "a4.3", "a": 3, "h": "أي الجمل التالية ليست من الفاء؟", "v": "", "o": ["طلع الصباح فاستيقظت", "بذر الفلاح فنبت الزرع", "طحن القمح فصار دقيقاً", "طُحن القمح ثم أخذه الخباز"]}, {"u": "a4", "l": "a4.4", "a": 0, "h": "ما اسم الشجرة التي تحدثت عنها نورة؟", "v": "", "o": ["النخلة", "الزيتون", "الليمون", "الورد"]}, {"u": "a4", "l": "a4.4", "a": 1, "h": "ماذا طلبت المعلمة من تلميذاتها؟", "v": "", "o": ["أن يكتبن قصيدة", "أن تختار كل واحدة شجرة تتحدث عنها", "أن يزرن المكتبة", "أن يرسمن قمراً"]}, {"u": "a4", "l": "a4.4", "a": 3, "h": "مم كانت تُصنع السلال والقوارب قديماً؟", "v": "", "o": ["من الزجاج", "من البلاستيك", "من الحديد", "من سعف النخل وجذعها"]}, {"u": "a4", "l": "a4.4", "a": 2, "h": "أي كلمة تعني: ثمر النخلة؟", "v": "", "o": ["شجرة مباركة", "السلال", "التمر", "الجذع"]}, {"u": "a4", "l": "a4.4", "a": 0, "h": "من الذي أوصانا بزراعة النخيل؟", "v": "", "o": ["الرسول ﷺ", "الجار", "المعلمة", "الفلاح"]}, {"u": "a4", "l": "a4.4", "a": 2, "h": "أي كلمة تعني: ساق النخلة؟", "v": "", "o": ["السلال", "التمر", "الجذع", "سميك"]}]}, "g3": {"name": "الصف الثالث الابتدائي", "code": "L3", "qs": [{"u": "a1", "l": "a1.1", "a": 2, "h": "ماذا ردّد عادل مع قائد الطائرة؟", "v": "", "o": ["نشيد المدرسة", "قصيدة", "دعاء السفر", "أغنية"]}, {"u": "a1", "l": "a1.1", "a": 1, "h": "أي كلمة تعني: إرشادات للمحافظة على سلامتنا؟", "v": "", "o": ["الممرات", "تعليمات السلامة", "أخلاق الإسلام", "حزام الأمان"]}, {"u": "a1", "l": "a1.1", "a": 3, "h": "من أرشد عادلاً إلى مقعده؟", "v": "", "o": ["القائد", "الحارس", "المعلم", "المضيف"]}, {"u": "a1", "l": "a1.1", "a": 0, "h": "ما سبب فرح أسرة عادل؟", "v": "", "o": ["سفرهم بالطائرة", "زيارة المدرسة", "شراء سيارة", "نجاحه"]}, {"u": "a1", "l": "a1.1", "a": 2, "h": "لماذا ربط عادل حزام الأمان؟", "v": "", "o": ["ليشاهد فيلماً", "لأنه خائف", "استعداداً لإقلاع الطائرة", "ليلعب"]}, {"u": "a1", "l": "a1.1", "a": 0, "h": "أي كلمة تعني: الطرق بين المقاعد؟", "v": "", "o": ["الممرات", "تعليمات السلامة", "المضيف", "أخلاق الإسلام"]}, {"u": "a1", "l": "a1.2", "a": 1, "h": "ضد كلمة «أهمل»:", "v": "", "o": ["إقلاع", "اهتم", "استقبل", "أرشد"]}, {"u": "a1", "l": "a1.2", "a": 3, "h": "ضد كلمة «إقلاع»:", "v": "", "o": ["أضلّ", "ودّع", "أضاع", "هبوط"]}, {"u": "a1", "l": "a1.2", "a": 2, "h": "ضد كلمة «أضلّ»:", "v": "", "o": ["اهتم", "إقلاع", "أرشد", "حافظ"]}, {"u": "a1", "l": "a1.2", "a": 0, "h": "ضد كلمة «ودّع»:", "v": "", "o": ["استقبل", "حافظ", "إقلاع", "أرشد"]}, {"u": "a1", "l": "a1.3", "a": 1, "h": "من هم أفضل الناس كما جاء في حديث الرسول ﷺ؟", "v": "", "o": ["أكبرهم", "أحسنهم أخلاقاً", "أغناهم", "أطولهم"]}, {"u": "a1", "l": "a1.3", "a": 3, "h": "أي كلمة تعني: مليئة؟", "v": "", "o": ["تسود", "المتفوقون", "الابتدائي", "عامرة"]}, {"u": "a1", "l": "a1.3", "a": 3, "h": "ما حل المعلم لمشكلة عادل؟", "v": "", "o": ["ترك المدرسة", "شرب القهوة", "السهر", "النوم مبكراً"]}, {"u": "a1", "l": "a1.3", "a": 0, "h": "ماذا تمنى فوّاز؟", "v": "", "o": ["أن تسود المحبة بينه وبين زملائه", "أن يتفوق فقط", "أن يسافر", "أن يشتري كتاباً"]}, {"u": "a1", "l": "a1.3", "a": 2, "h": "ما طريق التفوق في الدراسة؟", "v": "", "o": ["اللعب", "الغياب", "مراجعة الدروس ومتابعة شرح المعلم", "السهر"]}, {"u": "a1", "l": "a1.4", "a": 1, "h": "أي الكلمات التالية ليست من تاء مربوطة؟", "v": "", "o": ["المحبة", "وجه", "جميلة", "زميلة"]}, {"u": "a1", "l": "a1.4", "a": 3, "h": "أي الكلمات التالية ليست من تاء مفتوحة؟", "v": "", "o": ["بنت", "صوت", "وقت", "زميلة"]}, {"u": "a1", "l": "a1.5", "a": 1, "h": "أي الكلمات التالية ليست من همزة وصل؟", "v": "", "o": ["اكتمل", "أمل", "ابتسم", "اسمع"]}, {"u": "a1", "l": "a1.5", "a": 0, "h": "أي الكلمات التالية ليست من همزة قطع؟", "v": "", "o": ["ابتسم", "أكل", "أمل", "أخذ"]}, {"u": "a1", "l": "a1.6", "a": 2, "h": "أي الكلمات التالية ليست من لام قمرية؟", "v": "", "o": ["العام", "القمر", "الدراسي", "الجديد"]}, {"u": "a1", "l": "a1.6", "a": 3, "h": "أي الكلمات التالية ليست من لام شمسية؟", "v": "", "o": ["الطقس", "النار", "الشمس", "الأول"]}, {"u": "a2", "l": "a2.1", "a": 2, "h": "من الذي استرد الرياض؟", "v": "", "o": ["الملك خالد", "الملك فيصل", "الملك عبدالعزيز", "الملك فهد"]}, {"u": "a2", "l": "a2.1", "a": 1, "h": "من المعالم الأثرية في الرياض:", "v": "", "o": ["قصر شبرا", "قصر المصمك", "برج المملكة فقط", "الحرم"]}, {"u": "a2", "l": "a2.1", "a": 0, "h": "لماذا يحب الشعب السعودي الملك عبدالعزيز؟", "v": "", "o": ["لأنه وحّد البلاد ونشر الأمن والرخاء", "لأنه سافر", "لأنه تاجر", "لأنه كاتب"]}, {"u": "a2", "l": "a2.1", "a": 3, "h": "أي كلمة تعني: استعاد؟", "v": "", "o": ["الرخاء", "التراثية", "الرياض", "استرد"]}, {"u": "a2", "l": "a2.1", "a": 2, "h": "ما اسم الحديقة التي أقيمت على جبل أبي غارب؟", "v": "", "o": ["الحديقة المركزية", "الوطن", "حديقة المنتزه", "حديقة الحيوان"]}, {"u": "a2", "l": "a2.1", "a": 0, "h": "أي كلمة تعني: القديمة التاريخية؟", "v": "", "o": ["التراثية", "الغنّاء", "استرد", "الرخاء"]}, {"u": "a2", "l": "a2.1", "a": 1, "h": "أي كلمة تعني: عالية جداً؟", "v": "", "o": ["التراثية", "شاهقة", "استرد", "الرياض"]}, {"u": "a2", "l": "a2.3", "a": 3, "h": "ضد كلمة «الحديثة»:", "v": "", "o": ["الرخاء", "كثير", "خضراء", "القديمة"]}, {"u": "a2", "l": "a2.3", "a": 1, "h": "ضد كلمة «قليل»:", "v": "", "o": ["خضراء", "كثير", "الرخاء", "واسعة"]}, {"u": "a2", "l": "a2.3", "a": 0, "h": "ضد كلمة «الرخاء»:", "v": "", "o": ["الشدة", "قاحلة", "الحديثة", "قليل"]}, {"u": "a2", "l": "a2.3", "a": 2, "h": "ضد كلمة «قاحلة»:", "v": "", "o": ["كثير", "الرخاء", "خضراء", "القديمة"]}, {"u": "a2", "l": "a2.3", "a": 0, "h": "ضد كلمة «ضيقة»:", "v": "", "o": ["واسعة", "الرخاء", "خضراء", "القديمة"]}, {"u": "a2", "l": "a2.4", "a": 3, "h": "لماذا أنشأت الحكومة شبكة الطرق والجسور؟", "v": "", "o": ["للزينة", "للتسلية", "للحرب", "لتسهيل التنقل بين المناطق"]}, {"u": "a2", "l": "a2.4", "a": 1, "h": "أي كلمة تعني: الطائف؟", "v": "", "o": ["الخلابة", "عروس المصايف", "المنتزهات", "المقومات"]}, {"u": "a2", "l": "a2.4", "a": 2, "h": "ما المنطقة التي يتمتع سائحوها بالنسيم العليل؟", "v": "", "o": ["جدة", "الرياض", "عسير", "الدمام"]}, {"u": "a2", "l": "a2.4", "a": 2, "h": "ما أشهر منتزهات الطائف؟", "v": "", "o": ["السودة", "دلغان", "الشفا والهدا", "الحبلة"]}, {"u": "a2", "l": "a2.4", "a": 3, "h": "بماذا تشتهر الطائف؟", "v": "", "o": ["بالصيد", "بالنفط", "بالسفن", "بزراعة العنب والرمان والتوت"]}, {"u": "a2", "l": "a2.4", "a": 0, "h": "أي كلمة تعني: حدائق عامة؟", "v": "", "o": ["المنتزهات", "عروس المصايف", "الخلابة", "المقومات"]}, {"u": "a2", "l": "a2.5", "a": 1, "h": "أي الكلمات التالية ليست من تنوين فتح؟", "v": "", "o": ["مصيفاً", "عنبٍ", "نسيماً", "طريقاً"]}, {"u": "a2", "l": "a2.5", "a": 2, "h": "أي الكلمات التالية ليست من تنوين ضم؟", "v": "", "o": ["جميلٌ", "مصيفٌ", "طريقٍ", "جبلٌ"]}, {"u": "a2", "l": "a2.5", "a": 3, "h": "أي الكلمات التالية ليست من تنوين كسر؟", "v": "", "o": ["عنبٍ", "طريقٍ", "جميلٍ", "جبلاً"]}, {"u": "a3", "l": "a3.1", "a": 0, "h": "ما اقتراح فوّاز؟", "v": "", "o": ["زراعة ساحة المدرسة وتحويلها إلى حديقة", "طلاء الجدران", "بناء ملعب", "شراء حاسوب"]}, {"u": "a3", "l": "a3.1", "a": 1, "h": "لماذا خاف حازم؟", "v": "", "o": ["لأنه مريض", "لأن الساحة واسعة وهم صغار", "لأنه لا يحب الزراعة", "لأنها ضيقة"]}, {"u": "a3", "l": "a3.1", "a": 2, "h": "أي كلمة تعني: العمل معاً؟", "v": "", "o": ["الصعوبات", "التآخي", "التعاون", "الغايات"]}, {"u": "a3", "l": "a3.1", "a": 3, "h": "ما نتيجة تعاون المعلم مع التلاميذ؟", "v": "", "o": ["أغلقت المدرسة", "ازدحمت الساحة", "ضاع الوقت", "صارت الساحة حديقة غنّاء"]}, {"u": "a3", "l": "a3.1", "a": 1, "h": "ماذا طلب المعلم من تلاميذه؟", "v": "", "o": ["كتابة قصة", "المشاركة باقتراحات للمحافظة على بيئة المدرسة", "حل واجب", "رسم لوحة"]}, {"u": "a3", "l": "a3.1", "a": 0, "h": "أي كلمة تعني: الأهداف؟", "v": "", "o": ["الغايات", "التعاون", "المودة", "الصعوبات"]}, {"u": "a3", "l": "a3.1", "a": 2, "h": "أي كلمة تعني: المشكلات؟", "v": "", "o": ["التآخي", "التعاون", "الصعوبات", "الغايات"]}, {"u": "a3", "l": "a3.2", "a": 1, "h": "جمع كلمة «صعوبة»:", "v": "", "o": ["حدائق", "صعوبات", "أفكار", "مجموعات"]}, {"u": "a3", "l": "a3.2", "a": 3, "h": "مفرد كلمة «حدائق»:", "v": "", "o": ["فكرة", "شتلة", "مجموعة", "حديقة"]}, {"u": "a3", "l": "a3.2", "a": 0, "h": "مفرد كلمة «شتلات»:", "v": "", "o": ["شتلة", "حديقة", "صعوبة", "مجموعة"]}, {"u": "a3", "l": "a3.2", "a": 0, "h": "مفرد كلمة «مجموعات»:", "v": "", "o": ["مجموعة", "شتلة", "فكرة", "حديقة"]}, {"u": "a3", "l": "a3.2", "a": 3, "h": "جمع كلمة «فكرة»:", "v": "", "o": ["شتلات", "حدائق", "صعوبات", "أفكار"]}, {"u": "a3", "l": "a3.3", "a": 1, "h": "ما الخلق الذي تحلت به المرأة المسكينة؟", "v": "", "o": ["البخل", "الإيثار", "الكسل", "الغضب"]}, {"u": "a3", "l": "a3.3", "a": 2, "h": "من اصطحب فوّازاً إلى المكتبة؟", "v": "", "o": ["معلمه", "جاره", "والده", "أخوه"]}, {"u": "a3", "l": "a3.3", "a": 1, "h": "أي كلمة تعني: يعطش؟", "v": "", "o": ["مستثمراً", "يظمأ", "الإيثار", "يجوع"]}, {"u": "a3", "l": "a3.3", "a": 3, "h": "كم تمرة قدمتها عائشة رضي الله عنها للمرأة؟", "v": "", "o": ["خمس تمرات", "عشر تمرات", "تمرة واحدة", "ثلاث تمرات"]}, {"u": "a3", "l": "a3.4", "a": 2, "h": "ضد كلمة «غنية»:", "v": "", "o": ["يجوع", "الإيثار", "مسكينة", "قليل"]}, {"u": "a3", "l": "a3.4", "a": 0, "h": "ضد كلمة «يظمأ»:", "v": "", "o": ["يرتوي", "كثير", "الأنانية", "يشبع"]}, {"u": "a3", "l": "a3.4", "a": 2, "h": "ضد كلمة «يجوع»:", "v": "", "o": ["كثير", "غنية", "يشبع", "يرتوي"]}, {"u": "a3", "l": "a3.4", "a": 3, "h": "ضد كلمة «الإيثار»:", "v": "", "o": ["يشبع", "غنية", "كثير", "الأنانية"]}, {"u": "a3", "l": "a3.5", "a": 0, "h": "مؤنث كلمة «معلم»:", "v": "", "o": ["معلمة", "طالبة", "مسكينة", "صغيرة"]}, {"u": "a3", "l": "a3.5", "a": 1, "h": "مذكر كلمة «صغيرة»:", "v": "", "o": ["مسلم", "صغير", "طالب", "معلم"]}, {"u": "a3", "l": "a3.5", "a": 0, "h": "مؤنث كلمة «طالب»:", "v": "", "o": ["طالبة", "معلمة", "مسلمة", "مسكينة"]}, {"u": "a3", "l": "a3.5", "a": 1, "h": "مذكر كلمة «مسكينة»:", "v": "", "o": ["طالب", "مسكين", "معلم", "مسلم"]}, {"u": "a3", "l": "a3.5", "a": 3, "h": "مؤنث كلمة «مسلم»:", "v": "", "o": ["معلمة", "مسكينة", "طالبة", "مسلمة"]}, {"u": "a4", "l": "a4.1", "a": 2, "h": "أي كلمة تعني: أجهزة تساعد في العلاج؟", "v": "", "o": ["الخشوع", "المستشفى", "الأجهزة الطبية", "نعمة"]}, {"u": "a4", "l": "a4.1", "a": 3, "h": "متى يكون الهاتف المحمول نعمة من الله؟", "v": "", "o": ["عندما نتركه", "عندما نكسره", "عندما نخفيه", "عندما نحسن استخدامه"]}, {"u": "a4", "l": "a4.1", "a": 0, "h": "لماذا نغلق الهاتف عند دخول المسجد؟", "v": "", "o": ["لئلا يزعج المصلين", "ليرتاح", "ليشحن", "ليبرد"]}, {"u": "a4", "l": "a4.1", "a": 2, "h": "أين يُحظر استخدامه أيضاً؟", "v": "", "o": ["في الحديقة", "في السيارة", "في المساجد", "في البيت"]}, {"u": "a4", "l": "a4.1", "a": 1, "h": "أي كلمة تعني: جهاز اتصال ننقله معنا؟", "v": "", "o": ["المستشفى", "الهاتف المحمول", "الخشوع", "يحظر"]}, {"u": "a4", "l": "a4.1", "a": 1, "h": "لماذا يُمنع الهاتف المحمول في المستشفى؟", "v": "", "o": ["لأنه قديم", "لأنه قد يؤثر على الأجهزة الطبية", "لأنه ثقيل", "لأنه غالٍ"]}, {"u": "a4", "l": "a4.2", "a": 2, "h": "ضد كلمة «قلق»:", "v": "", "o": ["يمنع", "يحظر", "طمأنينة", "يغلق"]}, {"u": "a4", "l": "a4.2", "a": 0, "h": "ضد كلمة «نزول»:", "v": "", "o": ["صعود", "قلق", "يفتح", "يباح"]}, {"u": "a4", "l": "a4.3", "a": 3, "h": "مفرد كلمة «مساجد»:", "v": "", "o": ["مستشفى", "جهاز", "مكان", "مسجد"]}, {"u": "a4", "l": "a4.3", "a": 2, "h": "جمع كلمة «لوحة»:", "v": "", "o": ["مستشفيات", "أماكن", "لوحات", "مساجد"]}, {"u": "a4", "l": "a4.3", "a": 0, "h": "مفرد كلمة «مستشفيات»:", "v": "", "o": ["مستشفى", "جهاز", "لوحة", "مسجد"]}, {"u": "a4", "l": "a4.3", "a": 1, "h": "مفرد كلمة «أجهزة»:", "v": "", "o": ["لوحة", "جهاز", "مستشفى", "مسجد"]}, {"u": "a4", "l": "a4.4", "a": 3, "h": "أي كلمة تعني: أجسام تدور في الفضاء حول الأرض؟", "v": "", "o": ["الطقس", "الفضاء الخارجي", "البث التلفازي", "الأقمار الصناعية"]}, {"u": "a4", "l": "a4.4", "a": 3, "h": "ما فائدة الأقمار الصناعية؟", "v": "", "o": ["بناء البيوت", "زراعة القمح", "صيد السمك", "معرفة الطقس والاتصالات ونقل البث"]}, {"u": "a4", "l": "a4.4", "a": 1, "h": "ما الأقمار الصناعية؟", "v": "", "o": ["سيارات", "أجسام تدور في الفضاء الخارجي حول الأرض", "سفن", "طائرات"]}, {"u": "a4", "l": "a4.4", "a": 2, "h": "لماذا سُميت الأقمار الصناعية بهذا الاسم؟", "v": "", "o": ["لأنها ذهبية", "لأنها كبيرة", "لأنها تشبه القمر في دورانه حول الأرض", "لأنها بيضاء"]}, {"u": "a4", "l": "a4.4", "a": 0, "h": "لماذا لا نرى الأقمار الصناعية بأعيننا؟", "v": "", "o": ["لأنها بعيدة جداً في الفضاء", "لأنها صغيرة جداً فقط", "لأنها مخفية", "لأنها شفافة"]}]}, "g5": {"name": "الصف الخامس الابتدائي", "code": "L5", "qs": [{"u": "a1", "l": "a1.1", "a": 2, "h": "أي كلمة تعني: طلب رفع الظلم؟", "v": "", "o": ["العقاب", "الرعية", "الشكوى", "المحاسبة"]}, {"u": "a1", "l": "a1.1", "a": 1, "h": "كيف يرسل المواطن شكواه حسب أمر الملك؟", "v": "", "o": ["بالسفر وحده", "بالبرق أو البريد المجاني", "لا يرسلها", "بالرسول فقط"]}, {"u": "a1", "l": "a1.1", "a": 0, "h": "من أخلاق الملك عبدالعزيز ومبادئه:", "v": "", "o": ["تحقيق العدل ومحاسبة النفس", "الكسل", "التأخر", "الإسراف"]}, {"u": "a1", "l": "a1.1", "a": 3, "h": "ما جزاء الموظف الذي يمنع تقديم الشكوى؟", "v": "", "o": ["المكافأة", "الترقية", "لا شيء", "العقاب الشديد"]}, {"u": "a1", "l": "a1.1", "a": 0, "h": "ماذا نستنتج من تطبيق الملك العدل على نفسه؟", "v": "", "o": ["أن العدل يسري على الجميع", "أن العدل للفقراء فقط", "أن الملك لا يخطئ", "أن القاضي يخاف"]}, {"u": "a1", "l": "a1.1", "a": 3, "h": "ما المرجع الذي جعله الملك عبدالعزيز أساس القضاء والتقاضي في المملكة؟", "v": "", "o": ["رأي الوزراء", "الأعراف القديمة", "العادات", "الشريعة الإسلامية"]}, {"u": "a1", "l": "a1.1", "a": 1, "h": "أي كلمة تعني: مراجعة النفس والتقصير؟", "v": "", "o": ["العقاب", "المحاسبة", "الشكوى", "الرعية"]}, {"u": "a1", "l": "a1.2", "a": 2, "h": "أي كلمة تعني: تتبع أسرار الناس ومعايبهم؟", "v": "", "o": ["يسخر", "الغيبة", "التجسس", "يلمز"]}, {"u": "a1", "l": "a1.2", "a": 0, "h": "ما عدد آيات سورة الحجرات؟", "v": "", "o": ["١٨", "٣٠", "٢٤", "١٠"]}, {"u": "a1", "l": "a1.2", "a": 3, "h": "ما معنى «لا يسخر قوم من قوم»؟", "v": "", "o": ["لا يتعلمون", "لا يأكلون", "لا يسافرون", "لا يستهزئ بعضهم ببعض"]}, {"u": "a1", "l": "a1.2", "a": 1, "h": "ما الأثر الذي يتحقق للمجتمع عند التزام هذه الآداب؟", "v": "", "o": ["التفرق", "المحبة والتعاون والأخوة", "العداوة", "الخصام"]}, {"u": "a1", "l": "a1.2", "a": 2, "h": "ما معنى «لا تجسسوا»؟", "v": "", "o": ["لا تأكلوا", "لا تسافروا", "لا تتبعوا أسرار الناس ومعايبهم", "لا تناموا"]}, {"u": "a1", "l": "a1.2", "a": 3, "h": "بمَ شبّه الله الذي يغتاب أخاه؟", "v": "", "o": ["بمن يكذب", "بمن يسرق", "بمن يهرب", "بمن يأكل لحم أخيه ميتاً"]}, {"u": "a1", "l": "a1.2", "a": 0, "h": "أي كلمة تعني: الشك في الآخرين؟", "v": "", "o": ["الظن", "الغيبة", "التنابز بالألقاب", "يسخر"]}, {"u": "a1", "l": "a1.2", "a": 1, "h": "أي كلمة تعني: أن يخاطب بعضنا بعضاً بما يكره من الأسماء؟", "v": "", "o": ["الغيبة", "التنابز بالألقاب", "التجسس", "يلمز"]}, {"u": "a1", "l": "a1.3", "a": 2, "h": "أي كلمة تعني: ما يجب أن يفعله الإنسان؟", "v": "", "o": ["الفضيلة", "العقاب", "الواجب", "الضمير"]}, {"u": "a1", "l": "a1.3", "a": 2, "h": "متى يسمى الإنسان كريماً؟", "v": "", "o": ["عندما يطلب الشكر", "عندما يعطي كثيراً", "عندما تتساوى عنده صدقة السر والعلانية", "عندما يخبر الناس"]}, {"u": "a1", "l": "a1.3", "a": 0, "h": "الخلق هو:", "v": "", "o": ["شعور الإنسان أنه مسؤول أمام نفسه", "الخوف من العقاب", "الحصول على مكافأة", "تقليد الآخرين"]}, {"u": "a1", "l": "a1.3", "a": 1, "h": "ما الذي ينفع الإنسان في الابتعاد عن الشر؟", "v": "", "o": ["رأي الناس", "أن يكون ضميره هاديه", "المال", "خوفه من العقاب فقط"]}, {"u": "a1", "l": "a1.3", "a": 3, "h": "أي كلمة تعني: أداء الواجب لذاته بصرف النظر عن النتائج؟", "v": "", "o": ["الضمير", "الرذيلة", "الواجب", "الخلق"]}, {"u": "a1", "l": "a1.4", "a": 2, "h": "ما الذي تعوضه شربة الماء؟", "v": "", "o": ["الدهون", "العظام", "ما يفقده الجسم بالعرق", "الشعر"]}, {"u": "a1", "l": "a1.4", "a": 1, "h": "ما أهمية الألبان؟", "v": "", "o": ["تفتح الشهية", "مصدر للكالسيوم يقوي العظام والأسنان", "تنظف الفم", "تعطي لوناً"]}, {"u": "a1", "l": "a1.4", "a": 3, "h": "ما الفرق بين الجسم والآلة عند الإصابة؟", "v": "", "o": ["الجسم لا يتغير", "لا فرق", "الآلة تصلح نفسها", "الجسم يصلح نفسه والآلة لا تصلح نفسها"]}, {"u": "a1", "l": "a1.4", "a": 0, "h": "أي كلمة تعني: مواد ضرورية للجسم؟", "v": "", "o": ["الفيتامينات", "الكالسيوم", "الوقود", "الطاقة"]}, {"u": "a1", "l": "a1.4", "a": 2, "h": "ما الذي يعطي الجسم الطاقة اللازمة للحركة؟", "v": "", "o": ["الهواء", "النوم", "الغذاء", "الماء فقط"]}, {"u": "a1", "l": "a1.4", "a": 0, "h": "ما وجه الشبه بين الجسم والآلة؟", "v": "", "o": ["كل منهما يحتاج إلى وقود (غذاء)", "كلاهما يتكلم", "كلاهما يحس", "كلاهما يكبر"]}, {"u": "a1", "l": "a1.4", "a": 3, "h": "أي كلمة تعني: معدن يقوي العظام والأسنان؟", "v": "", "o": ["الغذاء", "الطاقة", "الفيتامينات", "الكالسيوم"]}, {"u": "a1", "l": "a1.5", "a": 1, "h": "أي كلمة تعني: الانتباه وعدم النوم؟", "v": "", "o": ["أذكار النوم", "اليقظة", "الانتباه", "الذاكرة"]}, {"u": "a1", "l": "a1.5", "a": 1, "h": "كيف يشجع إبقاء الأضواء خافتة على النوم؟", "v": "", "o": ["يبرد الغرفة", "يحفز الجسم على إنتاج هرمون الميلاتونين", "يسرع الوقت", "يخيف الطفل"]}, {"u": "a1", "l": "a1.5", "a": 0, "h": "ما الذي لا ننساه قبل النوم؟", "v": "", "o": ["أذكار النوم", "اللعب", "تناول الحلوى", "مشاهدة التلفاز"]}, {"u": "a1", "l": "a1.5", "a": 2, "h": "ما الذي يؤثر فيه النوم الجيد؟", "v": "", "o": ["الصوت فقط", "طول القامة", "اليقظة والانتباه والمزاج والذاكرة", "لون العينين"]}, {"u": "a1", "l": "a1.5", "a": 3, "h": "كم ساعة يُنصح بتجنب الأجهزة قبل النوم؟", "v": "", "o": ["عشر دقائق", "لا يُنصح", "دقيقة", "ساعة على الأقل"]}, {"u": "a1", "l": "a1.5", "a": 3, "h": "ما الذي ينتج عن نقص النوم عند الأطفال؟", "v": "", "o": ["قوة الذاكرة", "حسن المزاج", "زيادة الطول", "ضعف الانتباه والتعلم"]}, {"u": "a1", "l": "a1.5", "a": 1, "h": "أي كلمة تعني: الحالة النفسية؟", "v": "", "o": ["الانتباه", "المزاج", "الذاكرة", "أذكار النوم"]}, {"u": "a1", "l": "a1.6", "a": 0, "h": "من أهمية التحصينات:", "v": "", "o": ["حماية الأفراد والمجتمعات وخفض الوفيات", "رفع التكاليف", "زيادة الأمراض", "تقليل النوم"]}, {"u": "a1", "l": "a1.6", "a": 2, "h": "لماذا التحصينات وسيلة آمنة؟", "v": "", "o": ["لأنها رخيصة", "لأنها حلوة", "لخضوعها لاختبارات السلامة قبل ترخيصها", "لأنها قديمة"]}, {"u": "a1", "l": "a1.6", "a": 3, "h": "ماذا ينتج الجسم بعد التطعيم؟", "v": "", "o": ["دهوناً", "عرقاً", "حرارة", "أجساماً مضادة"]}, {"u": "a1", "l": "a1.6", "a": 2, "h": "مم يتكون اللقاح؟", "v": "", "o": ["فيتامينات", "سكر", "بكتيريا أو فيروسات ميتة أو ضعيفة", "ماء فقط"]}, {"u": "a1", "l": "a1.6", "a": 1, "h": "أي كلمة تعني: اللقاحات التي تحمي من الأمراض؟", "v": "", "o": ["العدوى", "التحصينات", "الجراثيم", "المناعة"]}, {"u": "a1", "l": "a1.6", "a": 0, "h": "ما التحصينات؟", "v": "", "o": ["حجر الأساس للصحة العامة", "نوع من الغذاء", "لعبة", "رياضة"]}, {"u": "a1", "l": "a1.6", "a": 2, "h": "أي كلمة تعني: انتقال المرض؟", "v": "", "o": ["الجراثيم", "التحصينات", "العدوى", "اللقاح"]}, {"u": "a1", "l": "a1.7", "a": 1, "h": "أي كلمة تعني: الانفراد بالشيء دون غيره؟", "v": "", "o": ["طماعان", "الاستئثار", "التفاحة", "يفصل"]}, {"u": "a1", "l": "a1.7", "a": 3, "h": "بمَ كان الفلاح يظن؟", "v": "", "o": ["أنهما غريبان", "أنهما يريدانها لوالدهما", "أنهما يكرهانها", "أنهما صديقان سيتقاسمان التفاحة"]}, {"u": "a1", "l": "a1.7", "a": 0, "h": "ما سبب النزاع؟", "v": "", "o": ["كل منهما أراد الاستئثار بالتفاحة", "قلة الوقت", "عدم وجودها", "ضياع التفاحة"]}, {"u": "a1", "l": "a1.7", "a": 1, "h": "من الذي قدّم التفاحة للولدين؟", "v": "", "o": ["جار", "فلاح كريم", "معلم", "تاجر"]}, {"u": "a1", "l": "a1.7", "a": 0, "h": "ماذا يستفاد من الحديث الشريف في القصة؟", "v": "", "o": ["أن نحب لغيرنا ما نحب لأنفسنا", "أن نأخذ كل شيء", "أن ننتصر دائماً", "أن نخفي الأمر"]}, {"u": "a1", "l": "a1.7", "a": 2, "h": "ماذا فعل الرجل عندما سمع القصة؟", "v": "", "o": ["أخذ التفاحة", "عاقبهما", "ضحك وقال: هذا جزاء الطمع", "غضب منهما"]}, {"u": "a1", "l": "a1.7", "a": 3, "h": "أي كلمة تعني: فاكهة مستديرة؟", "v": "", "o": ["النزاع", "الاستئثار", "طماعان", "التفاحة"]}, {"u": "a1", "l": "a1.8", "a": 2, "h": "أين وجد الولد السلحفاة؟", "v": "", "o": ["في السوق", "في المدرسة", "في الحديقة", "في البحر"]}, {"u": "a1", "l": "a1.8", "a": 0, "h": "ماذا أراد الولد أن يفعل بالعصا؟", "v": "", "o": ["أن يفتح درعها بالقوة", "أن يلعب بها", "أن يخيفها", "أن يضربها"]}, {"u": "a1", "l": "a1.8", "a": 1, "h": "بمَ شبّه الأب الناس؟", "v": "", "o": ["بالأسد", "بالسلحفاة", "بالطير", "بالجمل"]}, {"u": "a1", "l": "a1.8", "a": 3, "h": "كيف خرجت السلحفاة من درعها؟", "v": "", "o": ["بالصراخ", "بالمكافأة", "بالقوة", "بعدما دفئت قرب المدفأة"]}, {"u": "a1", "l": "a1.8", "a": 0, "h": "أي كلمة تعني: إجبار؟", "v": "", "o": ["إرغام", "عطفك", "القوة", "الدرع"]}, {"u": "a1", "l": "a1.8", "a": 3, "h": "لماذا أدخلت السلحفاة رأسها وأطرافها؟", "v": "", "o": ["لعباً", "نعاساً", "جوعاً", "خوفاً"]}, {"u": "a1", "l": "a1.8", "a": 2, "h": "أي كلمة تعني: لطفك وحنانك؟", "v": "", "o": ["تزحف", "القوة", "عطفك", "إرغام"]}, {"u": "a1", "l": "a1.8", "a": 1, "h": "أي كلمة تعني: غلاف قاسٍ يحمي السلحفاة؟", "v": "", "o": ["القوة", "الدرع", "عطفك", "حسن التعامل"]}, {"u": "a1", "l": "a1.9", "a": 2, "h": "مفرد «صابرون»:", "v": "", "o": ["متسابق", "مغتاب", "صابر", "ساخر"]}, {"u": "a1", "l": "a1.9", "a": 0, "h": "جمع «تائب» جمع مذكر سالماً (بالواو والنون):", "v": "", "o": ["تائبون", "صابرون", "صادقون", "متسابقون"]}, {"u": "a1", "l": "a1.9", "a": 1, "h": "مفرد «متسابقون»:", "v": "", "o": ["مغتاب", "متسابق", "ساخر", "صادق"]}, {"u": "a1", "l": "a1.9", "a": 3, "h": "جمع «ساخر» جمع مذكر سالماً (بالواو والنون):", "v": "", "o": ["تائبون", "متسابقون", "صادقون", "ساخرون"]}, {"u": "a1", "l": "a1.9", "a": 1, "h": "جمع «صادق» جمع مذكر سالماً (بالواو والنون):", "v": "", "o": ["مغتابون", "صادقون", "متجسسون", "تائبون"]}, {"u": "a1", "l": "a1.9", "a": 3, "h": "مفرد «متجسسون»:", "v": "", "o": ["صابر", "متسابق", "مغتاب", "متجسس"]}, {"u": "a1", "l": "a1.15", "a": 0, "h": "أي كلمة تعني: حجم الحروف متقارب؟", "v": "", "o": ["تساوي الأحجام", "الحركات", "خط النسخ", "تركيب الحروف"]}, {"u": "a1", "l": "a1.15", "a": 2, "h": "ما معنى تساوي أحجام الحروف؟", "v": "", "o": ["حروفه صغيرة جداً", "حروفه كبيرة جداً", "حروفه متقاربة في الحجم", "تتغير كل مرة"]}, {"u": "a1", "l": "a1.15", "a": 1, "h": "من مميزات خط النسخ:", "v": "", "o": ["صعوبة القراءة", "جمال التركيب وسهولة القراءة", "تداخل الحروف", "حروف متفاوتة جداً"]}, {"u": "a1", "l": "a1.15", "a": 3, "h": "أي كلمة تعني: الاعتناء بشكل الحروف؟", "v": "", "o": ["خط النسخ", "الحركات", "سهولة القراءة", "الرسم الكتابي"]}]}, "g1": {"name": "الصف الأول المتوسط", "code": "L1", "qs": [{"u": "a1", "l": "a1.1", "a": 2, "h": "أي كلمة تعني: أخذ بقوة وشدة؟", "v": "", "o": ["ولّى", "ورد الماء", "بطش", "الترتيل"]}, {"u": "a1", "l": "a1.1", "a": 1, "h": "قراءة القرآن بتمهل وتحسين الصوت تسمى:", "v": "", "o": ["الاستعاذة", "الترتيل", "التدبر", "الاستماع"]}, {"u": "a1", "l": "a1.1", "a": 3, "h": "معنى «ولّى» في الآية:", "v": "", "o": ["جلس", "بكى", "سأل", "ذهب"]}, {"u": "a1", "l": "a1.2", "a": 0, "h": "الصدقة من النفس مثل:", "v": "", "o": ["الابتسامة والكلمة الطيبة", "السفر", "جمع المال", "شراء بيت"]}, {"u": "a1", "l": "a1.2", "a": 0, "h": "الأسلوب في «ارجعي يا بنتي هاتي طبقاً»:", "v": "", "o": ["أمر", "نهي", "استفهام", "نداء"]}, {"u": "a1", "l": "a1.2", "a": 1, "h": "أي كلمة تعني: طلب فعل على وجه الاستعلاء؟", "v": "", "o": ["الصدقة", "أسلوب الأمر", "الشخصية المختفية", "شعبي"]}, {"u": "a1", "l": "a1.3", "a": 2, "h": "الصاحب الحق يتصف بـ:", "v": "", "o": ["الشهرة", "كثرة الكلام", "محمود الأخلاق مؤثر للخير", "الغنى"]}, {"u": "a1", "l": "a1.3", "a": 3, "h": "مودة الشرير:", "v": "", "o": ["تزيد الرزق", "تكسب الحكمة", "تقوي الدين", "تجلب عداوة"]}, {"u": "a1", "l": "a1.3", "a": 3, "h": "«التصنع» هو:", "v": "", "o": ["الصدق", "الإخلاص", "الأمانة", "إظهار ما يخالف الحقيقة"]}, {"u": "a1", "l": "a1.4", "a": 2, "h": "أي كلمة تعني: عهد وأمان؟", "v": "", "o": ["العفو", "الرياء", "ذمة", "الضِغن"]}, {"u": "a1", "l": "a1.4", "a": 1, "h": "لقب أحمد شوقي:", "v": "", "o": ["أبو الطيب", "أمير الشعراء", "شاعر النيل", "فارس الشعر"]}, {"u": "a1", "l": "a1.4", "a": 0, "h": "من أغراض التكرار:", "v": "", "o": ["التوكيد وتقوية المعنى", "النسيان", "المبالغة في السرعة", "التعب"]}, {"u": "a1", "l": "a1.5", "a": 3, "h": "أي كلمة تعني: دارت في العين وكادت تسيل؟", "v": "", "o": ["أقسمت", "متجعد", "الصعداء", "ترقرقت"]}, {"u": "a1", "l": "a1.5", "a": 2, "h": "أي كلمة تعني: أتباطأ وأتردد؟", "v": "", "o": ["ترقرقت", "أقسمت", "أتلكأ", "متجعد"]}, {"u": "a1", "l": "a1.6", "a": 1, "h": "مؤنث كلمة «رجل»:", "v": "", "o": ["قلمة", "امرأة", "بيتة", "أسدة"]}, {"u": "a1", "l": "a1.6", "a": 0, "h": "مؤنث كلمة «معلم»:", "v": "", "o": ["معلمة", "كتابة", "بيتة", "رجلة"]}, {"u": "a1", "l": "a1.7", "a": 2, "h": "«أحمد» اسم:", "v": "", "o": ["فعل", "نكرة مجازية", "معرفة (علم)", "نكرة"]}, {"u": "a1", "l": "a1.7", "a": 3, "h": "معرفة كلمة «بيت» بإضافة أداة التعريف:", "v": "", "o": ["أل بيتـة", "لابيت", "بيتال", "البيت"]}, {"u": "a1", "l": "a1.8", "a": 0, "h": "في أي جملة المبتدأ «الأخ»؟", "v": "", "o": ["الأخ سند", "المسجد قريب", "الطالب مجتهد", "العلم نور"]}, {"u": "a1", "l": "a1.8", "a": 1, "h": "الخبر في «الجندي شجاع»:", "v": "", "o": ["لا يوجد", "شجاع", "الجندي", "الجملة فعلية"]}, {"u": "a1", "l": "a1.9", "a": 1, "h": "فعل الأمر من الفعل الماضي «فتح»:", "v": "", "o": ["يفتح", "افتح", "سوف فتح", "فتحون"]}, {"u": "a1", "l": "a1.9", "a": 3, "h": "الأسلوب في «ما أجمل الصدق!»:", "v": "", "o": ["استفهام", "أمر", "نهي", "تعجب"]}, {"u": "a1", "l": "a1.10", "a": 0, "h": "أي الكلمات التالية ليست من همزة قطع؟", "v": "", "o": ["استغفر", "أحمد", "أرض", "إسلام"]}, {"u": "a1", "l": "a1.10", "a": 2, "h": "«انتصر»: سبب كون الهمزة وصلاً:", "v": "", "o": ["اسم علم", "ضمير", "فعل خماسي أو سداسي", "حرف"]}, {"u": "a1", "l": "a1.11", "a": 0, "h": "«خط الرقعة» يتميز بأنه:", "v": "", "o": ["سريع الكتابة للاستعمال اليومي", "واضح في المصاحف والكتب", "هندسي قديم", "مزخرف يتداخل"]}, {"u": "a1", "l": "a1.11", "a": 2, "h": "أي الخطوط رشيق مائل؟", "v": "", "o": ["الخط الكوفي", "خط الديواني", "الخط الفارسي", "خط الرقعة"]}, {"u": "a2", "l": "a2.1", "a": 1, "h": "معنى «جوامع الكلم»:", "v": "", "o": ["النقاش", "كلام قليل اللفظ كثير المعنى", "الصمت", "الكلام الكثير"]}, {"u": "a2", "l": "a2.1", "a": 3, "h": "عاش النبي ﷺ:", "v": "", "o": ["٧٠ سنة", "٤٠ سنة", "٥٠ سنة", "٦٣ سنة"]}, {"u": "a2", "l": "a2.1", "a": 3, "h": "مدة دعوته ﷺ:", "v": "", "o": ["١٠ سنوات", "٤٠ سنة", "٣٠ سنة", "٢٣ سنة"]}, {"u": "a2", "l": "a2.2", "a": 1, "h": "من آداب الاستماع:", "v": "", "o": ["المقاطعة", "الإنصات وعدم المقاطعة", "التحدث مع الجار", "الانشغال بالهاتف"]}, {"u": "a2", "l": "a2.2", "a": 2, "h": "أي كلمة تعني: ما يُستعان به لبلوغ هدف؟", "v": "", "o": ["الشخصية المختفية", "الإنصات", "وسيلة", "الشخصية الرئيسة"]}, {"u": "a2", "l": "a2.2", "a": 0, "h": "من وسائل نقل المعلومات:", "v": "", "o": ["الإنترنت", "الساعة", "الدفتر الفارغ", "الحجارة"]}, {"u": "a2", "l": "a2.3", "a": 1, "h": "ماذا فعل البتاني عندما لم يجد جواباً؟", "v": "", "o": ["نام", "رفض أن يستسلم وسأل أكثر", "بكى", "ترك السؤال"]}, {"u": "a2", "l": "a2.3", "a": 3, "h": "اسم الصبي في القصة:", "v": "", "o": ["ابن الهيثم", "سند بن علي", "الخوارزمي", "محمد البتاني"]}, {"u": "a2", "l": "a2.3", "a": 2, "h": "اقترح البتاني بناء:", "v": "", "o": ["جسر", "سوق", "مرصد", "مدرسة"]}, {"u": "a2", "l": "a2.4", "a": 0, "h": "أي كلمة تعني: تصوير الأشياء كما يراها الشاعر؟", "v": "", "o": ["الوصف", "مسافر", "الفخر", "علّامة"]}, {"u": "a2", "l": "a2.4", "a": 1, "h": "نوع الشعر الذي يعتد فيه الشاعر بصفاته:", "v": "", "o": ["الغزل", "الفخر", "الوصف", "الرثاء"]}, {"u": "a2", "l": "a2.4", "a": 3, "h": "سنة وفاة الشيخ ابن باز:", "v": "", "o": ["١٣٦١هـ", "١٤٠٠هـ", "١٤٤٤هـ", "١٤٢٠هـ"]}, {"u": "a2", "l": "a2.5", "a": 0, "h": "أي كلمة تعني: عقوبة شديدة؟", "v": "", "o": ["نكال", "سادات", "احتسب", "السابقات إلى الإسلام"]}, {"u": "a2", "l": "a2.5", "a": 2, "h": "معنى «احتسب»:", "v": "", "o": ["غضب", "يئس", "طلب الأجر من الله", "نسي"]}, {"u": "a2", "l": "a2.5", "a": 2, "h": "الاسم الأصلي لأم سلمة:", "v": "", "o": ["خديجة", "حفصة", "هند", "عائشة"]}, {"u": "a2", "l": "a2.6", "a": 1, "h": "أي الكلمات التالية ليست من مفرد؟", "v": "", "o": ["معلم", "مدرستان", "نجم", "كتاب"]}, {"u": "a2", "l": "a2.6", "a": 3, "h": "مثنى «نجم» (رفعاً):", "v": "", "o": ["نجمات", "نجمين", "نجمون", "نجمان"]}, {"u": "a2", "l": "a2.6", "a": 0, "h": "أي الكلمات التالية ليست من مثنى؟", "v": "", "o": ["قمر", "بابين", "كتابان", "قلمين"]}, {"u": "a2", "l": "a2.7", "a": 0, "h": "اسم الفعل الناسخ في «كان الطفل سعيداً»:", "v": "", "o": ["الطفل", "الخبر", "أصبح", "كان"]}, {"u": "a2", "l": "a2.7", "a": 3, "h": "اسم الفعل الناسخ في «ظل العلم نافعاً»:", "v": "", "o": ["كان", "أصبح", "الخبر", "العلم"]}, {"u": "a2", "l": "a2.8", "a": 1, "h": "للسؤال عن غير العاقل نستعمل:", "v": "", "o": ["هل", "ما", "كيف", "كم"]}, {"u": "a2", "l": "a2.8", "a": 2, "h": "للسؤال عن السبب نستعمل:", "v": "", "o": ["كيف", "أين", "لماذا", "كم"]}, {"u": "a2", "l": "a2.9", "a": 1, "h": "الهمزة المكسورة تُكتب:", "v": "", "o": ["على الواو", "تحت الألف", "على السطر", "فوق الألف"]}, {"u": "a2", "l": "a2.9", "a": 2, "h": "أي الكلمات التالية همزتها قطع؟", "v": "", "o": ["استمع", "اكتب", "أنا", "الكتاب"]}, {"u": "a2", "l": "a2.10", "a": 0, "h": "المهارة «الحجة» تعني:", "v": "", "o": ["أعزز رأيي بدليل", "ألتزم الأدب في اللفظ", "أسأل لأتأكد من فهمي", "أستمع حتى ينهي محدثي كلامه"]}, {"u": "a2", "l": "a2.10", "a": 3, "h": "المهارة «الهدوء» تعني:", "v": "", "o": ["ألتزم الأدب في اللفظ", "أستمع حتى ينهي محدثي كلامه", "لا أقاطع وأنتظر دوري", "أختم الحوار بنتيجة دون انفعال"]}, {"u": "a3", "l": "a3.1", "a": 0, "h": "«كفلت»:", "v": "", "o": ["ضمنت", "منعت", "أهملت", "ظلمت"]}, {"u": "a3", "l": "a3.1", "a": 1, "h": "أي كلمة تعني: ضمنت؟", "v": "", "o": ["دواعي", "كفلت", "السلف الصالح", "منهاج"]}, {"u": "a3", "l": "a3.1", "a": 3, "h": "تبدأ الخطبة بـ:", "v": "", "o": ["السؤال", "القصة", "الشعر", "الحمد لله والصلاة على النبي ﷺ"]}, {"u": "a3", "l": "a3.2", "a": 2, "h": "أي كلمة تعني: منطقة في جنوب غرب المملكة؟", "v": "", "o": ["البحر الأحمر", "أرخبيل", "جازان", "الشعاب المرجانية"]}, {"u": "a3", "l": "a3.2", "a": 1, "h": "أرخبيل تعني:", "v": "", "o": ["قارة", "مجموعة جزر", "نهر", "جزيرة واحدة"]}, {"u": "a3", "l": "a3.2", "a": 2, "h": "الجزيرة هي:", "v": "", "o": ["أرض بلا ماء", "جبل عال", "أرض تحيط بها المياه من جميع الجهات", "أرض تحيط بها المياه من جهة واحدة"]}, {"u": "a3", "l": "a3.3", "a": 3, "h": "رؤية ٢٠٣٠:", "v": "", "o": ["اتفاقية قديمة", "كتاب", "سوق", "خطة وطنية طموحة"]}, {"u": "a3", "l": "a3.3", "a": 0, "h": "اكتشاف النفط في أي دولة شجع على البحث؟", "v": "", "o": ["البحرين", "مصر", "العراق", "اليمن"]}, {"u": "a3", "l": "a3.3", "a": 1, "h": "أي كلمة تعني: جمع أجزاء البلاد تحت راية واحدة؟", "v": "", "o": ["امتياز", "توحيد المملكة", "الثروات المعدنية", "النفط"]}, {"u": "a3", "l": "a3.4", "a": 0, "h": "من صور حب الوطن:", "v": "", "o": ["العمل والإخلاص", "التفرق", "الإهمال", "التخريب"]}, {"u": "a3", "l": "a3.4", "a": 3, "h": "أي كلمة تعني: أن يبذل نفسه حمايةً له؟", "v": "", "o": ["الوطن", "الأمان", "الولاء", "الفداء"]}, {"u": "a3", "l": "a3.4", "a": 2, "h": "معنى «الولاء»:", "v": "", "o": ["الكسل", "الغضب", "الإخلاص والوفاء", "الخوف"]}, {"u": "a3", "l": "a3.5", "a": 0, "h": "أي كلمة تعني: عاصمة الدولة السعودية الأولى؟", "v": "", "o": ["الدرعية", "الطين", "وادي حنيفة", "الطريف"]}, {"u": "a3", "l": "a3.5", "a": 2, "h": "الدرعية كانت عاصمة:", "v": "", "o": ["الدولة الأموية", "الدولة العباسية", "الدولة السعودية الأولى", "الدولة الأيوبية"]}, {"u": "a3", "l": "a3.5", "a": 1, "h": "الإمام الذي أسس الدولة السعودية الأولى:", "v": "", "o": ["فيصل بن تركي", "محمد بن سعود", "فهد بن عبدالعزيز", "خالد بن الوليد"]}, {"u": "a3", "l": "a3.6", "a": 3, "h": "جمع «مدرسة»:", "v": "", "o": ["بابون", "قلمون", "معلمان", "مدارس"]}, {"u": "a3", "l": "a3.6", "a": 2, "h": "جمع «طالبة»:", "v": "", "o": ["قلمون", "معلمان", "طالبات", "بابون"]}, {"u": "a3", "l": "a3.6", "a": 3, "h": "جمع «معلم»:", "v": "", "o": ["بيتات", "كتابات", "رجلات", "معلمون"]}, {"u": "a3", "l": "a3.7", "a": 0, "h": "أي حرف معناه «التمني»؟", "v": "", "o": ["ليت", "لعلّ", "إنّ وأنّ", "لكنّ"]}, {"u": "a3", "l": "a3.7", "a": 1, "h": "أي حرف معناه «الترجي»؟", "v": "", "o": ["إنّ وأنّ", "لعلّ", "ليت", "كأنّ"]}, {"u": "a3", "l": "a3.8", "a": 3, "h": "أداة النداء «أيا» تُستعمل لنداء:", "v": "", "o": ["السؤال", "القريب", "القريب والبعيد", "البعيد"]}, {"u": "a3", "l": "a3.8", "a": 0, "h": "المنادى في «يا وطني»:", "v": "", "o": ["وطني", "أستاذ", "طالب العلم", "محمد"]}, {"u": "a3", "l": "a3.9", "a": 1, "h": "أي الكلمات التالية ليست من تاء مفتوحة؟", "v": "", "o": ["سمعت", "رحمة", "بيت", "ذهبت"]}, {"u": "a3", "l": "a3.9", "a": 2, "h": "أي الكلمات التالية ليست من تاء مربوطة؟", "v": "", "o": ["مملكة", "رحمة", "ذهبت", "سيارة"]}, {"u": "a3", "l": "a3.11", "a": 0, "h": "«افتتاح الخطبة» تعني:", "v": "", "o": ["الحمد والصلاة والتحية", "أسئلة لمعرفة آراء الناس", "إجابته محددة بخيارات", "الموضوع والأفكار والأدلة"]}, {"u": "a3", "l": "a3.11", "a": 2, "h": "«الاستمارة التعريفية» تعني:", "v": "", "o": ["الموضوع والأفكار والأدلة", "الخلاصة والدعاء", "بيانات الاسم والعمر والمدرسة", "الحمد والصلاة والتحية"]}]}};
+document.title='الاختبار الشامل — الفصل الدراسي الأول — '+SB.ar;document.getElementById('xtl').textContent='📝 الاختبار الشامل — '+SB.ar+' — الفصل الدراسي الأول';
+const ST=Object.keys(STAGES);let CUR=localStorage.getItem(SB.pfx+'xm_stage')||ST[0];if(!STAGES[CUR])CUR=ST[0];
+const HK='xm_hdr_v1';let HD={};try{HD=JSON.parse(localStorage.getItem(HK)||'{}')}catch(e){}
+const AD='٠١٢٣٤٥٦٧٨٩',ad=n=>String(n).replace(/[0-9]/g,d=>AD[d]),LET=['أ','ب','ج','د'];
+function ed(k,def,gl){const kk=gl?k:SB.pfx+CUR+':'+k;const v=HD[kk]!=null?HD[kk]:def;return `<span contenteditable data-k="${kk}" spellcheck="false">${v}</span>`}
+function head(st,full,pg){
+  if(!full)return `<div class="xs"><span>${ed('title2','اختبار الفصل الدراسي الأول (الشامل) — '+SB.ar)}</span><span>${st.name} — الصفحة ${ad(pg)} من ٤</span></div>`;
+  return `<div class="xh"><div class="r1"><div>المملكة العربية السعودية<br>وزارة التعليم<br>إدارة التعليم: ${ed('edu','..................',1)}<br>المدرسة: ${ed('school','..................',1)}</div>
+  <div class="logo">${ed('logo','الشعار',1)}</div>
+  <div>المادة: ${SB.ar}<br>الصف: ${ed('grade',st.name.replace(/^الصف /,''))}<br>الزمن: ${ed('time','ساعة ونصف',1)}<br>التاريخ: ${ed('date','..../..../....',1)}</div></div>
+  <h1>${ed('title','اختبار الفصل الدراسي الأول (الشامل) — '+SB.ar,0)}</h1>
+  <div class="r3"><div class="nm">اسم الطالب: <span contenteditable data-k="__name" spellcheck="false">&nbsp;</span></div><div>الفصل: <span contenteditable spellcheck="false" style="min-width:16mm">&nbsp;</span></div><div>الدرجة: <span style="display:inline-block;border:1px solid #000;border-radius:2mm;padding:0 3mm;min-width:20mm;text-align:center">&nbsp;</span> / ${ad(st.qs.length)}</div></div></div>
+  <div class="xins">${ed('ins','لكل سؤال إجابة واحدة صحيحة. ظلّل الدائرة المناسبة في «ورقة التظليل» بالكامل بقلم داكن.',1)}</div>`}
+function qHTML(q,i){const L=q.o.map(x=>x.replace(/<[^>]+>/g,'').length),mx=Math.max(...L),cls=/<svg|<img|class="(vis|blk|tenf)/.test(q.o.join(''))?'o2':SB.key==='en'?(mx<=(q.o.some(x=>/[A-Za-z]/.test(x.replace(/<[^>]+>/g,'')))?6:8)?'o4':mx<=14?'o2':'o1'):mx<=8?'o4':mx<=26?'o2':'o1';
+  return `<div class="xq"><div class="n">${ad(i+1)}</div><div class="b"><div class="qt">${q.v||''}${q.h}</div><div class="xo ${cls}">${q.o.map((x,j)=>`<span><i>${LET[j]})</i><span>${x}</span></span>`).join('')}</div></div></div>`}
+function buildQ(st,scale){
+  document.documentElement.style.setProperty('--s',scale);const pages=[];
+  for(let p=0;p<4;p++){const d=document.createElement('div');d.className='xp';d.innerHTML=`<div class="x-in">${head(st,p===0,p+1)}<div class="xc"><div class="xcol"></div><div class="xcol"></div></div></div><div class="xnote">${st.name} — اختبار ${SB.ar} الشامل ف١ — ${ad(st.qs.length)} سؤالاً</div>`;pages.push(d)}
+  const host=document.getElementById('xpages');pages.forEach(p=>host.appendChild(p));
+  const cols=[...host.querySelectorAll('.xp .xcol')];let ci=0,ok=true;
+  for(let i=0;i<st.qs.length;i++){const t=document.createElement('div');t.innerHTML=qHTML(st.qs[i],i);const el=t.firstChild;cols[ci].appendChild(el);
+    if(cols[ci].scrollHeight>cols[ci].clientHeight+1){cols[ci].removeChild(el);ci++;if(ci>=cols.length){ok=false;break}cols[ci].appendChild(el);if(cols[ci].scrollHeight>cols[ci].clientHeight+1){ok=false;break}}}
+  if(ok){let used=0,cap=0;cols.forEach((c,k)=>{if(k<ci)c.classList.add('sp');cap+=c.clientHeight;used+=[...c.children].reduce((a,e)=>a+e.offsetHeight,0)});window.__fill=used/cap}
+  return{ok,pages}}
+function buildSheet(st){const d=document.createElement('div');d.className='xp xsh';
+  d.innerHTML=OMR.sheetSVG(st.qs.length,st.code,i=>ad(i))+
+  `<div class="tx" style="right:0;left:0;top:13mm;text-align:center;font-size:13pt">${ed('stitle','نموذج الإجابة — اختبار '+SB.ar+' للفصل الدراسي الأول',0)}</div>
+   <div class="tx" style="right:0;left:0;top:21mm;text-align:center;font-size:10.5pt">${ed('sgrade',st.name,0)} — ${ad(st.qs.length)} سؤالاً</div>
+   <div class="tx" style="right:18mm;left:18mm;top:56mm;font-size:10pt;display:flex;gap:6mm;align-items:baseline"><span>اسم الطالب: <span contenteditable style="min-width:80mm;border-bottom:1px solid #000">&nbsp;</span></span><span>الفصل: <span contenteditable style="min-width:20mm;border-bottom:1px solid #000">&nbsp;</span></span></div>
+   <div class="tx" style="right:18mm;left:18mm;top:64mm;font-size:8.2pt;font-weight:700;text-align:center">ظلّل الدائرة كاملةً بقلم حبر داكن أو رصاص HB • دائرة واحدة فقط لكل سؤال • لا تُغطِّ المربعات السوداء ولا الباركود • لا تطوِ الورقة</div>`;
+  return d}
+function buildKey(st){const d=document.createElement('div');d.className='xp xkey';let rows='';const n=st.qs.length,per=Math.ceil(n/3);
+  let t='';for(let r=0;r<per;r++){t+='<tr>';for(let c=0;c<3;c++){const i=c*per+r;t+=i<n?`<td>${ad(i+1)}</td><td><b>${LET[st.qs[i].a]}</b></td>`:'<td></td><td></td>'}t+='</tr>'}
+  d.innerHTML=`<div class="x-in"><div class="xs"><span>مفتاح الإجابة — للمعلم</span><span>${st.name}</span></div><table><tr>${'<th>السؤال</th><th>الإجابة</th>'.repeat(3)}</tr>${t}</table></div>`;return d}
+function render(){
+  localStorage.setItem(SB.pfx+'xm_stage',CUR);const st=STAGES[CUR];document.getElementById('xpages').innerHTML='';
+  document.querySelectorAll('#xtabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===CUR));
+  const host=document.getElementById('xpages');
+  if(cQ.checked){let sc=1,r;for(;sc>=.7;sc-=.03){host.innerHTML='';r=buildQ(st,sc);if(r.ok)break}window.__scale=sc;window.__ok=r.ok}
+  if(cS.checked)host.appendChild(buildSheet(st));
+  if(cK.checked)host.appendChild(buildKey(st));
+  host.querySelectorAll('[contenteditable]').forEach(e=>{e.addEventListener('input',()=>{const k=e.dataset.k;if(!k||k==='__name')return;HD[k]=e.innerHTML;localStorage.setItem(HK,JSON.stringify(HD));
+     host.querySelectorAll('[data-k="'+k+'"]').forEach(o=>{if(o!==e)o.innerHTML=e.innerHTML})})})}
+const tabs=document.getElementById('xtabs');ST.forEach(k=>{const b=document.createElement('button');b.dataset.s=k;b.textContent=STAGES[k].name;b.onclick=()=>{CUR=k;render()};tabs.appendChild(b)});
+const cQ=document.getElementById('cQ'),cS=document.getElementById('cS'),cK=document.getElementById('cK');[cQ,cS,cK].forEach(c=>c.onchange=render);
+document.getElementById('xprint').onclick=()=>window.print();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(render);
+</script></body></html>

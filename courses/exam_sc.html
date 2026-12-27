@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاختبار الشامل — الفصل الدراسي الأول</title>
+<style>:root{--uc:#2f6df6;--ucd:#1e4bc4;--ucl:#e8efff;--bg:#f3f6fd;--ink:#1e293b;--mut:#64748b;--card:#fff;--ok:#16a34a;--bad:#ef4444;--gold:#f59e0b;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(17px*var(--fs))}
+body{margin:0;font-family:'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);direction:rtl;min-height:100vh;overflow-x:hidden;line-height:1.7}
+body.sm{--bg:#eef3ff;--sub1:#2f6df6;--sub2:#7c3aed}
+body.sa{--bg:#fff6ee;--sub1:#e11d48;--sub2:#f59e0b}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,var(--ucl),transparent 45%),radial-gradient(circle at 90% 90%,color-mix(in srgb,var(--uc) 14%,transparent),transparent 40%)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.m{direction:rtl;unicode-bidi:isolate;font-weight:800;font-family:'Segoe UI',Tahoma,Arial,sans-serif;white-space:nowrap}
+.mm{font-size:1.35em}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 90px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(15,23,42,.08);padding:8px 12px}
+.top .in{max-width:980px;margin:auto;display:flex;align-items:center;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--sub1,#2f6df6),var(--sub2,#7c3aed));display:grid;place-items:center;font-size:26px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.xpbox{flex:1;min-width:0}
+.xpbox b{font-size:.85rem;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.bar{height:11px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--uc),color-mix(in srgb,var(--uc) 50%,#fff));border-radius:99px;transition:width .7s cubic-bezier(.2,.9,.3,1.2)}
+.ib{width:42px;height:42px;border-radius:12px;background:#fff;border:2px solid #e2e8f0;font-size:20px;display:grid;place-items:center;flex:none;transition:.15s}
+.ib:hover{transform:translateY(-2px);border-color:var(--uc)}
+.chip{color:#0f172a;display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:99px;padding:3px 11px;font-weight:800;font-size:.9rem;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+/* cards & buttons */
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);margin:12px 0}
+.btn{background:linear-gradient(180deg,var(--uc),var(--ucd));color:#fff;padding:12px 24px;border-radius:16px;font-weight:800;font-size:1.05rem;box-shadow:0 5px 0 color-mix(in srgb,var(--ucd) 80%,#000);transition:.1s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ucd)}
+.btn.sec{background:#fff;color:var(--ucd);border:2px solid var(--uc);box-shadow:0 4px 0 var(--ucl)}
+.btn.gray{background:#e2e8f0;color:#475569;box-shadow:0 4px 0 #cbd5e1}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.big{font-size:1.25rem;padding:15px 34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}.grow{flex:1}
+h1,h2,h3{margin:.3em 0;line-height:1.35}
+.sub{color:var(--mut);font-size:.92rem}
+/* welcome */
+.hero{text-align:center;padding:26px 10px}
+.hero .big{font-size:4.2rem;animation:bob 2.5s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.avs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.avs button{width:58px;height:58px;font-size:32px;border-radius:50%;background:#fff;border:3px solid #e2e8f0;transition:.15s}
+.avs button.on{border-color:var(--sub1,#2f6df6);transform:scale(1.18);background:#eef2ff;box-shadow:0 4px 14px rgba(47,109,246,.35)}
+input.txt{font:inherit;font-size:1.2rem;padding:12px 16px;border-radius:14px;border:3px solid #cbd5e1;width:min(100%,360px);text-align:center;outline:none}
+input.txt:focus{border-color:var(--sub1,#2f6df6)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.pcard{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.1);cursor:pointer;transition:.2s;border:3px solid transparent}
+.pcard:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--sub1,#2f6df6)}
+.pcard .av{margin:0 auto 6px;width:62px;height:62px;font-size:36px}
+/* home */
+.subjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.sj{border-radius:26px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:pointer;transition:.25s}
+.sj:hover{transform:translateY(-5px) scale(1.01)}
+.sj.m{background:linear-gradient(135deg,#2f6df6,#7c3aed 70%,#06b6d4)}
+.sj.a{background:linear-gradient(135deg,#e11d48,#f59e0b 75%,#16a34a)}
+.sj .ic{position:absolute;left:-12px;bottom:-24px;font-size:7.5rem;opacity:.22;transform:rotate(-12deg)}
+.sj h2{font-size:1.7rem;margin:0}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0);display:grid;place-items:center;flex:none}
+.ring b{width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.18);display:grid;place-items:center;font-size:1.1rem}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mini div{background:rgba(255,255,255,.2);border-radius:14px;padding:6px;text-align:center;font-size:.85rem}
+.mini b{display:block;font-size:1.3rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.stat b{display:block;font-size:1.6rem;color:var(--sub1)}
+.ubar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ubar span{width:110px;font-size:.85rem;font-weight:700;flex:none}
+.ubar .bar{flex:1}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.bdg{text-align:center;font-size:.8rem;font-weight:800;position:relative}
+.bdg svg{width:84px;height:84px;display:block;margin:auto;transition:filter .5s}
+.bdg small{display:block;color:var(--mut);font-weight:600;font-size:.72rem;line-height:1.3}
+.wave{animation:wv 3s linear infinite}
+@keyframes wv{to{transform:translateX(-40px)}}
+/* map */
+.unit{border-radius:24px;margin:16px 0;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.1);background:#fff}
+.unit>header{background:linear-gradient(135deg,var(--uc),var(--ucd));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.unit>header .ic{font-size:2.2rem;background:rgba(255,255,255,.2);width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.unit>header h3{margin:0;font-size:1.15rem}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:14px}
+.les{background:var(--ucl);border-radius:18px;padding:12px;cursor:pointer;transition:.2s;border:3px solid transparent;position:relative;display:flex;flex-direction:column;gap:6px}
+.les:hover{transform:translateY(-4px);border-color:var(--uc)}
+.les .n{font-size:.78rem;color:var(--ucd);font-weight:800}
+.les .t{font-weight:800;line-height:1.35}
+.stars{letter-spacing:2px;font-size:1.05rem;filter:grayscale(1) opacity(.35)}
+.stars.s1{filter:none;background:none}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:7px;border-radius:9px;background:#fff}.dots i.on{background:var(--uc)}
+.examcard{margin:0 14px 14px;border-radius:18px;background:linear-gradient(135deg,#fef3c7,#fde68a);padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:800}
+.examcard.lock{filter:grayscale(1);opacity:.6}
+/* lesson */
+.lhead{background:linear-gradient(135deg,var(--uc),var(--ucd));color:#fff;border-radius:26px;padding:16px 20px;position:relative;overflow:hidden;box-shadow:0 8px 24px color-mix(in srgb,var(--uc) 45%,transparent)}
+.lhead h1{font-size:1.5rem;margin:0}
+.lhead .goal{opacity:.92;font-size:.95rem}
+.lhead .ic{position:absolute;left:10px;top:-4px;font-size:6rem;opacity:.18}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+.tab{flex:1;min-width:92px;background:#fff;border-radius:16px;padding:8px 6px;text-align:center;font-weight:800;font-size:.85rem;border:3px solid transparent;position:relative;transition:.2s}
+.tab .e{display:block;font-size:1.5rem}
+.tab.on{border-color:var(--uc);background:var(--ucl);transform:translateY(-3px)}
+.tab.lock{filter:grayscale(1);opacity:.55}
+.tab.done::after{content:"✓";position:absolute;top:-6px;left:-4px;background:var(--ok);color:#fff;width:22px;height:22px;border-radius:50%;font-size:.8rem;display:grid;place-items:center}
+.tab.pop{animation:pop .7s}
+@keyframes pop{30%{transform:scale(1.25) rotate(-5deg)}60%{transform:scale(.95)}}
+.pane{animation:fadeup .4s}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.ecard{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.08);border-top:8px solid var(--uc);min-height:240px}
+.ecard h2{color:var(--ucd);margin-top:0;display:flex;gap:8px;align-items:center}
+.ecard p,.ecard li{font-size:1.05rem}
+.ecard ul{padding-inline-start:22px}
+.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--gold) 55%,transparent) 0);font-weight:800;padding:0 3px}
+.def{background:var(--ucl);border-right:7px solid var(--uc);padding:10px 14px;border-radius:12px;margin:10px 0}
+.tip{background:#fff7ed;border-right:7px solid var(--gold);padding:10px 14px;border-radius:12px;margin:10px 0}
+.dots2{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots2 i{width:12px;height:12px;border-radius:50%;background:#cbd5e1;transition:.3s}.dots2 i.on{background:var(--uc);transform:scale(1.4)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.vis{width:100%;max-width:640px;display:block;margin:10px auto;height:auto}
+.vis.coord{max-width:400px}
+.tbl{border-collapse:collapse;margin:10px auto;font-weight:700}
+.tbl td,.tbl th{border:2px solid var(--uc);padding:6px 14px;text-align:center;min-width:56px}
+.tbl th{background:var(--uc);color:#fff}
+.tbl tr:nth-child(even) td{background:var(--ucl)}
+.say{position:absolute;top:10px;left:10px}
+.ecard{position:relative}
+.widget{background:var(--ucl);border-radius:18px;padding:12px;margin:10px 0;text-align:center}
+.widget input[type=range]{width:min(100%,380px);accent-color:var(--uc);height:30px}
+.big-eq{font-size:2rem;font-weight:900;direction:rtl;unicode-bidi:isolate;color:var(--ucd);padding:6px;word-break:keep-all}
+.blk{display:inline-block;width:34px;height:34px;border-radius:9px;margin:2px;background:var(--uc);color:#fff;font-weight:900;line-height:34px;text-align:center;box-shadow:0 3px 0 var(--ucd);transition:.4s}
+.blk.x{background:#f59e0b;box-shadow:0 3px 0 #b45309}
+.blk.out{transform:scale(0) rotate(90deg);width:0;margin:0;opacity:0}
+/* questions */
+.qcard{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,.09);position:relative;border-top:8px solid var(--uc)}
+.qcard .qn{position:absolute;top:-14px;right:16px;background:var(--uc);color:#fff;border-radius:99px;padding:1px 14px;font-weight:800;font-size:.9rem}
+.qtext{font-size:1.2rem;font-weight:700;margin:6px 0 12px}
+.claim{background:#fef3c7;border-radius:12px;padding:6px 12px;margin-top:8px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:#f8fafc;border:3px solid #e2e8f0;border-radius:16px;padding:12px 14px;font-weight:700;font-size:1.1rem;text-align:center;transition:.15s;min-height:52px}
+.opt:hover{border-color:var(--uc);background:var(--ucl);transform:translateY(-2px)}
+.opt.ok{background:#dcfce7;border-color:var(--ok);animation:pop .6s}
+.opt.no{background:#fee2e2;border-color:var(--bad);animation:shake .45s}
+.opt.dim{opacity:.5;pointer-events:none}
+@keyframes shake{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;animation:fadeup .3s;font-weight:700}
+.fb.ok{background:#dcfce7;color:#14532d}.fb.no{background:#fee2e2;color:#7f1d1d}
+.fb .ex{font-weight:500;color:#334155;margin-top:4px}
+.numin{display:flex;flex-direction:column;align-items:center;gap:10px}
+.numdisp{min-width:200px;font-size:2rem;font-weight:900;text-align:center;background:#f1f5f9;border:3px solid var(--uc);border-radius:16px;padding:6px 14px;direction:rtl;min-height:60px}
+.kp{display:grid;grid-template-columns:repeat(4,64px);gap:7px;direction:ltr}
+.kp button{height:50px;border-radius:13px;background:#fff;border:2px solid #cbd5e1;font-size:1.3rem;font-weight:800;box-shadow:0 3px 0 #cbd5e1}
+.kp button:active{transform:translateY(3px);box-shadow:none}
+.kp .go{grid-column:span 2;background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:0 3px 0 #166534}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;min-height:52px}
+.chipw{background:#fff;border:3px solid var(--uc);color:var(--ucd);padding:8px 14px;border-radius:14px;font-weight:800;font-size:1.1rem;box-shadow:0 3px 0 var(--ucl);transition:.15s}
+.chipw:hover{transform:translateY(-2px)}
+.ansline{border:3px dashed var(--uc);border-radius:16px;padding:8px;background:var(--ucl)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.pairs .opt{padding:8px}
+.pairs .opt.sel{border-color:var(--gold);background:#fef9c3}
+.pairs .opt.done{background:#dcfce7;border-color:var(--ok);pointer-events:none}
+.sortzone{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.bin{min-height:90px;border:3px dashed var(--uc);border-radius:16px;padding:8px;background:var(--ucl);text-align:center;cursor:pointer}
+.bin h4{margin:0 0 4px;color:var(--ucd)}
+.bin .chipw{font-size:.95rem;padding:3px 9px;margin:2px}
+.chipw.sel{background:#fef9c3;border-color:var(--gold)}
+.hintb{background:none;color:var(--mut);font-size:.9rem;text-decoration:underline}
+.lvbar{display:flex;gap:4px;margin:8px 0}.lvbar i{flex:1;height:10px;border-radius:5px;background:#e2e8f0}.lvbar i.on{background:var(--uc)}
+.timerb{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-bottom:8px}.timerb i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--gold),var(--bad));width:100%;transform-origin:right}
+/* mascot */
+.mascot{display:flex;gap:12px;align-items:flex-end;margin:10px 0}
+.mascot .face{font-size:3.4rem;animation:bob 2.8s ease-in-out infinite;flex:none}
+.bubble{background:#fff;border-radius:20px 20px 20px 4px;padding:10px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.1);position:relative}
+/* result */
+.result{text-align:center;padding:10px}
+.bigstars{font-size:3.4rem;letter-spacing:6px}
+.bigstars span{display:inline-block;opacity:.25;filter:grayscale(1);transition:.5s}
+.bigstars span.on{opacity:1;filter:none;animation:pop .8s}
+.gridgames{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.gcard{border-radius:20px;padding:16px;color:#fff;text-align:center;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.gcard:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.gcard .e{font-size:2.8rem;display:block}
+.gcard.lock{filter:grayscale(1);opacity:.5}
+/* games */
+.arena{border-radius:24px;background:#0f172a;color:#fff;padding:14px;position:relative;overflow:hidden;min-height:420px}
+.arena .qt{font-size:1.25rem;font-weight:800;background:rgba(255,255,255,.1);border-radius:16px;padding:10px;text-align:center;margin:8px 0}
+.arena .opts .opt{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.arena .opts .opt:hover{background:rgba(255,255,255,.25)}
+.arena .opts .opt.ok{background:#16a34a}.arena .opts .opt.no{background:#dc2626}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.track{background:linear-gradient(#475569,#334155);border-radius:14px;margin:10px 0;padding:6px 0;position:relative}
+.lane{height:54px;border-bottom:3px dashed rgba(255,255,255,.35);position:relative}
+.lane:last-child{border:0}
+.car{position:absolute;top:2px;font-size:2.6rem;transition:right 1s cubic-bezier(.3,1.4,.5,1);transform:scaleX(-1)}
+.flag{position:absolute;left:6px;top:0;font-size:2.4rem}
+.monster{font-size:6rem;text-align:center;transition:.2s;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))}
+.monster.hit{animation:shake .4s;filter:brightness(2) drop-shadow(0 0 20px red)}
+.hp{height:18px;background:#450a0a;border-radius:99px;overflow:hidden;border:2px solid #fff;max-width:340px;margin:0 auto}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .5s}
+.hearts{font-size:1.7rem}
+.sky{height:330px;position:relative;overflow:hidden;background:linear-gradient(#0ea5e9,#bae6fd);border-radius:18px;margin-top:8px}
+.balloon{position:absolute;bottom:-90px;width:min(46%,185px);padding:22px 6px;border-radius:50% 50% 48% 48%;color:#fff;font-weight:900;text-align:center;font-size:1.1rem;box-shadow:inset -10px -10px 0 rgba(0,0,0,.15);animation:rise linear forwards;cursor:pointer;line-height:1.3}
+.balloon::after{content:"";position:absolute;bottom:-18px;left:50%;width:2px;height:20px;background:#fff}
+@keyframes rise{to{bottom:340px}}
+.balloon.pop{animation:none;transform:scale(1.5);opacity:0;transition:.3s}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1/1;perspective:600px;cursor:pointer;min-height:70px}
+.mc div{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:.45s}
+.mc.f div{transform:rotateY(180deg)}
+.mc span{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:.95rem;padding:4px}
+.mc .fr{background:linear-gradient(135deg,var(--uc),var(--ucd));font-size:2rem;color:#fff}
+.mc .bk{background:#fff;color:#0f172a;transform:rotateY(180deg)}
+.mc.m div .bk{background:#bbf7d0}
+/* toast & modal */
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 22px;border-radius:99px;font-weight:800;z-index:99;animation:fadeup .4s;box-shadow:0 8px 24px rgba(0,0,0,.4);text-align:center;max-width:92vw}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:80;display:grid;place-items:center;padding:14px}
+.modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto;margin:0}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:90}
+.tt{width:100%;border-collapse:collapse;font-size:.92rem}.tt td,.tt th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:center}.tt th{background:var(--ucl)}
+.pres .qtext{font-size:1.7rem}.pres .opt{font-size:1.5rem}.pres .ecard p,.pres .ecard li{font-size:1.4rem}
+.lock-ic{position:absolute;top:6px;left:6px;font-size:1.1rem}
+@media(max-width:560px){.kp{grid-template-columns:repeat(4,58px)}.ubar span{width:80px}.lhead h1{font-size:1.2rem}.mem{grid-template-columns:repeat(3,1fr)}}
+@media print{.top{display:none}}
+.scene{font-size:3.4rem;text-align:center;margin:-4px 0 4px}
+.steps .def{animation:fadeup .4s}
+.ok-banner{background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-radius:18px;padding:12px;text-align:center;font-weight:800;margin:10px 0;animation:pop .8s}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0;gap:8px}
+.tg{width:54px;height:30px;border-radius:99px;background:#cbd5e1;position:relative;transition:.2s;flex:none}.tg::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--ok)}.tg.on::after{right:27px}
+.jump{display:flex;flex-wrap:wrap;gap:6px}.jump button{background:var(--ucl);border-radius:10px;padding:4px 10px;font-size:.85rem;font-weight:700}
+.cardx{background:#fff;border-radius:14px;padding:8px 12px;margin:6px 0;display:flex;gap:10px;align-items:center}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:2px solid currentColor}
+.qcard .chip,.fb .chip{color:#0f172a}
+.emo{display:flex;flex-wrap:wrap;gap:3px 5px;font-size:1.7rem;justify-content:center;margin:8px 0}.emo i{width:14px}
+.tapz .tp{cursor:pointer;transition:.2s;filter:grayscale(.9);opacity:.55}.tapz .tp.on{filter:none;opacity:1;transform:scale(1.2)}
+.pblk{display:flex;gap:18px;justify-content:center;align-items:flex-end;margin:8px 0;min-height:60px}.pblk .tg10{display:flex;gap:5px}.pblk .tn{display:block;width:16px;height:92px;border-radius:4px;background:repeating-linear-gradient(#38bdf8 0 8px,#0284c7 8px 9px);box-shadow:0 2px 0 #075985}.pblk .tg1{display:grid;grid-template-columns:repeat(5,18px);gap:4px}.pblk .pu{display:block;width:18px;height:18px;border-radius:4px;background:#f59e0b;box-shadow:0 2px 0 #b45309}
+.bigno{font-size:2.6rem;font-weight:900;text-align:center;color:var(--ucd)}
+.tenf{display:grid;grid-template-columns:repeat(5,32px);gap:4px;justify-content:center;margin:6px auto}.tenf b{display:block;height:32px;border:3px solid var(--uc);border-radius:6px;background:#fff}.tenf b.f{background:var(--uc)}
+.barsv{display:flex;gap:14px;align-items:flex-end;justify-content:center;border-bottom:4px solid #94a3b8;padding:6px 10px 0;margin:10px 0;min-height:150px}.barsv>div{display:flex;flex-direction:column;align-items:center;gap:4px}.bv{display:flex;align-items:flex-start;justify-content:center;width:44px;border-radius:8px 8px 0 0;color:#fff;font-weight:900;padding-top:3px}
+.vert{display:inline-block;direction:ltr;text-align:right;font-size:1.9rem;font-weight:900;line-height:1.35;margin:6px 12px;min-width:92px}.vert u{text-decoration:none;float:left;margin-right:8px;color:var(--ucd)}.vert .ln{border-top:4px solid #334155}
+
+.pairw{position:relative}.pairw .pl{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+.pl .plo{stroke:#16a34a;stroke-width:6;stroke-linecap:round;opacity:.85}
+.pl .plh{stroke:#f59e0b;stroke-width:7;stroke-linecap:round;stroke-dasharray:4 14;animation:dashmove .7s linear infinite;filter:drop-shadow(0 0 4px #fbbf24)}
+@keyframes dashmove{to{stroke-dashoffset:-36}}
+.pairs.vp{gap:14px 70px}.opt.vt{display:flex;align-items:center;justify-content:center;width:100%;margin:6px 0;min-height:68px;font-size:1.25rem;padding:8px}
+.opt.hint{animation:hintp .8s ease-in-out infinite;border-color:#f59e0b!important;background:#fef3c7}
+@keyframes hintp{50%{transform:scale(1.07)}}
+.opt.vt .emo{margin:0;font-size:1.35rem;gap:1px 3px;max-width:130px}.opt.vt .pblk{margin:0;transform:scale(.55);transform-origin:center}
+.prim .qtext{font-size:1.35rem}.prim .opt{font-size:1.3rem;padding:14px}.prim .btn{font-size:1.15rem}
+.qcard .qtext{padding-top:30px}
+.pairw+.center .hintb{padding:9px 18px;border-radius:14px;background:#fff7ed;border:2px solid #f59e0b;color:#92400e;font-weight:800;text-decoration:none;font-size:1rem}
+.pvt{border-collapse:separate;border-spacing:4px;margin:6px auto}.pvt th{color:#fff;font-size:.72rem;padding:3px 5px;border-radius:8px}.pvt td{font-size:1.5rem;font-weight:900;text-align:center;border:3px solid;border-radius:8px;background:#fff}
+.arrg{display:inline-grid;gap:2px;font-size:1.15rem}.grps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.grp{border:2px dashed var(--uc);border-radius:12px;padding:3px 6px;font-size:1.1rem}
+.fbar{display:flex;direction:ltr;border:3px solid #334155;border-radius:8px;overflow:hidden;height:26px;width:140px;margin:auto}.fbar i{flex:1;border-inline-end:2px solid #334155;background:#fff}.fbar i:last-child{border:0}
+.dgr{display:grid;grid-template-columns:repeat(10,8px);gap:1px;margin:auto;direction:ltr}.dgr i{width:8px;height:8px;background:#e2e8f0}.dgr i.f{background:var(--uc)}
+.opt.vt .pvt{transform:scale(.7);transform-origin:center;margin:-8px auto}.opt.vt .dgr{transform:scale(.9)}
+.pvt.pvs{border-spacing:2px}.pvt.pvs th{font-size:.5rem;padding:2px 2px}.pvt.pvs td{font-size:1.05rem}
+.pairs.vp>div{min-width:0}.opt.vt{overflow:hidden;min-width:0;word-break:break-word}.opt.vt .pvt th{font-size:.42rem;padding:2px 1px}.opt.vt .pvt td{font-size:.95rem}
+body{overflow-x:hidden}
+
+.pvt{direction:rtl}
+
+.pblk{direction:ltr}
+
+.fr{direction:ltr;font-family:inherit}.fr i{min-width:1.1em;text-align:center;line-height:1.2}.fr i:first-child{border-bottom:2px solid currentColor;padding-bottom:1px}.fr i:last-child{padding-top:1px}
+.sj.sc{background:linear-gradient(135deg,#059669,#0ea5e9 70%,#6366f1)}
+.openbox{width:100%;min-height:90px;resize:vertical;text-align:right;font-family:inherit;font-size:1.05rem}
+
+.sj.en{background:linear-gradient(135deg,#7c3aed,#2563eb 60%,#0ea5e9)}
+.sj.en .ubar span{width:150px}
+</style>
+<style>
+:root{--uc:#334155;--ucd:#0f172a;--ucl:#e2e8f0;--s:1}
+html{font-size:16px}
+body{background:#d9dee8!important;margin:0;padding:0;color:#000;line-height:1.5;min-height:0!important;overflow:visible!important}
+body::before{display:none!important}
+@page{size:A4;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#xbar{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#xbar b{font-size:1.05rem}
+#xbar button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#334155;color:#fff}
+#xbar button.on{background:#f59e0b;color:#0f172a}
+#xbar button.pr{background:#22c55e;color:#06260f}
+#xbar label{display:flex;gap:5px;align-items:center;font-size:.9rem}
+#xhint{background:#fef3c7;color:#78350f;padding:8px 14px;font-size:.88rem;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+#xpages{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0 40px}
+.xp{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.25);font-family:'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;direction:rtl;color:#000;flex:none}
+.xp .x-in{position:absolute;inset:9mm 10mm 9mm 10mm;display:flex;flex-direction:column}
+[contenteditable]{outline:none;border-bottom:1px dotted #94a3b8;min-width:14mm;display:inline-block;padding:0 2px}
+[contenteditable]:focus{background:#fffbe6;border-bottom:1px solid #f59e0b}
+.xh{border:1.2px solid #000;border-radius:4mm;padding:2.5mm 4mm;font-size:calc(9.6pt);flex:none}
+.xh .r1{display:flex;justify-content:space-between;align-items:center;gap:4mm}
+.xh .r1>div{line-height:1.55;font-weight:700}
+.xh .logo{width:20mm;height:15mm;border:1px dashed #94a3b8;display:grid;place-items:center;font-size:7pt;color:#94a3b8;text-align:center}
+.xh h1{margin:1.5mm 0 1mm;text-align:center;font-size:13pt;font-weight:900}
+.xh .r3{display:flex;flex-wrap:wrap;gap:1.5mm 6mm;font-weight:700;align-items:baseline;margin-top:1mm}
+.xh .nm{flex:1 1 70mm;display:flex;gap:2mm;align-items:baseline}
+.xh .nm [contenteditable]{flex:1;min-width:50mm;border-bottom:1px solid #000}
+.xins{font-size:8.2pt;margin:1.6mm 0 1.6mm;font-weight:700;text-align:center}
+.xs{display:flex;justify-content:space-between;font-size:9pt;font-weight:800;border-bottom:1.2px solid #000;padding-bottom:1.5mm;margin-bottom:2mm;flex:none}
+.xc{display:flex;gap:6mm;flex:1;min-height:0}
+.xcol{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.xcol+.xcol{border-right:1px solid #cbd5e1;padding-right:5mm}
+.xcol.sp{justify-content:space-between}
+.xq{display:flex;gap:2mm;padding:1.6mm 0;border-bottom:1px dotted #cbd5e1;font-size:calc(12pt*var(--s));line-height:1.55;break-inside:avoid;flex:none}
+.xq .n{flex:none;width:6.2mm;height:6.2mm;border-radius:50%;border:1.2px solid #000;display:grid;place-items:center;font-weight:900;font-size:.82em;margin-top:.5mm}
+.xq .b{flex:1;min-width:0}
+.xq .qt{font-weight:600}
+.xq .qt .vis,.xq .vis{max-width:60mm;margin:1mm auto}
+.xo{display:grid;gap:.6mm 3mm;margin-top:1mm;font-weight:600}
+.xo.o4{grid-template-columns:repeat(4,auto);justify-content:space-between}
+.xo.o2{grid-template-columns:1fr 1fr}
+.xo.o1{grid-template-columns:1fr}
+.xo span{display:flex;gap:1.2mm;align-items:baseline;min-width:0}
+.xo span.ltr{display:inline;direction:ltr;unicode-bidi:isolate}
+.qt .ltr{direction:ltr;unicode-bidi:isolate}
+.qt .qen{text-align:left;direction:ltr}
+.xo span i{font-style:normal;font-weight:900;flex:none}
+.xsh .tx{position:absolute;font-weight:800;color:#000}
+.xkey table{border-collapse:collapse;width:100%;font-size:10pt}
+.xkey td,.xkey th{border:1px solid #000;padding:1.2mm 2mm;text-align:center}
+.xnote{position:absolute;bottom:1.5mm;left:0;right:0;text-align:center;font-size:7pt;color:#475569}
+@media print{
+ body{background:#fff!important}
+ #xbar,#xhint{display:none!important}
+ #xpages{display:block;padding:0;gap:0}
+ .xp{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+ .xp:last-child{break-after:auto;page-break-after:auto}
+ [contenteditable]{border-bottom-color:transparent}
+ .xh .nm [contenteditable]{border-bottom:1px solid #000}
+}
+</style></head><body>
+<div id="xbar"><b id="xtl">📝 الاختبار الشامل — الفصل الدراسي الأول</b>
+ <span id="xtabs"></span>
+ <label><input type="checkbox" id="cQ" checked> الأسئلة (٤ ورقات)</label>
+ <label><input type="checkbox" id="cS" checked> ورقة التظليل</label>
+ <label><input type="checkbox" id="cK"> مفتاح الإجابة (للمعلم)</label>
+ <button class="pr" id="xprint">🖨️ طباعة</button></div>
+<div id="xhint">✏️ اضغط على أي نص في الترويسة (اسم المدرسة، الإدارة، الزمن، التاريخ…) لتعديله — يُحفظ تلقائياً. عند الطباعة: ورق A4 • الهوامش «بلا» • المقياس 100% • فعّل «الرسومات الخلفية». الاسم يُكتب بخط اليد.</div>
+<div id="xpages"></div>
+<script>/* ===== OMR: تخطيط ورقة التظليل + الباركود + قراءة الصورة (بدون اعتماد على DOM) ===== */
+const OMR=(()=>{
+const C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn'};
+const REV={};Object.keys(C39).forEach(k=>REV[C39[k]]=k);
+const A43='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+const chk=t=>{let s=0;for(const c of t)s+=A43.indexOf(c);return A43[s%43]};
+const full=code=>code+chk(code);
+function widths(text){const s='*'+text+'*',o=[];s.split('').forEach((ch,i)=>{const p=C39[ch];for(let k=0;k<9;k++)o.push(p[k]==='w'?3:1);if(i<s.length-1)o.push(1)});return o}
+const MARKS=[[11,11],[199,11],[199,286],[11,286]]; // TL,TR,BR,BL مراكز المربعات السوداء (مم)
+const BR=2.5, U=0.85; // نصف قطر الدائرة، وحدة الباركود
+function spec(N,code){
+  const cols=Math.max(1,Math.ceil(N/25)),rows=Math.ceil(N/cols),colW=178/cols,bp=Math.min(9.5,(colW-16)/4);
+  const bub=[],num=[];
+  for(let i=0;i<N;i++){const c=Math.floor(i/rows),r=i%rows,right=194-c*colW,y=84+r*7.6+Math.floor(r/5)*2;
+    num.push([right-3.2,y]);bub.push([0,1,2,3].map(j=>[right-12-j*bp,y]))}
+  const w=widths(full(code)),tw=w.reduce((a,b)=>a+b,0)*U,bx=105-tw/2;
+  const hdr=[];for(let c=0;c<cols;c++){const right=194-c*colW;hdr.push([0,1,2,3].map(j=>[right-12-j*bp,77]))}
+  return{N,cols,rows,colW,bp,bub,num,hdr,marks:MARKS,R:BR,bar:{x:bx,y:30,w:tw,h:14,u:U,widths:w,text:full(code)}}
+}
+function sheetSVG(N,code,ink){
+  const s=spec(N,code),L=['أ','ب','ج','د'];let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm" style="display:block;position:absolute;inset:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif" direction="ltr">`;
+  s.marks.forEach(m=>o+=`<rect x="${m[0]-4}" y="${m[1]-4}" width="8" height="8" fill="#000"/>`);
+  o+=`<rect x="${s.bar.x-6}" y="${s.bar.y-2}" width="${s.bar.w+12}" height="${s.bar.h+10}" fill="#fff"/>`;
+  let x=s.bar.x;s.bar.widths.forEach((w,i)=>{if(i%2===0)o+=`<rect x="${x.toFixed(3)}" y="${s.bar.y}" width="${(w*U).toFixed(3)}" height="${s.bar.h}" fill="#000"/>`;x+=w*U});
+  o+=`<text x="105" y="${s.bar.y+s.bar.h+5}" font-size="3.4" text-anchor="middle" fill="#000">${s.bar.text.slice(0,-1)}</text>`;
+  s.hdr.forEach(h=>h.forEach((p,j)=>o+=`<text x="${p[0]}" y="${p[1]+1.2}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#000">${L[j]}</text>`));
+  s.bub.forEach((b,i)=>{o+=`<text x="${s.num[i][0]}" y="${s.num[i][1]+1.3}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#000">${ink?ink(i+1):i+1}</text>`;b.forEach(p=>o+=`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${BR-.2}" fill="none" stroke="#000" stroke-width=".4"/>`)});
+  return o+'</svg>'}
+/* ---------- قراءة الصورة ---------- */
+function solveH(src,dst){ // يربط src(مم) → dst(بكسل)
+  const A=[],b=[];for(let i=0;i<4;i++){const [X,Y]=src[i],[x,y]=dst[i];A.push([X,Y,1,0,0,0,-x*X,-x*Y]);b.push(x);A.push([0,0,0,X,Y,1,-y*X,-y*Y]);b.push(y)}
+  const n=8;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+    if(Math.abs(A[i][i])<1e-12)return null;for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+  const h=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*h[c];h[i]=s/A[i][i]}
+  return h}
+const proj=(h,X,Y)=>{const d=h[6]*X+h[7]*Y+1;return[(h[0]*X+h[1]*Y+h[2])/d,(h[3]*X+h[4]*Y+h[5])/d]};
+function samp(g,w,h,x,y){if(x<0||y<0||x>w-1||y>h-1)return 255;const x0=x|0,y0=y|0,x1=Math.min(x0+1,w-1),y1=Math.min(y0+1,h-1),fx=x-x0,fy=y-y0;
+  return(g[y0*w+x0]*(1-fx)+g[y0*w+x1]*fx)*(1-fy)+(g[y1*w+x0]*(1-fx)+g[y1*w+x1]*fx)*fy}
+function toGray(d,w,h){const g=new Uint8ClampedArray(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g}
+function findMarks(g,w,h){
+  const ii=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=g[y*w+x];ii[(y+1)*(w+1)+x+1]=ii[y*(w+1)+x+1]+r}}
+  const rad=Math.max(10,Math.round(Math.max(w,h)/30)),m=new Uint8Array(w*h);
+  for(let y=0;y<h;y++){const y0=Math.max(0,y-rad),y1=Math.min(h,y+rad+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-rad),x1=Math.min(w,x+rad+1);
+    const s=ii[y1*(w+1)+x1]-ii[y0*(w+1)+x1]-ii[y1*(w+1)+x0]+ii[y0*(w+1)+x0],mean=s/((x1-x0)*(y1-y0));
+    if(g[y*w+x]<mean*0.6&&g[y*w+x]<130)m[y*w+x]=1}}
+  const cand=[],st=[];
+  for(let i=0;i<m.length;i++)if(m[i]===1){let minx=w,maxx=0,miny=h,maxy=0,a=0,sx=0,sy=0;m[i]=2;st.push(i);
+    while(st.length){const p=st.pop(),px=p%w,py=(p/w)|0;a++;sx+=px;sy+=py;if(px<minx)minx=px;if(px>maxx)maxx=px;if(py<miny)miny=py;if(py>maxy)maxy=py;
+      if(px>0&&m[p-1]===1){m[p-1]=2;st.push(p-1)}if(px<w-1&&m[p+1]===1){m[p+1]=2;st.push(p+1)}if(py>0&&m[p-w]===1){m[p-w]=2;st.push(p-w)}if(py<h-1&&m[p+w]===1){m[p+w]=2;st.push(p+w)}}
+    const bw=maxx-minx+1,bh=maxy-miny+1;if(bw<8||bh<8||bw>w/4||bh>h/4)continue;const ar=bw/bh;if(ar<.65||ar>1.55)continue;if(a/(bw*bh)<.78)continue;
+    cand.push({x:sx/a,y:sy/a,a,bw,bh})}
+  cand.sort((p,q)=>q.a-p.a);const top=cand.slice(0,12);let best=null;
+  const order=ps=>{const cx=ps.reduce((s,p)=>s+p.x,0)/4,cy=ps.reduce((s,p)=>s+p.y,0)/4;return ps.slice().sort((p,q)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(q.y-cy,q.x-cx))};
+  for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++)for(let c=b+1;c<top.length;c++)for(let d=c+1;d<top.length;d++){
+    const ps=[top[a],top[b],top[c],top[d]],ars=ps.map(p=>p.a);if(Math.max(...ars)/Math.min(...ars)>2.6)continue;
+    const o=order(ps);let A=0;for(let i=0;i<4;i++){const p=o[i],q=o[(i+1)%4];A+=p.x*q.y-q.x*p.y}A=Math.abs(A)/2;
+    const L=[0,1,2,3].map(i=>Math.hypot(o[i].x-o[(i+1)%4].x,o[i].y-o[(i+1)%4].y));const s1=(L[0]+L[2])/2,s2=(L[1]+L[3])/2,ra=Math.min(s1,s2)/Math.max(s1,s2);
+    if(ra<.5||ra>.9)continue;if(!best||A>best.A)best={A,o}}
+  return best?best.o:null}
+function decodeBar(g,w,h,H,sp){
+  const b=sp.bar,x0=b.x-4,x1=b.x+b.w+4,step=.1,vals=[];
+  for(let X=x0;X<=x1;X+=step){let s=0;for(let k=0;k<5;k++){const p=proj(H,X,b.y+2+k*(b.h-4)/4);s+=samp(g,w,h,p[0],p[1])}vals.push(s/5)}
+  const so=vals.slice().sort((p,q)=>p-q),lo=so[Math.floor(so.length*.04)],hi=so[Math.floor(so.length*.96)];if(hi-lo<40)return null;const th=(lo+hi)/2;
+  const runs=[];let cur=vals[0]<th,len=0;vals.forEach(v=>{const d=v<th;if(d===cur)len++;else{runs.push([cur,len*step]);cur=d;len=1}});runs.push([cur,len*step]);
+  let i=runs.findIndex(r=>r[0]&&r[1]>b.u*.5);if(i<0)return null;const el=runs.slice(i).map(r=>r[1]<2*b.u?'n':'w');
+  let out='',pos=0;while(pos+9<=el.length){const k=REV[el.slice(pos,pos+9).join('')];if(!k)return null;out+=k;pos+=10;if(k==='*'&&out.length>1)break}
+  if(out.length<4||out[0]!=='*'||out[out.length-1]!=='*')return null;const t=out.slice(1,-1);if(t.length<2||chk(t.slice(0,-1))!==t[t.length-1])return null;return t.slice(0,-1)}
+function readBubbles(g,w,h,H,sp){
+  const d=[];
+  sp.bub.forEach(row=>{const r=[];row.forEach(p=>{let si=0,ni=0;const ins=[[0,0]];[.7,1.3,1.7].forEach(rr=>{for(let k=0;k<8;k++){const t=k*Math.PI/4+rr;ins.push([rr*Math.cos(t),rr*Math.sin(t)])}});
+    ins.forEach(q=>{const c=proj(H,p[0]+q[0],p[1]+q[1]);si+=samp(g,w,h,c[0],c[1]);ni++});
+    const bgv=[];[3.5,3.9].forEach(rr=>{for(let k=0;k<16;k++){const t=k*Math.PI/8+rr;const c=proj(H,p[0]+rr*Math.cos(t),p[1]+rr*Math.sin(t));bgv.push(samp(g,w,h,c[0],c[1]))}});
+    bgv.sort((a,b)=>a-b);const bg=(bgv[Math.floor(bgv.length*.6)]+bgv[Math.floor(bgv.length*.8)])/2;r.push(Math.max(0,Math.min(1,(bg-si/ni)/Math.max(bg,40))))});d.push(r)});
+  const all=d.flat().slice().sort((a,b)=>a-b),base=all[Math.floor(all.length*.5)]||0;
+  const ans=d.map(r=>{const e=r.map(v=>Math.max(0,v-base)),o=e.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+    if(o[0][0]<.14)return -1;if(o[1][0]>.14&&o[1][0]>.55*o[0][0])return -2;return o[0][1]});
+  return{ans,d,base}}
+function scan(img,N,code){ // img: {data,width,height}
+  const w=img.width,h=img.height,g=toGray(img.data,w,h),sp=spec(N,code),pts=findMarks(g,w,h);
+  if(!pts)return{ok:false,err:'marks'};
+  for(let r=0;r<4;r++){const q=[0,1,2,3].map(i=>pts[(i+r)%4]),H=solveH(sp.marks,q.map(p=>[p.x,p.y]));if(!H)continue;
+    const t=decodeBar(g,w,h,H,sp);if(t){const rd=readBubbles(g,w,h,H,sp);return{ok:true,text:t,H,ans:rd.ans,d:rd.d,base:rd.base,spec:sp,rot:r}}}
+  return{ok:false,err:'barcode',pts}}
+return{spec,sheetSVG,scan,full,chk,decodeBar,solveH,proj,toGray,findMarks,widths,MARKS}
+})();
+</script>
+<script>
+const SB={"ar": "العلوم", "pfx": "sc:", "key": "sc"};
+const STAGES={"g2": {"name": "الصف الثاني الابتدائي", "code": "S2", "qs": [{"u": "c0", "l": "c0.1", "a": 3, "h": "ماذا نفعل عندما نقيس؟", "v": "", "o": ["نرسم الصور فقط", "نجمع الأوراق", "نغمض العين", "نجد الطول أو الكتلة"]}, {"u": "c0", "l": "c0.1", "a": 0, "h": "ماذا تسمى الحقائق التي يجدها العلماء؟", "v": "", "o": ["بيانات", "نماذج", "فرضيات", "أدوات"]}, {"u": "c0", "l": "c0.1", "a": 2, "h": "ما معنى «ألاحظ»؟", "v": "", "o": ["أجد الطول أو الكتلة أو حرارة الجسم", "شيء يظهر الشيء كما يبدو في الواقع", "أستعمل حواسي لأتعرف الأشياء", "أكتب أو أرسم أو أتحدث لأعبر عن أفكاري"]}, {"u": "c1", "l": "c1.1", "a": 1, "h": "أي مصطلح يدل على: أجزاء صلبة غير حية من التربة؟", "v": "", "o": ["حبوب اللقاح", "المعادن", "البذرة", "الأكسجين"]}, {"u": "c1", "l": "c1.1", "a": 1, "h": "ما معنى «البذرة»؟", "v": "", "o": ["أجزاء صلبة غير حية من التربة", "جزء من النبات ينبت ويصير نباتاً جديداً", "نبتة صغيرة في بداية نمو البذرة", "الغاز الذي يتنفسه الإنسان والحيوان ليعيش"]}, {"u": "c1", "l": "c1.1", "a": 0, "h": "ما المعادن؟", "v": "", "o": ["أجزاء صلبة غير حية من التربة", "حيوانات", "ماء", "نباتات صغيرة"]}, {"u": "c1", "l": "c1.2", "a": 3, "h": "من يساعد على نقل حبوب اللقاح؟", "v": "", "o": ["الجبال", "الظلام", "الحجارة", "النحل والطيور والرياح"]}, {"u": "c1", "l": "c1.2", "a": 2, "h": "ما معنى «دورة الحياة»؟", "v": "", "o": ["مسحوق يسهم في إنتاج البذور", "جزء ينبت فيصير نباتاً جديداً", "المراحل التي يمر بها المخلوق الحي في حياته", "تحمي البذور داخلها"]}, {"u": "c1", "l": "c1.2", "a": 1, "h": "ما الجزء الذي ينمو ويصير نباتاً جديداً؟", "v": "", "o": ["الورقة", "البذرة", "الساق", "الغلاف"]}, {"u": "c1", "l": "c1.3", "a": 2, "h": "المسحوق الذي تحتاج إليه الأزهار لإنتاج البذور:", "v": "", "o": ["السكر", "الملح", "حبوب اللقاح", "التراب"]}, {"u": "c1", "l": "c1.3", "a": 0, "h": "كيف تختلف النباتات عن باقي المخلوقات الحية؟", "v": "", "o": ["تستخدم أشعة الشمس لتنتج غذاءها", "تحتاج إلى الماء لتعيش", "تشغل مكاناً صغيراً", "تحتاج إلى الهواء لتنمو"]}, {"u": "c1", "l": "c1.3", "a": 3, "h": "جزء النبات الذي ينتج البذور يسمى:", "v": "", "o": ["الورقة", "الجذر", "الساق", "الزهرة"]}, {"u": "c1", "l": "c1.4", "a": 2, "h": "ما معنى «البرمائيات»؟", "v": "", "o": ["حيوانات لها ستة أرجل وقرنا استشعار وغطاء خارجي صلب", "حيوانات لها عمود فقري", "حيوانات رطبة الجلد تبدأ حياتها في الماء", "حيوانات يغطي جسمها الشعر أو الفرو، تلد وترضع صغارها"]}, {"u": "c1", "l": "c1.4", "a": 3, "h": "ما يغطي جلد الزواحف؟", "v": "", "o": ["الفرو", "الريش", "الشعر", "الحراشف"]}, {"u": "c1", "l": "c1.4", "a": 0, "h": "الحيوانات التي ترضع صغارها:", "v": "", "o": ["الثدييات", "الحشرات", "الأسماك", "الطيور"]}, {"u": "c1", "l": "c1.5", "a": 1, "h": "أي مصطلح يدل على: الحيوانات المكتملة النمو؟", "v": "", "o": ["العذراء", "الكبار", "دورة الحياة", "الصغار"]}, {"u": "c1", "l": "c1.5", "a": 0, "h": "كم تستغرق مدة جنين الماعز؟", "v": "", "o": ["٦ أشهر", "٣ أشهر", "٩ أشهر", "سنة"]}, {"u": "c1", "l": "c1.6", "a": 3, "h": "أي مصطلح يدل على: حيوانات تبدأ حياتها في الماء؟", "v": "", "o": ["ثدييات", "يرقة", "دورة الحياة", "برمائيات"]}, {"u": "c1", "l": "c1.6", "a": 1, "h": "الحيوانات التي تغطي أجسامها الحراشف:", "v": "", "o": ["الثدييات", "الزواحف", "الحشرات", "الطيور"]}, {"u": "c2", "l": "c2.1", "a": 2, "h": "ماذا تحتاج النباتات في موطنها؟", "v": "", "o": ["الصخور فقط", "الحلوى", "التربة والماء وضوء الشمس", "الأقلام"]}, {"u": "c2", "l": "c2.1", "a": 2, "h": "أي مصطلح يدل على: حيوان يصطاده حيوان مفترس؟", "v": "", "o": ["السلسلة الغذائية", "المفترس", "الفريسة", "الموطن"]}, {"u": "c2", "l": "c2.1", "a": 0, "h": "ماذا تجد الحيوانات في موطنها؟", "v": "", "o": ["مأوى وغذاء وماء", "ملابس", "ألعاباً", "أدوات"]}, {"u": "c2", "l": "c2.2", "a": 3, "h": "من يأكل الأسماك الكبيرة في سلسلة الماء؟", "v": "", "o": ["الروبيان", "العوالق", "حصان البحر", "سمك القرش"]}, {"u": "c2", "l": "c2.2", "a": 1, "h": "ماذا يأكل الأرنب؟", "v": "", "o": ["الأفعى", "النباتات", "الصقر", "القرش"]}, {"u": "c2", "l": "c2.2", "a": 3, "h": "حيوان يصطاد حيوانات أخرى:", "v": "", "o": ["فريسة", "نبات", "ماء", "مفترس"]}, {"u": "c2", "l": "c2.3", "a": 0, "h": "أي مصطلح يدل على: مكان تعيش فيه المخلوقات الحية؟", "v": "", "o": ["الموطن", "الفريسة", "السلسلة الغذائية", "المفترس"]}, {"u": "c2", "l": "c2.3", "a": 2, "h": "ما الذي يساعد بعض النباتات على العيش في الأماكن الجافة؟", "v": "", "o": ["قلة الجذور", "لا شيء", "تخزين الماء في الساق", "كثرة الأوراق الرقيقة"]}, {"u": "c2", "l": "c2.3", "a": 1, "h": "ما معنى «الموطن»؟", "v": "", "o": ["حيوان يصطاده حيوان آخر", "مكان تعيش فيه المخلوقات الحية", "ترتيب يوضح كيف تحصل المخلوقات على غذائها", "حيوان يصطاد غيره ليتغذى عليه"]}, {"u": "c2", "l": "c2.4", "a": 0, "h": "ما موطن الدب القطبي؟", "v": "", "o": ["المنطقة القطبية", "الشاطئ", "الغابة المطيرة", "الصحراء الحارة"]}, {"u": "c2", "l": "c2.4", "a": 1, "h": "لماذا ألوان حيوانات الصحراء فاتحة؟", "v": "", "o": ["لتخيف", "لتبقى باردة وتختبئ", "لتكون أجمل", "لتصيد"]}, {"u": "c2", "l": "c2.4", "a": 3, "h": "ما معنى «الغابة المطيرة»؟", "v": "", "o": ["منطقة باردة جداً تقع بالقرب من القطب الشمالي", "موطن تنمو فيه الأشجار جيداً بسبب نزول الأمطار وتوافر ضوء الشمس", "موطن حار جاف، أمطاره قليلة جداً", "موطن تسقط فيه الأمطار كل يوم تقريباً"]}, {"u": "c2", "l": "c2.5", "a": 2, "h": "ما شجر العرعر؟", "v": "", "o": ["شجرة قطبية", "نبات صحراوي", "شجر من غابات المملكة", "عشب"]}, {"u": "c2", "l": "c2.5", "a": 1, "h": "ما الذي يساعد البومة على الصيد ليلاً؟", "v": "", "o": ["الأجنحة الصغيرة", "حاستا السمع والبصر", "اللون الأحمر", "الخدود"]}, {"u": "c2", "l": "c2.6", "a": 0, "h": "ما معنى «المنطقة القطبية»؟", "v": "", "o": ["منطقة باردة جداً", "موطن تنمو فيه أشجار كثيرة", "موطن كثير الأمطار", "موطن حار جاف"]}, {"u": "c2", "l": "c2.6", "a": 2, "h": "هذا الموطن (أشجار كثيفة) يسمى:", "v": "", "o": ["القطب", "الصحراء", "الغابة", "المحيط"]}, {"u": "c3", "l": "c3.1", "a": 3, "h": "اللون الأزرق في الخريطة يبين:", "v": "", "o": ["الصحراء", "الجبال", "السهول", "الماء"]}, {"u": "c3", "l": "c3.1", "a": 3, "h": "الغازات المحيطة بالكرة الأرضية:", "v": "", "o": ["الغلاف المائي", "الغلاف الصخري", "الجبال", "الغلاف الجوي"]}, {"u": "c3", "l": "c3.1", "a": 2, "h": "ما معنى «التل»؟", "v": "", "o": ["الغازات المحيطة بالكرة الأرضية", "نسبة اليابسة على الأرض", "منطقة مرتفعة أقل ارتفاعاً من الجبال", "منطقة مرتفعة"]}, {"u": "c3", "l": "c3.2", "a": 1, "h": "أين توجد معظم مياه الأرض؟", "v": "", "o": ["في الجليد", "في المحيطات", "في الجداول", "في الأنهار"]}, {"u": "c3", "l": "c3.2", "a": 0, "h": "أي مصطلح يدل على: ماء لا يصلح للشرب؟", "v": "", "o": ["الماء المالح", "السدود", "المحيط", "الماء العذب"]}, {"u": "c3", "l": "c3.2", "a": 1, "h": "الماء غير المالح:", "v": "", "o": ["المحيط", "الماء العذب", "المالح", "البحر"]}, {"u": "c3", "l": "c3.3", "a": 2, "h": "أي أشكال الماء لا يستطيع الغزال أن يشرب منه؟", "v": "", "o": ["العين", "الجدول", "المحيط", "البحيرة"]}, {"u": "c3", "l": "c3.3", "a": 0, "h": "التلال شكل من أشكال:", "v": "", "o": ["اليابسة", "الغلاف", "المحيط", "الماء العذب"]}, {"u": "c3", "l": "c3.3", "a": 3, "h": "يأتي الماء الجاري في الأنهار والجداول من ذوبان الثلوج على:", "v": "", "o": ["الآبار", "البحار", "الأشجار", "الجبال"]}, {"u": "c3", "l": "c3.4", "a": 1, "h": "أي مصطلح يدل على: نباتات وحيوانات متحللة في التربة؟", "v": "", "o": ["المعادن", "الدبال", "الموارد الطبيعية", "التربة"]}, {"u": "c3", "l": "c3.4", "a": 3, "h": "مواد من الأرض يستعملها الناس:", "v": "", "o": ["الدبال", "الحلوى", "الألعاب", "الموارد الطبيعية"]}, {"u": "c3", "l": "c3.4", "a": 2, "h": "ما معنى «التربة»؟", "v": "", "o": ["نباتات وحيوانات متحللة في التربة", "مواد من الأرض يستعملها الناس في حياتهم اليومية", "خليط من فتات الصخور وبقايا النباتات والحيوانات الميتة", "أجزاء صلبة غير حية تتكون منها الصخور"]}, {"u": "c3", "l": "c3.5", "a": 0, "h": "أنواع التربة:", "v": "", "o": ["زراعية ورملية وطينية", "هوائية", "ضوئية", "ثلجية"]}, {"u": "c3", "l": "c3.5", "a": 2, "h": "ما معنى «التربة تحت السطحية»؟", "v": "", "o": ["تربة تحوي الكثير من بقايا النباتات والحيوانات المتحللة", "الطبقة العليا الأفضل لنمو النباتات", "الطبقة التي تحت السطحية", "خليط من فتات الصخور وقطع صغيرة من بقايا النباتات والحيوانات الميتة"]}, {"u": "c3", "l": "c3.6", "a": 1, "h": "أي مصطلح يدل على: خليط من فتات الصخور وبقايا الكائنات؟", "v": "", "o": ["الموارد الطبيعية", "التربة", "الدبال", "الصخور"]}, {"u": "c3", "l": "c3.6", "a": 0, "h": "ما معنى «الدبال»؟", "v": "", "o": ["بقايا متحللة", "أجزاء صلبة غير حية", "أجزاء صلبة من الأرض", "مواد من الأرض يستعملها الناس"]}, {"u": "c4", "l": "c4.1", "a": 3, "h": "غاز ضروري يدخل بالشهيق:", "v": "", "o": ["النيتروجين", "الهيدروجين", "ثاني أكسيد الكربون", "الأكسجين"]}, {"u": "c4", "l": "c4.1", "a": 0, "h": "يضخ الدم إلى الجسم:", "v": "", "o": ["القلب", "الدماغ", "الرئتان", "المعدة"]}, {"u": "c4", "l": "c4.1", "a": 3, "h": "ينقل الرسائل في الجسم:", "v": "", "o": ["الشرايين", "العظام", "الرئتان", "الأعصاب"]}, {"u": "c4", "l": "c4.2", "a": 2, "h": "ما معنى «الهرم الغذائي»؟", "v": "", "o": ["مواد غذائية تساعد الجسم على النمو", "مواد غذائية تعطي الطاقة", "يساعدنا على اختيار الطعام الصحي", "مواد ضرورية للصحة موجودة في الطعام"]}, {"u": "c4", "l": "c4.2", "a": 1, "h": "الحمص يعطي:", "v": "", "o": ["الكربوهيدرات", "البروتين", "الدهون", "الهواء"]}, {"u": "c4", "l": "c4.2", "a": 1, "h": "أي عادة ضارة بالصحة؟", "v": "", "o": ["الرياضة", "التدخين", "النوم مبكراً", "الاستحمام"]}, {"u": "c4", "l": "c4.3", "a": 2, "h": "عند ركوب السيارة أضع:", "v": "", "o": ["الخوذة", "النظارات", "حزام الأمان", "القفازات"]}, {"u": "c4", "l": "c4.3", "a": 3, "h": "الأشياء الخطرة:", "v": "", "o": ["أجربها", "أخفيها", "ألمسها", "لا ألمسها وأخبر أحد الكبار"]}, {"u": "c4", "l": "c4.3", "a": 0, "h": "إذا اشتعلت النار في ملابسي:", "v": "", "o": ["أتدحرج على الأرض", "أصرخ فقط", "أركض", "أختبئ"]}, {"u": "c4", "l": "c4.4", "a": 0, "h": "تبدأ السلسلة الغذائية بـ:", "v": "", "o": ["الشمس", "الماء", "الحيوان المفترس", "التربة"]}, {"u": "c4", "l": "c4.4", "a": 2, "h": "حيوان يبدأ حياته في الماء ويعيش بين الماء واليابسة:", "v": "", "o": ["الزاحف", "الثديي", "البرمائي", "الطائر"]}, {"u": "c4", "l": "c4.5", "a": 3, "h": "أي مصطلح يدل على: كتابة ما يلاحظ؟", "v": "", "o": ["استخلاص النتائج", "الاستنتاج", "التصنيف", "تسجيل البيانات"]}, {"u": "c4", "l": "c4.5", "a": 1, "h": "تصميم شيء لتوضيح شكل شيء آخر:", "v": "", "o": ["المقارنة", "عمل نموذج", "القياس", "التصنيف"]}]}, "g3": {"name": "الصف الثالث الابتدائي", "code": "S3", "qs": [{"u": "c0", "l": "c0.1", "a": 2, "h": "ما الذي يتغذى عليه طائر الخرشنة؟", "v": "", "o": ["الحشرات", "الحبوب", "الأسماك فقط", "النباتات"]}, {"u": "c0", "l": "c0.1", "a": 1, "h": "ما الخطوة الأولى من الطريقة العلمية؟", "v": "", "o": ["أتبع الخطة", "ألاحظ", "أسجل النتائج", "أستنتج"]}, {"u": "c0", "l": "c0.2", "a": 0, "h": "أي مصطلح يدل على: أشارك الآخرين في المعلومات؟", "v": "", "o": ["أتواصل", "ألاحظ", "أصنّف", "أتوقّع"]}, {"u": "c0", "l": "c0.2", "a": 3, "h": "كم متوسط عدد صغار القنفذ؟", "v": "", "o": ["١", "٧٥", "١٤", "٤"]}, {"u": "c0", "l": "c0.3", "a": 2, "h": "مهارة التصميم هي:", "v": "", "o": ["جهاز", "حيوان", "خطوات متتابعة لحل المشكلات", "لعبة"]}, {"u": "c0", "l": "c0.4", "a": 3, "h": "كيف أتعامل مع قرص التسخين بعد فصل التيار؟", "v": "", "o": ["ألمسه فوراً", "أسكب عليه الماء", "أبلله", "لا ألمسه فهو يبقى ساخناً دقائق"]}, {"u": "c1", "l": "c1.1", "a": 1, "h": "ما معنى الاستجابة؟", "v": "", "o": ["أن يتغير مع تقدم العمر", "قدرة المخلوق الحي على التفاعل مع ما يحيط به", "أن يختبئ", "أن ينتج أفراداً من نوعه"]}, {"u": "c1", "l": "c1.1", "a": 0, "h": "ما حاجات المخلوقات الحية؟", "v": "", "o": ["الغذاء والماء ومكان للعيش", "الذهب والفضة", "الصخور والتربة فقط", "اللعب فقط"]}, {"u": "c1", "l": "c1.2", "a": 3, "h": "كم عدد أنواع التماسيح؟", "v": "", "o": ["٢٩٧٨", "٣٠٧", "٤٧٦٥", "٢٣"]}, {"u": "c1", "l": "c1.2", "a": 1, "h": "أي الأعداد أكبر؟", "v": "", "o": ["٢٩٧٨", "٤٧٦٥", "٣٠٧", "٢٣"]}, {"u": "c1", "l": "c1.3", "a": 2, "h": "ما الأجزاء الرئيسة في معظم النباتات؟", "v": "", "o": ["الأزهار فقط", "الريش والمنقار", "الجذور والساق والأوراق", "العيون والأنف والفم"]}, {"u": "c1", "l": "c1.3", "a": 0, "h": "ما وظيفة الجذور؟", "v": "", "o": ["امتصاص الماء والأملاح المعدنية وتثبيت النبات", "صنع الغذاء", "إنتاج الأكسجين فقط", "التنفس عبر الفم"]}, {"u": "c1", "l": "c1.4", "a": 2, "h": "ما معنى «البيئة»؟", "v": "", "o": ["تنتج أفراداً جدداً من نوعها", "عملية تصنع فيها النباتات غذاءها", "المكان الذي يعيش فيه المخلوق الحي وما يحيط به", "وحدات بنائية تكوّن أجسام جميع المخلوقات الحية"]}, {"u": "c1", "l": "c1.4", "a": 1, "h": "أي مصطلح يدل على: المكان الذي يعيش فيه المخلوق الحي وما يحيط به؟", "v": "", "o": ["البناء الضوئي", "البيئة", "تتكاثر", "الغذاء"]}, {"u": "c1", "l": "c1.5", "a": 0, "h": "ما الذي ينتجه الجزء الذكري من الزهرة؟", "v": "", "o": ["حبوب اللقاح", "الثمار", "الأوراق", "البويضات"]}, {"u": "c1", "l": "c1.5", "a": 3, "h": "ما الجزء الصغير في البذرة الذي ينمو إلى نبتة؟", "v": "", "o": ["الثمرة", "الغلاف", "حبة اللقاح", "الجنين"]}, {"u": "c1", "l": "c1.6", "a": 3, "h": "ماذا تحتاج الفرضية؟", "v": "", "o": ["إلغاء التجربة", "حذف الملاحظات", "إخفاء النتائج", "تحديد المتغيرات"]}, {"u": "c1", "l": "c1.6", "a": 2, "h": "ما الجملة التي يمكنني اختبارها للإجابة عن سؤال علمي؟", "v": "", "o": ["الحقيقة", "المفردة", "الفرضية", "النتيجة"]}, {"u": "c1", "l": "c1.7", "a": 0, "h": "ما معنى «البيضة»؟", "v": "", "o": ["تحتوي على الغذاء الذي يحتاج إليه الحيوان الصغير", "مرحلة تتحول إليها اليرقة وتكوّن حولها قشرة صلبة", "عملية يتغير فيها شكل الحيوان في أثناء دورة حياته", "مرحلة تخرج من بيضة الحشرة وتتغذى لتنمو"]}, {"u": "c1", "l": "c1.7", "a": 1, "h": "ما المرحلة التي تخرج من بيضة الحشرة؟", "v": "", "o": ["الجنين", "اليرقة", "البيضة", "العذراء"]}, {"u": "c1", "l": "c1.8", "a": 0, "h": "أي الصفات تلزم مدرّب الحيوانات؟", "v": "", "o": ["الصبر", "الكسل", "الغضب", "الخوف"]}, {"u": "c1", "l": "c1.8", "a": 3, "h": "من الذي يعلّم الصقور الصيد؟", "v": "", "o": ["المزارع", "المعلم", "الطبيب", "مدرّب الصقور"]}, {"u": "c1", "l": "c1.9", "a": 1, "h": "ما أول مرحلة في دورة حياة الخنفساء؟", "v": "", "o": ["الخنفساء المكتملة", "البيضة", "اليرقة", "العذراء"]}, {"u": "c1", "l": "c1.10", "a": 2, "h": "لماذا لا ألمس قرص التسخين؟", "v": "", "o": ["لأنه ثقيل", "لا سبب", "حتى لا أتعرض للحروق", "لأنه بارد"]}, {"u": "c1", "l": "c1.11", "a": 0, "h": "في تجربة ضوء الشمس المتغيران:", "v": "", "o": ["ضوء الشمس ونمو النبات", "لا شيء", "الماء والتراب", "الهواء فقط"]}, {"u": "c2", "l": "c2.1", "a": 2, "h": "ما معنى «الشبكة الغذائية»؟", "v": "", "o": ["مخلوقات حية تحلل بقايا النباتات والحيوانات وأجسامها بعد موتها", "مخلوق حي يتغذى على مخلوقات حية أخرى", "مجموعة من السلاسل الغذائية المترابطة", "مخلوق حي يصنع غذاءه بنفسه"]}, {"u": "c2", "l": "c2.1", "a": 1, "h": "ماذا تسمى الحيوانات التي تعتمد على النباتات بشكل رئيس؟", "v": "", "o": ["آكلات اللحوم", "آكلات الأعشاب", "المنتجات", "المحللات"]}, {"u": "c2", "l": "c2.2", "a": 3, "h": "من أين يحصل العشب على الطاقة؟", "v": "", "o": ["فأر الحقل", "الثعبان", "النسر", "الشمس"]}, {"u": "c2", "l": "c2.2", "a": 3, "h": "ما الأسلوب الذي يساعد الناس على التعلم عن العالم؟", "v": "", "o": ["الحذف", "النسيان", "الإخفاء", "التواصل"]}, {"u": "c2", "l": "c2.3", "a": 1, "h": "ما تكيف الثعبان الذي يتخذ فيه لون بيئته؟", "v": "", "o": ["الهجرة", "التخفي", "النشاط الليلي", "التحول"]}, {"u": "c2", "l": "c2.3", "a": 0, "h": "أي مصطلح يدل على: أن ينام الحيوان نهاراً وينشط ليلاً؟", "v": "", "o": ["النشاط الليلي", "التكيف", "الهجرة", "التخفي"]}, {"u": "c2", "l": "c2.4", "a": 2, "h": "أي مصطلح يدل على: تركيب أو سلوك يساعد المخلوق على البقاء؟", "v": "", "o": ["النظام البيئي", "التخفي", "التكيف", "المنتج"]}, {"u": "c2", "l": "c2.4", "a": 3, "h": "كيف تفيد الأشواك القنفذ؟", "v": "", "o": ["تحافظ على حرارته", "تمسك طعامه", "تمده بالأكسجين", "تحميه من أعدائه"]}, {"u": "c2", "l": "c2.5", "a": 1, "h": "أي مصطلح يدل على: استخدام أكثر من مخلوق حي للمورد في الوقت نفسه؟", "v": "", "o": ["إعادة الاستخدام", "التنافس", "التدوير", "المورد"]}, {"u": "c2", "l": "c2.5", "a": 0, "h": "أي مصطلح يدل على: دخول مواد ضارة في الهواء أو الماء أو التربة؟", "v": "", "o": ["التلوث", "التدوير", "التنافس", "التشجير"]}, {"u": "c2", "l": "c2.6", "a": 2, "h": "كم كيلوجراماً تقريباً ينتج الفرد السعودي من النفايات يومياً؟", "v": "", "o": ["٥٠", "١٠٠", "١٫٥–١٫٨", "٠٫٠١"]}, {"u": "c2", "l": "c2.6", "a": 0, "h": "ما مهارة جمع البيانات وتنظيمها بالأرقام؟", "v": "", "o": ["استخدام الأرقام", "التلقيح", "التوقع", "التخفي"]}, {"u": "c2", "l": "c2.7", "a": 3, "h": "أي هذه لا يدل على كارثة طبيعية؟", "v": "", "o": ["حرائق الغابات", "الجفاف", "الفيضان", "الفطريات"]}, {"u": "c2", "l": "c2.7", "a": 2, "h": "ما الذي قد يشعل الحرائق في الأراضي الجافة؟", "v": "", "o": ["الثلج", "المطر", "صاعقة كهربائية", "الندى"]}, {"u": "c2", "l": "c2.7", "a": 1, "h": "ما الكارثة الناتجة عن انحباس الأمطار فترة طويلة؟", "v": "", "o": ["التنافس", "الجفاف", "الفيضان", "التلوث"]}, {"u": "c2", "l": "c2.8", "a": 0, "h": "أي مصطلح يدل على: تغطية الماء للأرض؟", "v": "", "o": ["الفيضان", "الموارد", "الجفاف", "التدوير"]}, {"u": "c2", "l": "c2.9", "a": 3, "h": "أي مصطلح يدل على: مخلوقات حية تحلل أجسام الحيوانات والنباتات الميتة؟", "v": "", "o": ["السلسلة الغذائية", "التكيف", "الشبكة الغذائية", "المحللات"]}, {"u": "c2", "l": "c2.10", "a": 2, "h": "ما الطرق الثلاث لتقليل النفايات؟", "v": "", "o": ["الحرق والدفن والرمي", "الطمر فقط", "الترشيد والتدوير وإعادة الاستخدام", "الإلقاء"]}, {"u": "c3", "l": "c3.1", "a": 1, "h": "ما معنى «الترسيب»؟", "v": "", "o": ["صخور منصهرة تتكون منها أجزاء من الستار والقشرة الأرضية", "عملية تجمع الفتات الصخري في أماكن مختلفة", "نقل الفتات الصخري الناتج عن عملية التجوية", "تفتت الصخور إلى أجزاء أصغر"]}, {"u": "c3", "l": "c3.1", "a": 1, "h": "ما الطبقة الخارجية من الأرض؟", "v": "", "o": ["اللابة", "القشرة", "اللب", "الستار"]}, {"u": "c3", "l": "c3.2", "a": 0, "h": "كم يستغرق تفتيت الصخور تقريباً؟", "v": "", "o": ["ملايين السنين", "ساعات", "أياماً", "أسابيع"]}, {"u": "c3", "l": "c3.2", "a": 3, "h": "أي مصطلح يدل على: تفتت الصخور إلى أجزاء أصغر؟", "v": "", "o": ["البركان", "التعرية", "الترسيب", "التجوية"]}, {"u": "c3", "l": "c3.3", "a": 2, "h": "ما معنى «الزلزال»؟", "v": "", "o": ["تفتت الصخور إلى أجزاء أصغر", "فتحة في القشرة الأرضية تندفع منها الصهارة", "حركة مفاجئة لصخور القشرة الأرضية", "نقل الفتات الصخري"]}, {"u": "c3", "l": "c3.3", "a": 0, "h": "أي العمليات سريعة؟", "v": "", "o": ["انفجار البراكين", "ترسب الصخور", "التعرية", "التجوية"]}, {"u": "c3", "l": "c3.4", "a": 1, "h": "ما التربة التي هي مزيج من الرمل والغرين والطين؟", "v": "", "o": ["الطينية", "الطفلية", "الرملية", "الغرينية"]}, {"u": "c3", "l": "c3.4", "a": 2, "h": "ماذا يعطي لون التربة الأحمر؟", "v": "", "o": ["الماء", "الدبال", "الحديد", "الجير"]}, {"u": "c3", "l": "c3.5", "a": 3, "h": "كم متغيراً أختبر في المحاولة الواحدة؟", "v": "", "o": ["اثنين", "كل المتغيرات", "ثلاثة", "واحداً"]}, {"u": "c3", "l": "c3.5", "a": 1, "h": "بم أقيس حجم الماء المتجمع؟", "v": "", "o": ["مسطرة", "كأس قياس", "ساعة", "ميزان"]}, {"u": "c3", "l": "c3.6", "a": 0, "h": "ما الفراغ في الصخر الذي يتركه الصدف؟", "v": "", "o": ["القالب", "الطبعة", "الخث", "النموذج"]}, {"u": "c3", "l": "c3.6", "a": 2, "h": "أي مصطلح يدل على: موارد لا يمكن تعويضها أو إعادة استعمالها بسهولة؟", "v": "", "o": ["الأحفورة", "الوقود", "الموارد غير المتجددة", "الطاقة الشمسية"]}, {"u": "c3", "l": "c3.7", "a": 3, "h": "ما معنى «الدبال»؟", "v": "", "o": ["يمكن تعويضه", "طاقة من الشمس", "مخلوط من المعادن وفتات الصخور وأشياء أخرى", "بقايا النباتات والحيوانات المتحللة"]}, {"u": "c3", "l": "c3.7", "a": 1, "h": "ما الطاقة التي نستفيد منها من الشمس؟", "v": "", "o": ["الفحم", "الطاقة الشمسية", "طاقة الرياح", "النفط"]}, {"u": "c3", "l": "c3.8", "a": 3, "h": "أي الخلايا تحمل الأكسجين؟", "v": "", "o": ["البلازما", "الصفائح الدموية", "خلايا الدم البيضاء", "خلايا الدم الحمراء"]}, {"u": "c3", "l": "c3.8", "a": 2, "h": "أي مصطلح يدل على: موضع اتصال عظمين أو أكثر بعضها ببعض؟", "v": "", "o": ["الأوردة", "الجهاز", "المفصل", "الإخراج"]}, {"u": "c3", "l": "c3.9", "a": 0, "h": "أي الخلايا تتصدى للجراثيم؟", "v": "", "o": ["خلايا الدم البيضاء", "خلايا الدم الحمراء", "البلازما", "الصفائح"]}, {"u": "c3", "l": "c3.10", "a": 0, "h": "أي مصطلح يدل على: الأجزاء الرئيسة لمخلوق حي أو لشيء ما؟", "v": "", "o": ["التراكيب", "الثمرة", "المورد الطبيعي", "الوقود"]}, {"u": "c3", "l": "c3.11", "a": 1, "h": "ماذا تسبب حركة الصخور في الماء؟", "v": "", "o": ["تجميدها", "تفتيتها", "تلوينها", "تكبيرها"]}, {"u": "c3", "l": "c3.12", "a": 3, "h": "ما معنى «الأحفورة»؟", "v": "", "o": ["أثر مخلوق حي في مادة لينة تصلبت", "مخلوط من المعادن وفتات الصخور وأشياء أخرى", "الشيء الذي يتغير في التجربة", "أثر مخلوق حي عاش في الماضي البعيد"]}]}, "g5": {"name": "الصف الخامس الابتدائي", "code": "S5", "qs": [{"u": "c0", "l": "c0.1", "a": 3, "h": "عمل ميداني يعني:", "v": "", "o": ["نموذج بالحاسوب", "قراءة كتاب", "تجربة في المختبر فقط", "ملاحظة العالم الطبيعي"]}, {"u": "c0", "l": "c0.1", "a": 1, "h": "تنقل الملاريا:", "v": "", "o": ["الذباب", "أنثى بعوضة الأنوفيليس", "الجراد", "النمل"]}, {"u": "c0", "l": "c0.1", "a": 0, "h": "أي مصطلح يدل على: خطوات يتبعها العلماء للإجابة عن الأسئلة؟", "v": "", "o": ["الطريقة العلمية", "المتغير المستقل", "الفرضية", "المتغير التابع"]}, {"u": "c0", "l": "c0.2", "a": 2, "h": "ما معنى «ألاحظ»؟", "v": "", "o": ["أضع النتائج المحتملة", "أستعمل المعلومات للإجابة", "أستعمل حواسي لجمع معلومات", "خطوات لتحويل الأفكار إلى حلول حقيقية"]}, {"u": "c0", "l": "c0.2", "a": 2, "h": "مهارة تكوين فكرة من الحقائق:", "v": "", "o": ["أتواصل", "أجرب", "أستنتج", "أقيس"]}, {"u": "c0", "l": "c0.2", "a": 0, "h": "مهارة إيجاد الكتلة أو الزمن:", "v": "", "o": ["أقيس", "أصنف", "أستنتج", "أتواصل"]}, {"u": "c0", "l": "c0.3", "a": 3, "h": "قرص التسخين يبقى ساخناً:", "v": "", "o": ["ثانية", "لا يسخن", "أسبوعاً", "دقائق بعد فصل التيار"]}, {"u": "c0", "l": "c0.3", "a": 1, "h": "لا ألمس الحيوانات والنباتات:", "v": "", "o": ["إذا أحببتها", "دون موافقة المعلم", "بوجود الأم", "أبداً في البيت"]}, {"u": "c1", "l": "c1.1", "a": 0, "h": "الحيوانات التي ليس لها عمود فقري:", "v": "", "o": ["اللافقاريات", "الفقاريات", "الفطريات", "البدائيات"]}, {"u": "c1", "l": "c1.1", "a": 2, "h": "النباتات التي لها أزهار وبذور قاسية:", "v": "", "o": ["البكتيريا", "الطلائعيات", "مغطاة البذور", "اللاوعائية"]}, {"u": "c1", "l": "c1.1", "a": 1, "h": "أوسع مستوى في التصنيف:", "v": "", "o": ["النوع", "المملكة", "الفصيلة", "الجنس"]}, {"u": "c1", "l": "c1.2", "a": 3, "h": "عدد طوائف الفقاريات:", "v": "", "o": ["ثلاث", "خمس", "عشر", "سبع"]}, {"u": "c1", "l": "c1.2", "a": 2, "h": "لا نواة لها:", "v": "", "o": ["الحيوانات", "الطلائعيات", "البدائيات والبكتيريا", "الفطريات"]}, {"u": "c1", "l": "c1.2", "a": 0, "h": "الفطريات تحصل على غذائها من:", "v": "", "o": ["تحليل الميت والمتعفن", "الشمس", "الهواء", "البناء الضوئي"]}, {"u": "c1", "l": "c1.3", "a": 3, "h": "أي المخلوقات التالية تشبه النباتات بخواصها؟", "v": "", "o": ["البدائيات", "البكتيريا", "الطلائعيات", "الفطريات"]}, {"u": "c1", "l": "c1.3", "a": 1, "h": "الذي لا يصنف ضمن الممالك الست:", "v": "", "o": ["الفطريات", "الفيروسات", "النباتات", "البكتيريا"]}, {"u": "c1", "l": "c1.3", "a": 0, "h": "المخلوقات التي لها عمود فقري تسمى:", "v": "", "o": ["الفقاريات", "البدائيات", "الفطريات", "اللافقاريات"]}, {"u": "c1", "l": "c1.4", "a": 1, "h": "الحزازيات من النباتات:", "v": "", "o": ["الشجرية", "اللاوعائية", "البذرية", "المزهرة"]}, {"u": "c1", "l": "c1.4", "a": 3, "h": "ما معنى «النتح»؟", "v": "", "o": ["ينقل الماء والأملاح من الجذور", "نباتات تنتج أزهاراً", "مادة خضراء تمتص ضوء الشمس", "خروج الماء على هيئة بخار من أجزاء النبات"]}, {"u": "c1", "l": "c1.4", "a": 2, "h": "الصنوبر من:", "v": "", "o": ["مغطاة البذور", "الطحالب", "معراة البذور", "اللاوعائية"]}, {"u": "c1", "l": "c1.5", "a": 0, "h": "أوراق الصبار:", "v": "", "o": ["طويلة رفيعة تحفظ الماء", "عريضة رقيقة", "شمعية بلا ثغور", "كبيرة الثغور"]}, {"u": "c1", "l": "c1.5", "a": 1, "h": "يقلل الصبار فقد الماء بـ:", "v": "", "o": ["النمو السريع", "فتح الثغور ليلاً", "إغلاق الجذور", "فتح الأزهار"]}, {"u": "c1", "l": "c1.6", "a": 2, "h": "ما معنى «الفقاريات»؟", "v": "", "o": ["طبقة بين الخشب واللحاء", "صنع الغذاء", "حيوانات لها عمود فقري", "علم ترتيب المخلوقات في مجموعات"]}, {"u": "c1", "l": "c1.6", "a": 3, "h": "أي مصطلح يدل على: علم ترتيب المخلوقات في مجموعات؟", "v": "", "o": ["البناء الضوئي", "مملكة", "الوعائية", "التصنيف"]}, {"u": "c1", "l": "c1.7", "a": 3, "h": "إنتاج مخلوق حي من أب واحد:", "v": "", "o": ["إخصاب", "تحول", "تكاثر جنسي", "تكاثر لاجنسي"]}, {"u": "c1", "l": "c1.7", "a": 2, "h": "عدد الآباء في التكاثر الجنسي:", "v": "", "o": ["٣", "٠", "٢", "١"]}, {"u": "c1", "l": "c1.8", "a": 1, "h": "تكاثر البكتيريا سريع لأنها تتكاثر بـ:", "v": "", "o": ["الإخصاب", "الانقسام", "التحول", "التلقيح"]}, {"u": "c1", "l": "c1.9", "a": 0, "h": "تنتقل حبوب اللقاح من زهرة إلى زهرة أخرى في التلقيح:", "v": "", "o": ["الخلطي", "الخارجي", "الداخلي", "الذاتي"]}, {"u": "c1", "l": "c1.9", "a": 0, "h": "إخصاب الضفادع:", "v": "", "o": ["خارجي", "جنسي بلا أمشاج", "لا يحدث", "داخلي"]}, {"u": "c1", "l": "c1.10", "a": 2, "h": "أي مصطلح يدل على: مرحلة سكون؟", "v": "", "o": ["التكاثر الجنسي", "التحول", "العذراء", "الإخصاب"]}, {"u": "c1", "l": "c1.10", "a": 1, "h": "ينتج التنوع في الصفات:", "v": "", "o": ["التبرعم", "التكاثر الجنسي", "الانقسام", "التكاثر اللاجنسي"]}, {"u": "c2", "l": "c2.1", "a": 3, "h": "القراد على الكلب علاقة:", "v": "", "o": ["تكافل", "تعايش", "تبادل منفعة", "تطفل"]}, {"u": "c2", "l": "c2.1", "a": 3, "h": "النحلة والزهرة علاقة:", "v": "", "o": ["تعايش", "تطفل", "تنافس", "تبادل منفعة"]}, {"u": "c2", "l": "c2.1", "a": 1, "h": "علاقة يستفيد منها مخلوق دون إيذاء الآخر:", "v": "", "o": ["التطفل", "التعايش", "تبادل المنفعة", "الافتراس"]}, {"u": "c2", "l": "c2.2", "a": 0, "h": "أي مصطلح يدل على: خاصية تساعد المخلوق الحي على العيش في بيئته؟", "v": "", "o": ["التكيف", "التلون", "التشابه", "الحيوان المفترس"]}, {"u": "c2", "l": "c2.2", "a": 2, "h": "خف الجمل المسطح تكيف:", "v": "", "o": ["وراثي فقط", "سلوكي", "تركيبي", "مؤقت"]}, {"u": "c2", "l": "c2.2", "a": 0, "h": "ما معنى «التشابه»؟", "v": "", "o": ["تشابه شكل الحيوان ولونه مع شيء في بيئته", "نوع من التمويه يتشابه فيه لون الحيوان مع بيئته", "تقليد حيوان لحيوان آخر أكثر خطورة", "خاصية تساعد المخلوق الحي على العيش في بيئته"]}, {"u": "c2", "l": "c2.3", "a": 2, "h": "جذور القرم:", "v": "", "o": ["وتدية فقط", "مفقودة", "هوائية", "عميقة"]}, {"u": "c2", "l": "c2.3", "a": 3, "h": "بذور القرم:", "v": "", "o": ["تسقط ثم تنبت", "تنبت في الأعماق", "لا تنبت", "تنبت وهي عالقة بالأم"]}, {"u": "c2", "l": "c2.3", "a": 1, "h": "تحمي جذور القرم الشواطئ من:", "v": "", "o": ["الرياح فقط", "التآكل والانجراف", "المطر", "الحرارة"]}, {"u": "c2", "l": "c2.4", "a": 0, "h": "أرنب بني في بيئة ثلجية:", "v": "", "o": ["يسهل افتراسه", "يختفي", "يبقى آمناً", "يتجمد"]}, {"u": "c2", "l": "c2.4", "a": 3, "h": "العامل اللاحيوي:", "v": "", "o": ["الصبار", "الأفعى", "العصفور", "التربة"]}, {"u": "c2", "l": "c2.4", "a": 2, "h": "الجماعة الحيوية تضم:", "v": "", "o": ["العوامل اللاحيوية", "كل المخلوقات", "أفراد نوع واحد", "الأشياء غير الحية"]}, {"u": "c2", "l": "c2.5", "a": 1, "h": "تحول الماء إلى بخار:", "v": "", "o": ["الهطول", "التبخر", "التكثف", "النتح"]}, {"u": "c2", "l": "c2.5", "a": 2, "h": "الوقود الأحفوري:", "v": "", "o": ["الماء", "الشمس", "الفحم والنفط والغاز", "الرياح"]}, {"u": "c2", "l": "c2.6", "a": 1, "h": "الحلقة الشجرية الرقيقة تدل على:", "v": "", "o": ["حريق", "ظروف نمو غير مناسبة", "مطر غزير", "ظروف جيدة"]}, {"u": "c2", "l": "c2.6", "a": 0, "h": "من الأحداث الطبيعية المغيرة للنظام البيئي:", "v": "", "o": ["البراكين", "المبيدات", "قطع الأشجار", "المصانع"]}, {"u": "c2", "l": "c2.7", "a": 3, "h": "تحمي المها العربي:", "v": "", "o": ["المصانع", "المدن", "المزارع", "المحميات"]}, {"u": "c2", "l": "c2.7", "a": 0, "h": "اللون المميز للمها العربي:", "v": "", "o": ["أبيض ناصع", "أسود", "بني", "أحمر"]}, {"u": "c2", "l": "c2.8", "a": 3, "h": "أي مصطلح يدل على: انتقال الكربون؟", "v": "", "o": ["منقرضاً", "الدبال", "التبخر", "دورة الكربون"]}, {"u": "c2", "l": "c2.8", "a": 2, "h": "التعاقب الثانوي أسرع بسبب:", "v": "", "o": ["قلة الأحياء", "الصحراء", "وجود التربة", "كثرة الصخور"]}, {"u": "c2", "l": "c2.8", "a": 1, "h": "أي مصطلح يدل على: تعاقب في مجتمع دمر جزئياً؟", "v": "", "o": ["دورة الكربون", "التعاقب الثانوي", "دورة الماء", "التبخر"]}, {"u": "c3", "l": "c3.1", "a": 3, "h": "اللب الخارجي:", "v": "", "o": ["صلب", "غازي", "متجمد", "سائل"]}, {"u": "c3", "l": "c3.1", "a": 1, "h": "جهاز قياس عمق المحيط:", "v": "", "o": ["المجهر", "السبر الصوتي", "المسطرة", "الميزان"]}, {"u": "c3", "l": "c3.1", "a": 0, "h": "ما معنى «التضاريس»؟", "v": "", "o": ["المعالم الطبيعية لسطح الأرض", "صلب في مركز الأرض", "الجزء الصخري الصلب من سطح الأرض", "طبقة لدنة من الصخور الحارة تقع تحت القشرة"]}, {"u": "c3", "l": "c3.2", "a": 2, "h": "ما معنى «التعرية»؟", "v": "", "o": ["مقدار الطاقة التي يتحرر بها الزلزال (مقياس ريختر)", "أمواج بحرية ضخمة سببها زلزال في قاع المحيط", "نقل فتات الصخور والتربة من مكان إلى آخر", "اهتزاز قشرة الأرض"]}, {"u": "c3", "l": "c3.2", "a": 0, "h": "اهتزاز قشرة الأرض:", "v": "", "o": ["زلزال", "بركان", "تجوية", "ترسيب"]}, {"u": "c3", "l": "c3.2", "a": 2, "h": "الزيادة بدرجة واحدة تعني طاقة:", "v": "", "o": ["١٠ أضعاف", "ضعفين", "٣٠ ضعفاً", "٩٠٠ ضعف"]}, {"u": "c3", "l": "c3.2", "a": 1, "h": "يقيس قوة الزلزال مقياس:", "v": "", "o": ["سلزيوس", "ريختر", "كلفن", "فهرنهايت"]}, {"u": "c3", "l": "c3.3", "a": 3, "h": "البركان الهامد:", "v": "", "o": ["نشط", "قد يثور", "يثور الآن", "لا يتوقع ثورانه"]}, {"u": "c3", "l": "c3.3", "a": 0, "h": "الجزء الذي تعيش فيه المخلوقات:", "v": "", "o": ["الغلاف الحيوي", "الجوي", "الصخري", "المائي"]}, {"u": "c3", "l": "c3.3", "a": 3, "h": "سبب التسونامي:", "v": "", "o": ["الأعاصير", "البراكين", "العواصف", "الزلازل في المحيطات"]}, {"u": "c3", "l": "c3.4", "a": 2, "h": "المخلوقات البحرية المدفونة تكون:", "v": "", "o": ["الفحم الحجري", "الأحافير فقط", "النفط والغاز", "الحت"]}, {"u": "c3", "l": "c3.4", "a": 1, "h": "الألواح الشمسية تلتقط:", "v": "", "o": ["النفط", "طاقة الشمس", "الرياح", "المياه"]}, {"u": "c3", "l": "c3.5", "a": 0, "h": "الماء الجوفي يختزن في:", "v": "", "o": ["طبقات صخرية مسامية", "الأنهار", "السحب", "البحيرات"]}, {"u": "c3", "l": "c3.5", "a": 2, "h": "مراحل معالجة المياه تنتهي بـ:", "v": "", "o": ["التخثير", "الترسيب", "التعقيم", "التصفية"]}, {"u": "c3", "l": "c3.6", "a": 1, "h": "استنزاف الأوزون يسمح بوصول:", "v": "", "o": ["الهواء", "الأشعة الضارة", "المطر", "الماء"]}, {"u": "c3", "l": "c3.6", "a": 3, "h": "بحيرة تنشئها الدولة:", "v": "", "o": ["طبيعي", "جوفي", "ارتوازي", "خزان اصطناعي"]}, {"u": "c3", "l": "c3.7", "a": 0, "h": "صنع الغذاء في النباتات:", "v": "", "o": ["البناء الضوئي", "النتح", "التنفس", "التبخر"]}, {"u": "c3", "l": "c3.7", "a": 2, "h": "الأنواع الأولى في منطقة بلا حياة:", "v": "", "o": ["مجتمع الذروة", "المفترسة", "الأنواع الرائدة", "الفريسة"]}]}, "g1": {"name": "الصف الأول المتوسط", "code": "S1", "qs": [{"u": "c1", "l": "c1.1", "a": 1, "h": "ما معنى «الجاذبية»؟", "v": "", "o": ["تخمين أو تفسير منطقي محتمل لسؤال", "قوة طبيعية تبقي الأجسام على سطح الأرض", "قراءة سريعة للفصل قبل البدء بقراءته", "العلم طريقة منظمة لمعرفة العالم الطبيعي"]}, {"u": "c1", "l": "c1.1", "a": 0, "h": "أي مصطلح يدل على: قراءة سريعة للفصل قبل البدء بقراءته؟", "v": "", "o": ["نظرة عامة", "الجاذبية", "فرضية", "الفكرة العامة"]}, {"u": "c1", "l": "c1.2", "a": 3, "h": "طريقة لمعرفة العالم الطبيعي بالملاحظة وطرح الأسئلة:", "v": "", "o": ["القانون", "الفرضية", "النموذج", "العلم"]}, {"u": "c1", "l": "c1.2", "a": 2, "h": "العوامل التي يتم ضبطها ولا تتغير في التجربة:", "v": "", "o": ["الفرضيات", "المتغيرات التابعة", "الثوابت", "المتغيرات المستقلة"]}, {"u": "c1", "l": "c1.3", "a": 2, "h": "ما معنى «النموذج الحاسوبي»؟", "v": "", "o": ["فكرة أو مفهوم يصف كيف يفكر شخص ما في شيء", "نموذج يمكن لمسه، كنموذج الكرة الأرضية أو التركيب الداخلي للخلية", "نموذج يتم بناؤه ببرامج حاسوبية", "محاكاة لشيء ما أو لما يحدث في الطبيعة"]}, {"u": "c1", "l": "c1.3", "a": 3, "h": "خريطة الطقس نموذج:", "v": "", "o": ["مادي", "لفظي", "فكري", "حاسوبي"]}, {"u": "c1", "l": "c1.4", "a": 0, "h": "يتبقى الاستنتاج موثوقاً حتى:", "v": "", "o": ["تُستبعد التفسيرات الأخرى", "يعجب الناس", "يكرر مرة", "يقرؤه المعلم"]}, {"u": "c1", "l": "c1.4", "a": 1, "h": "ما معنى «التفكير الناقد»؟", "v": "", "o": ["تفسير منطقي مبني على الملاحظات والبيانات", "استخدام ما تعرفه لتقرر ما تصدقه من ادعاء", "تخمين مبني على ما سبق من ملاحظات", "معلومات يتم تجميعها أثناء البحث العلمي"]}, {"u": "c1", "l": "c1.5", "a": 3, "h": "ما معنى «ثوابت التجربة»؟", "v": "", "o": ["العامل الذي يتغير نتيجة تغيير المستقل", "العامل الذي يغيره المجرب", "المحاولة التي لا يغير فيها المستقل للمقارنة", "العوامل التي تبقى ثابتة طوال التجربة"]}, {"u": "c1", "l": "c1.6", "a": 2, "h": "أي مصطلح يدل على: ظاهرة إشعاع ناتجة عن نوى بعض الذرات؟", "v": "", "o": ["رؤية المملكة ٢٠٣٠", "جائزة نوبل", "النشاط الإشعاعي", "التقنية الحيوية"]}, {"u": "c1", "l": "c1.7", "a": 0, "h": "ما معنى «العلم»؟", "v": "", "o": ["طريقة لمعرفة العالم الطبيعي", "وصف لنمط يتكرر", "تفسير مبني على ملاحظات وتجارب", "عوامل لا تتغير في التجربة"]}, {"u": "c1", "l": "c1.8", "a": 1, "h": "القوة المحصلة لقوتين متعاكستين تساوي:", "v": "", "o": ["صفراً دائماً", "الفرق بينهما", "مجموعهما", "حاصل ضربهما"]}, {"u": "c1", "l": "c1.9", "a": 1, "h": "أي مصطلح يدل على: المسافة المقطوعة مقسومة على الزمن المستغرق؟", "v": "", "o": ["الرسم البياني للسرعة", "السرعة المتوسطة", "السرعة الثابتة", "السرعة اللحظية"]}, {"u": "c1", "l": "c1.10", "a": 2, "h": "قوة تعاكس اتجاه الحركة وتنشأ من تلامس السطوح:", "v": "", "o": ["الجاذبية", "القصور", "الاحتكاك", "الشد"]}, {"u": "c1", "l": "c1.11", "a": 3, "h": "ما معنى «القوة المحصلة»؟", "v": "", "o": ["دفع أو سحب", "مقاومة الجسم لتغيير حركته", "قوة ينقلها الحبل أو النابض", "مجموع القوى المؤثرة"]}, {"u": "c1", "l": "c1.12", "a": 0, "h": "ما معنى «الشغل»؟", "v": "", "o": ["يبذل شغل عندما تؤثر قوة في جسم فيتحرك في اتجاه القوة", "وحدة قياس الشغل", "أداة تسهل إنجاز العمل", "سطح مائل يسهل رفع الأجسام"]}, {"u": "c1", "l": "c1.13", "a": 1, "h": "أسرع مخلوق على اليابسة:", "v": "", "o": ["الأسد", "الفهد", "الحصان", "النمر"]}, {"u": "c1", "l": "c1.14", "a": 2, "h": "ما معنى «التسارع»؟", "v": "", "o": ["القوة الناتجة ÷ القوة المبذولة", "المسافة المقطوعة ÷ الزمن", "(ع٢ − ع١) ÷ ز", "ق × ف"]}, {"u": "c2", "l": "c2.1", "a": 0, "h": "المادة هي كل شيء:", "v": "", "o": ["له كتلة ويشغل حيزاً", "يلمس فقط", "يرى فقط", "له لون فقط"]}, {"u": "c2", "l": "c2.1", "a": 3, "h": "قدرة المواد على التأكسد تتعلق بالخواص:", "v": "", "o": ["الحجمية", "الفيزيائية فقط", "الشكلية", "الكيميائية"]}, {"u": "c2", "l": "c2.2", "a": 2, "h": "خاصية سحب الفلز أسلاكاً:", "v": "", "o": ["الغليان", "قابلية الطرق", "قابلية السحب", "الكثافة"]}, {"u": "c2", "l": "c2.2", "a": 3, "h": "أي مصطلح يدل على: درجة الحرارة التي تتحول عندها المادة من الصلبة إلى السائلة؟", "v": "", "o": ["الخاصية الفيزيائية", "التغير الفيزيائي", "المادة", "درجة الانصهار"]}, {"u": "c2", "l": "c2.3", "a": 1, "h": "صدأ الحديد تغير:", "v": "", "o": ["حجمي", "كيميائي", "شكلي", "فيزيائي"]}, {"u": "c2", "l": "c2.3", "a": 0, "h": "من دلائل التغير الكيميائي:", "v": "", "o": ["تصاعد غاز", "تقطيع الورق", "ذوبان الجليد", "تغير الحجم فقط"]}, {"u": "c2", "l": "c2.4", "a": 3, "h": "خاصية كيميائية:", "v": "", "o": ["الحجم", "الكتلة", "الكثافة", "الاشتعال"]}, {"u": "c2", "l": "c2.4", "a": 0, "h": "ما معنى «الخاصية الكيميائية»؟", "v": "", "o": ["تشير إلى قابلية المادة للتغير كيميائياً بما ينتج مادة جديدة", "تغير ينتج عنه مادة جديدة ولا يمكن الرجوع عنه بطرائق فيزيائية", "صفة يمكن ملاحظتها أو قياسها دون تغيير تركيب المادة", "مجموع كتل النواتج يساوي مجموع كتل المتفاعلات"]}, {"u": "c2", "l": "c2.5", "a": 2, "h": "أي مصطلح يدل على: مركز الذرة وتحتوي على البروتونات والنيوترونات؟", "v": "", "o": ["الذرة", "النيوترون", "النواة", "الإلكترون"]}, {"u": "c2", "l": "c2.6", "a": 1, "h": "أي مصطلح يدل على: جسيم موجب الشحنة في النواة؟", "v": "", "o": ["النواة", "البروتون", "الذرة", "قانون حفظ المادة"]}, {"u": "c2", "l": "c2.7", "a": 0, "h": "أي مصطلح يدل على: مادة مكونة من نوع واحد من الذرات؟", "v": "", "o": ["العنصر", "المركب", "النظائر", "العدد الذري"]}, {"u": "c2", "l": "c2.8", "a": 1, "h": "أنابيب الاختبار تسخن في:", "v": "", "o": ["الثلاجة", "كأس ماء يغلي", "الشمس", "اللهب مباشرة"]}, {"u": "c2", "l": "c2.9", "a": 2, "h": "أي مصطلح يدل على: عناصر مرتبطة كيميائياً؟", "v": "", "o": ["النظير المشع", "العنصر", "المركب", "المخلوط"]}, {"u": "c2", "l": "c2.10", "a": 3, "h": "خليط غير متجانس:", "v": "", "o": ["سبيكة الذهب", "الهواء", "عصير التفاح", "السلطة"]}, {"u": "c2", "l": "c2.11", "a": 1, "h": "ما معنى «شادويك»؟", "v": "", "o": ["عناصر بين الفلزات واللافلزات", "مكتشف النيوترون", "عناصر صلبة لامعة موصلة", "صاحب فكرة الذرة"]}, {"u": "c3", "l": "c3.1", "a": 0, "h": "من الصخور الرسوبية:", "v": "", "o": ["الفحم", "الجرانيت", "البازلت", "الرخام"]}, {"u": "c3", "l": "c3.1", "a": 2, "h": "أي مصطلح يدل على: خاصية بعض المعادن في الإضاءة عند تعرضها للأشعة فوق البنفسجية؟", "v": "", "o": ["المعدن", "السبب", "الفلورية", "الصخر"]}, {"u": "c3", "l": "c3.2", "a": 3, "h": "أي مصطلح يدل على: معدن أو صخر يحتوي على مادة مفيدة بكمية تكفي لاستخراجها؟", "v": "", "o": ["البلورة", "المعدن", "المخدش", "الخام"]}, {"u": "c3", "l": "c3.2", "a": 0, "h": "صهير صخري تحت الأرض:", "v": "", "o": ["الصهارة", "اللابة", "الخام", "البلورة"]}, {"u": "c3", "l": "c3.3", "a": 3, "h": "ما معنى «الحفرية»؟", "v": "", "o": ["صخر يتكون من تراص الرواسب وتلاحمها", "صهارة تخرج إلى سطح الأرض", "شكل حبيبات الصخر وحجمها وترتيبها", "بقايا أو آثار كائن حي قديم محفوظة في الصخر"]}, {"u": "c3", "l": "c3.3", "a": 1, "h": "صخور تتكون من تبريد الصهارة:", "v": "", "o": ["رسوبية", "نارية", "متحولة", "فتاتية"]}, {"u": "c3", "l": "c3.4", "a": 2, "h": "نموذج يصف تحول الصخور:", "v": "", "o": ["دورة الحياة", "دورة الكربون", "دورة الصخور", "دورة الماء"]}, {"u": "c3", "l": "c3.4", "a": 1, "h": "ما معنى «الصخر المتحول»؟", "v": "", "o": ["تفتت الصخور ونقلها", "يتكون بالضغط والحرارة", "عمليات تحول الصخر من نوع إلى آخر باستمرار", "يتكون من تبرد الصهارة"]}, {"u": "c3", "l": "c3.5", "a": 0, "h": "أداة تعيين المخدش:", "v": "", "o": ["لوح الخدش", "الميزان", "المخبار", "المجهر"]}, {"u": "c3", "l": "c3.5", "a": 3, "h": "مقياس قساوة المعادن:", "v": "", "o": ["ريختر", "كلفن", "سلزيوس", "موهس"]}, {"u": "c3", "l": "c3.6", "a": 2, "h": "ما معنى «الصخر الرسوبي»؟", "v": "", "o": ["فلز متين خفيف رمزه Ti عدده الذري ٢٢", "معدن يحتوي مادة مفيدة تستخرج", "من الرواسب", "من الصهارة"]}, {"u": "c3", "l": "c3.6", "a": 3, "h": "التيتانيوم مقارنة بالفولاذ:", "v": "", "o": ["مثله", "أضعف وأثقل", "أثقل", "أقوى وأخف"]}, {"u": "c3", "l": "c3.7", "a": 2, "h": "المعادن جميعها:", "v": "", "o": ["عضوية", "غازية", "مواد غير عضوية صلبة", "سائلة"]}, {"u": "c3", "l": "c3.8", "a": 0, "h": "ما معنى «الصفائح»؟", "v": "", "o": ["قطع القشرة العلوية للأرض المتحركة", "تكوينات ارتفاعها كبير نتجت عن قوى باطن الأرض", "صياغة الحقائق المهمة في جمل قصيرة", "المواقع التي تلتقي عندها الصفائح"]}, {"u": "c3", "l": "c3.9", "a": 1, "h": "اللب الداخلي:", "v": "", "o": ["سائل", "صلب", "بلازمي", "غازي"]}, {"u": "c3", "l": "c3.10", "a": 3, "h": "جبال الطي سببها قوى:", "v": "", "o": ["الشد", "الرياح", "الجاذبية", "الضغط"]}, {"u": "c3", "l": "c3.11", "a": 0, "h": "الجليد المتجمد في الشقوق:", "v": "", "o": ["يمدد ويكسر الصخر", "لا يؤثر", "يغير لونه", "يذيب الصخر"]}, {"u": "c3", "l": "c3.12", "a": 1, "h": "ما معنى «الحت»؟", "v": "", "o": ["حركة الماء الذي يجري على سطح الأرض", "تآكل الصخور بفعل الرمال التي تحملها الرياح", "رواسب مثلثة الشكل عند مصب النهر", "تل من الرمال ترسبه الرياح"]}, {"u": "c3", "l": "c3.13", "a": 2, "h": "ما معنى «التوازن»؟", "v": "", "o": ["الجزء داخل الماء", "الجزء الظاهر فوق الماء", "تعادل قوة الطفو مع الوزن", "جسم يطفو فوق سطح الماء"]}, {"u": "c3", "l": "c3.14", "a": 0, "h": "جبال عسير من الجبال:", "v": "", "o": ["الناهضة القديمة", "الجليدية", "الحديثة", "البركانية"]}, {"u": "c3", "l": "c3.15", "a": 1, "h": "القوة التي تسبب تباعد الصفائح:", "v": "", "o": ["القص", "الشد", "التوازن", "الضغط"]}, {"u": "c3", "l": "c3.16", "a": 2, "h": "المادة الصلبة التي تتكون من أنماط متكررة من الذرات:", "v": "", "o": ["الصخر", "الخام", "البلورة", "الحجر الثمين"]}, {"u": "c3", "l": "c3.17", "a": 3, "h": "ما معنى «الفرضية»؟", "v": "", "o": ["مخطط يبين العلاقة بين الأفكار", "افتراض مسبق مبني على المشاهدات والتجارب", "منهجية منطقية لحل المشكلات", "تفسير محتمل مبني على معارف سابقة"]}, {"u": "c3", "l": "c3.18", "a": 2, "h": "درجة تجمد الماء:", "v": "", "o": ["−١٠ °س", "١٠٠ °س", "صفر °س", "٥٠ °س"]}, {"u": "c3", "l": "c3.19", "a": 3, "h": "فوهة الأنبوب أثناء التسخين:", "v": "", "o": ["نحو زميلك", "نحو الطاولة", "نحوك", "تبعد عنك وعن زملائك"]}]}};
+document.title='الاختبار الشامل — الفصل الدراسي الأول — '+SB.ar;document.getElementById('xtl').textContent='📝 الاختبار الشامل — '+SB.ar+' — الفصل الدراسي الأول';
+const ST=Object.keys(STAGES);let CUR=localStorage.getItem(SB.pfx+'xm_stage')||ST[0];if(!STAGES[CUR])CUR=ST[0];
+const HK='xm_hdr_v1';let HD={};try{HD=JSON.parse(localStorage.getItem(HK)||'{}')}catch(e){}
+const AD='٠١٢٣٤٥٦٧٨٩',ad=n=>String(n).replace(/[0-9]/g,d=>AD[d]),LET=['أ','ب','ج','د'];
+function ed(k,def,gl){const kk=gl?k:SB.pfx+CUR+':'+k;const v=HD[kk]!=null?HD[kk]:def;return `<span contenteditable data-k="${kk}" spellcheck="false">${v}</span>`}
+function head(st,full,pg){
+  if(!full)return `<div class="xs"><span>${ed('title2','اختبار الفصل الدراسي الأول (الشامل) — '+SB.ar)}</span><span>${st.name} — الصفحة ${ad(pg)} من ٤</span></div>`;
+  return `<div class="xh"><div class="r1"><div>المملكة العربية السعودية<br>وزارة التعليم<br>إدارة التعليم: ${ed('edu','..................',1)}<br>المدرسة: ${ed('school','..................',1)}</div>
+  <div class="logo">${ed('logo','الشعار',1)}</div>
+  <div>المادة: ${SB.ar}<br>الصف: ${ed('grade',st.name.replace(/^الصف /,''))}<br>الزمن: ${ed('time','ساعة ونصف',1)}<br>التاريخ: ${ed('date','..../..../....',1)}</div></div>
+  <h1>${ed('title','اختبار الفصل الدراسي الأول (الشامل) — '+SB.ar,0)}</h1>
+  <div class="r3"><div class="nm">اسم الطالب: <span contenteditable data-k="__name" spellcheck="false">&nbsp;</span></div><div>الفصل: <span contenteditable spellcheck="false" style="min-width:16mm">&nbsp;</span></div><div>الدرجة: <span style="display:inline-block;border:1px solid #000;border-radius:2mm;padding:0 3mm;min-width:20mm;text-align:center">&nbsp;</span> / ${ad(st.qs.length)}</div></div></div>
+  <div class="xins">${ed('ins','لكل سؤال إجابة واحدة صحيحة. ظلّل الدائرة المناسبة في «ورقة التظليل» بالكامل بقلم داكن.',1)}</div>`}
+function qHTML(q,i){const L=q.o.map(x=>x.replace(/<[^>]+>/g,'').length),mx=Math.max(...L),cls=/<svg|<img|class="(vis|blk|tenf)/.test(q.o.join(''))?'o2':SB.key==='en'?(mx<=(q.o.some(x=>/[A-Za-z]/.test(x.replace(/<[^>]+>/g,'')))?6:8)?'o4':mx<=14?'o2':'o1'):mx<=8?'o4':mx<=26?'o2':'o1';
+  return `<div class="xq"><div class="n">${ad(i+1)}</div><div class="b"><div class="qt">${q.v||''}${q.h}</div><div class="xo ${cls}">${q.o.map((x,j)=>`<span><i>${LET[j]})</i><span>${x}</span></span>`).join('')}</div></div></div>`}
+function buildQ(st,scale){
+  document.documentElement.style.setProperty('--s',scale);const pages=[];
+  for(let p=0;p<4;p++){const d=document.createElement('div');d.className='xp';d.innerHTML=`<div class="x-in">${head(st,p===0,p+1)}<div class="xc"><div class="xcol"></div><div class="xcol"></div></div></div><div class="xnote">${st.name} — اختبار ${SB.ar} الشامل ف١ — ${ad(st.qs.length)} سؤالاً</div>`;pages.push(d)}
+  const host=document.getElementById('xpages');pages.forEach(p=>host.appendChild(p));
+  const cols=[...host.querySelectorAll('.xp .xcol')];let ci=0,ok=true;
+  for(let i=0;i<st.qs.length;i++){const t=document.createElement('div');t.innerHTML=qHTML(st.qs[i],i);const el=t.firstChild;cols[ci].appendChild(el);
+    if(cols[ci].scrollHeight>cols[ci].clientHeight+1){cols[ci].removeChild(el);ci++;if(ci>=cols.length){ok=false;break}cols[ci].appendChild(el);if(cols[ci].scrollHeight>cols[ci].clientHeight+1){ok=false;break}}}
+  if(ok){let used=0,cap=0;cols.forEach((c,k)=>{if(k<ci)c.classList.add('sp');cap+=c.clientHeight;used+=[...c.children].reduce((a,e)=>a+e.offsetHeight,0)});window.__fill=used/cap}
+  return{ok,pages}}
+function buildSheet(st){const d=document.createElement('div');d.className='xp xsh';
+  d.innerHTML=OMR.sheetSVG(st.qs.length,st.code,i=>ad(i))+
+  `<div class="tx" style="right:0;left:0;top:13mm;text-align:center;font-size:13pt">${ed('stitle','نموذج الإجابة — اختبار '+SB.ar+' للفصل الدراسي الأول',0)}</div>
+   <div class="tx" style="right:0;left:0;top:21mm;text-align:center;font-size:10.5pt">${ed('sgrade',st.name,0)} — ${ad(st.qs.length)} سؤالاً</div>
+   <div class="tx" style="right:18mm;left:18mm;top:56mm;font-size:10pt;display:flex;gap:6mm;align-items:baseline"><span>اسم الطالب: <span contenteditable style="min-width:80mm;border-bottom:1px solid #000">&nbsp;</span></span><span>الفصل: <span contenteditable style="min-width:20mm;border-bottom:1px solid #000">&nbsp;</span></span></div>
+   <div class="tx" style="right:18mm;left:18mm;top:64mm;font-size:8.2pt;font-weight:700;text-align:center">ظلّل الدائرة كاملةً بقلم حبر داكن أو رصاص HB • دائرة واحدة فقط لكل سؤال • لا تُغطِّ المربعات السوداء ولا الباركود • لا تطوِ الورقة</div>`;
+  return d}
+function buildKey(st){const d=document.createElement('div');d.className='xp xkey';let rows='';const n=st.qs.length,per=Math.ceil(n/3);
+  let t='';for(let r=0;r<per;r++){t+='<tr>';for(let c=0;c<3;c++){const i=c*per+r;t+=i<n?`<td>${ad(i+1)}</td><td><b>${LET[st.qs[i].a]}</b></td>`:'<td></td><td></td>'}t+='</tr>'}
+  d.innerHTML=`<div class="x-in"><div class="xs"><span>مفتاح الإجابة — للمعلم</span><span>${st.name}</span></div><table><tr>${'<th>السؤال</th><th>الإجابة</th>'.repeat(3)}</tr>${t}</table></div>`;return d}
+function render(){
+  localStorage.setItem(SB.pfx+'xm_stage',CUR);const st=STAGES[CUR];document.getElementById('xpages').innerHTML='';
+  document.querySelectorAll('#xtabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===CUR));
+  const host=document.getElementById('xpages');
+  if(cQ.checked){let sc=1,r;for(;sc>=.7;sc-=.03){host.innerHTML='';r=buildQ(st,sc);if(r.ok)break}window.__scale=sc;window.__ok=r.ok}
+  if(cS.checked)host.appendChild(buildSheet(st));
+  if(cK.checked)host.appendChild(buildKey(st));
+  host.querySelectorAll('[contenteditable]').forEach(e=>{e.addEventListener('input',()=>{const k=e.dataset.k;if(!k||k==='__name')return;HD[k]=e.innerHTML;localStorage.setItem(HK,JSON.stringify(HD));
+     host.querySelectorAll('[data-k="'+k+'"]').forEach(o=>{if(o!==e)o.innerHTML=e.innerHTML})})})}
+const tabs=document.getElementById('xtabs');ST.forEach(k=>{const b=document.createElement('button');b.dataset.s=k;b.textContent=STAGES[k].name;b.onclick=()=>{CUR=k;render()};tabs.appendChild(b)});
+const cQ=document.getElementById('cQ'),cS=document.getElementById('cS'),cK=document.getElementById('cK');[cQ,cS,cK].forEach(c=>c.onchange=render);
+document.getElementById('xprint').onclick=()=>window.print();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(render);
+</script></body></html>

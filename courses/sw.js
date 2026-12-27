@@ -1,5 +1,5 @@
-const V='rihlat-v4';
-const FILES=['./','./index.html','./g2.html','./g3.html','./g5.html','./g1.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon.png'];
+const V='rihlat-v10';
+const FILES=['./','./index.html','./g2.html','./g3.html','./g5.html','./g1.html','./exam.html','./exam_en.html','./exam_a.html','./exam_sc.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

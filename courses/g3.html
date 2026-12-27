@@ -1185,7 +1185,7 @@ VA.forEach(v=>addVis(v[0],v[1],v[2],'a'));
 })();
 
 (()=>{
-const N=['سالم','ماجد','نورة','سارة','خالد','ريم','فهد','لينا','عمر','هند'];const nme=()=>pick(N);
+const N=['سالم','ماجد','خالد','فهد','عمر','سلطان','ياسر','راشد','بدر','فيصل'];const nme=()=>pick(N);
 const PN=['الآحاد','العشرات','المئات','الآلاف','عشرات الآلاف'];
 const L1=[],L2=[],VQ=[];
 const dig=(n,i)=>Math.floor(n/Math.pow(10,i))%10;
@@ -1251,7 +1251,7 @@ g:[()=>{const a=R(11,99),b=R(11,99);return nm(sum(a,b),a+b,'')},()=>{const a=R(1
 s:[()=>{const a=R(21,79),b=R(21,79);return nm(`مع ${nme()} ${a} ريالاً ومع أخيه ${b}. كم معهما؟`,a+b,'')},()=>{const a=R(21,79),b=R(21,79);return nm(`في المدرسة ${a} طالباً و ${b} طالبة. كم العدد؟`,a+b,'')}]}));
 L2.push(ML({t:'مهارة حل المسألة: استعمال الخطوات الأربع (جمع)',ic:'🪜',goal:'أطبق الخطوات الأربع على مسائل الجمع',vocab:[['افهم','ماذا أعرف؟'],['خطط','أي عملية؟'],['حل','أحسب'],['تحقق','أراجع']],
 cards:[['1️⃣','افهم',`<p>أقرأ المسألة وأحدد الأعداد.</p>`],['2️⃣','خطط',`<p>كلمة «معاً» أو «الكل» تعني جمعاً.</p>`],['3️⃣','حل',`<p>أجمع الأعداد.</p>`],['4️⃣','تحقق',`<p>أقدّر لأتأكد.</p>`]],
-g:[()=>{const a=R(20,90),b=R(20,90);return nm(`زرعت ${nme()} ${a} شجرة، وزرع صديقه ${b}. كم شجرة زرعا؟`,a+b,'')},()=>{const a=R(100,400),b=R(100,400);return nm(`في المتجر ${a} علبة حليب و ${b} علبة عصير. كم علبة؟`,a+b,'')},()=>ord('رتّب الخطوات:',['افهم','خطط','حل','تحقق'],''),()=>mc('في خطوة «تحقق» أستعمل:','التقدير',['اللعب','النوم','الرسم'],'')],
+g:[()=>{const a=R(20,90),b=R(20,90);return nm(`زرع ${nme()} ${a} شجرة، وزرع صديقه ${b}. كم شجرة زرعا؟`,a+b,'')},()=>{const a=R(100,400),b=R(100,400);return nm(`في المتجر ${a} علبة حليب و ${b} علبة عصير. كم علبة؟`,a+b,'')},()=>ord('رتّب الخطوات:',['افهم','خطط','حل','تحقق'],''),()=>mc('في خطوة «تحقق» أستعمل:','التقدير',['اللعب','النوم','الرسم'],'')],
 s:[()=>{const a=R(20,90),b=R(20,90);return nm(`قرأ طالب ${a} صفحة ثم ${b}. كم صفحة قرأ؟`,a+b,'')}]}));
 L2.push(ML({t:'جمع الأعداد المكونة من ثلاثة أرقام',ic:'💯',goal:'أجمع عددين من ثلاثة أرقام',vocab:[['المجموع','ناتج الجمع']],
 cards:[['💯','التقدير',`<p>${M('١٢٧ + ٦٨')}: أقرّب ١٢٧ ← ١٣٠ و ٦٨ ← ٧٠ ← المجموع ≈ ٢٠٠.</p>`],['♻️','أجمع الآحاد ثم العشرات والمئات',`<p><b>الخطوة ١:</b> أجمع الآحاد: ٧ + ٨ = ١٥ آحاداً ← أعيد تجميعها إلى ١ عشرة و ٥ آحاد.</p><p><b>الخطوة ٢:</b> أجمع العشرات والمئات: ١ + ٢ + ٦ = ٩ عشرات، ثم أنزل المئة ← <b>١٩٥</b></p>`],['✅','أتحقق',`<p>١٩٥ قريب من ٢٠٠ ← الجواب معقول.</p>`]],
@@ -1263,7 +1263,7 @@ VQ.forEach(v=>addVis(v[0],v[1],v[2]));
 })();
 
 (()=>{
-const N=['سالم','ماجد','نورة','سارة','خالد','ريم','فهد','لينا','عمر','هند'];const nme=()=>pick(N);
+const N=['سالم','ماجد','خالد','فهد','عمر','سلطان','ياسر','راشد','بدر','فيصل'];const nme=()=>pick(N);
 const dif=(a,b)=>M(`${a} − ${b} = ؟`);const mul=(a,b)=>M(`${a} × ${b} = ؟`);
 const VQ=[],L3=[],L4=[],L5=[];
 /* ===== الفصل ٣: الطرح ===== */
@@ -3210,6 +3210,237 @@ if(G.e4&&G.e4.length)reg('en',{id:'e4',n:4,title:'Unit 4: Chores',color:'#b45309
 if(G.e5&&G.e5.length)reg('en',{id:'e5',n:5,title:'Unit 5: Yesterday and Today',color:'#db2777',icon:'⏰',lessons:G.e5});
 if(G.e6&&G.e6.length)reg('en',{id:'e6',n:6,title:'Unit 6: Jobs',color:'#ea580c',icon:'👩‍🚀',lessons:G.e6});
 if(G.e7&&G.e7.length)reg('en',{id:'e7',n:7,title:'Phonics Practice & Picture Dictionary',color:'#0d9488',icon:'📚',lessons:G.e7});
+})();
+
+/* ===== OMR ===== */
+/* ===== OMR: تخطيط ورقة التظليل + الباركود + قراءة الصورة (بدون اعتماد على DOM) ===== */
+const OMR=(()=>{
+const C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnwww','R':'wnnnnnwwn','S':'nnwnnnwwn','T':'nnnnwnwwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'wwwnnnnnn','X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnnwnn',' ':'nwwnnnwnn','*':'nwnnwnwnn'};
+const REV={};Object.keys(C39).forEach(k=>REV[C39[k]]=k);
+const A43='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+const chk=t=>{let s=0;for(const c of t)s+=A43.indexOf(c);return A43[s%43]};
+const full=code=>code+chk(code);
+function widths(text){const s='*'+text+'*',o=[];s.split('').forEach((ch,i)=>{const p=C39[ch];for(let k=0;k<9;k++)o.push(p[k]==='w'?3:1);if(i<s.length-1)o.push(1)});return o}
+const MARKS=[[11,11],[199,11],[199,286],[11,286]]; // TL,TR,BR,BL مراكز المربعات السوداء (مم)
+const BR=2.5, U=0.85; // نصف قطر الدائرة، وحدة الباركود
+function spec(N,code){
+  const cols=Math.max(1,Math.ceil(N/25)),rows=Math.ceil(N/cols),colW=178/cols,bp=Math.min(9.5,(colW-16)/4);
+  const bub=[],num=[];
+  for(let i=0;i<N;i++){const c=Math.floor(i/rows),r=i%rows,right=194-c*colW,y=84+r*7.6+Math.floor(r/5)*2;
+    num.push([right-3.2,y]);bub.push([0,1,2,3].map(j=>[right-12-j*bp,y]))}
+  const w=widths(full(code)),tw=w.reduce((a,b)=>a+b,0)*U,bx=105-tw/2;
+  const hdr=[];for(let c=0;c<cols;c++){const right=194-c*colW;hdr.push([0,1,2,3].map(j=>[right-12-j*bp,77]))}
+  return{N,cols,rows,colW,bp,bub,num,hdr,marks:MARKS,R:BR,bar:{x:bx,y:30,w:tw,h:14,u:U,widths:w,text:full(code)}}
+}
+function sheetSVG(N,code,ink){
+  const s=spec(N,code),L=['أ','ب','ج','د'];let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm" style="display:block;position:absolute;inset:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif" direction="ltr">`;
+  s.marks.forEach(m=>o+=`<rect x="${m[0]-4}" y="${m[1]-4}" width="8" height="8" fill="#000"/>`);
+  o+=`<rect x="${s.bar.x-6}" y="${s.bar.y-2}" width="${s.bar.w+12}" height="${s.bar.h+10}" fill="#fff"/>`;
+  let x=s.bar.x;s.bar.widths.forEach((w,i)=>{if(i%2===0)o+=`<rect x="${x.toFixed(3)}" y="${s.bar.y}" width="${(w*U).toFixed(3)}" height="${s.bar.h}" fill="#000"/>`;x+=w*U});
+  o+=`<text x="105" y="${s.bar.y+s.bar.h+5}" font-size="3.4" text-anchor="middle" fill="#000">${s.bar.text.slice(0,-1)}</text>`;
+  s.hdr.forEach(h=>h.forEach((p,j)=>o+=`<text x="${p[0]}" y="${p[1]+1.2}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#000">${L[j]}</text>`));
+  s.bub.forEach((b,i)=>{o+=`<text x="${s.num[i][0]}" y="${s.num[i][1]+1.3}" font-size="3.6" font-weight="700" text-anchor="middle" fill="#000">${ink?ink(i+1):i+1}</text>`;b.forEach(p=>o+=`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r="${BR-.2}" fill="none" stroke="#000" stroke-width=".4"/>`)});
+  return o+'</svg>'}
+/* ---------- قراءة الصورة ---------- */
+function solveH(src,dst){ // يربط src(مم) → dst(بكسل)
+  const A=[],b=[];for(let i=0;i<4;i++){const [X,Y]=src[i],[x,y]=dst[i];A.push([X,Y,1,0,0,0,-x*X,-x*Y]);b.push(x);A.push([0,0,0,X,Y,1,-y*X,-y*Y]);b.push(y)}
+  const n=8;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+    if(Math.abs(A[i][i])<1e-12)return null;for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+  const h=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*h[c];h[i]=s/A[i][i]}
+  return h}
+const proj=(h,X,Y)=>{const d=h[6]*X+h[7]*Y+1;return[(h[0]*X+h[1]*Y+h[2])/d,(h[3]*X+h[4]*Y+h[5])/d]};
+function samp(g,w,h,x,y){if(x<0||y<0||x>w-1||y>h-1)return 255;const x0=x|0,y0=y|0,x1=Math.min(x0+1,w-1),y1=Math.min(y0+1,h-1),fx=x-x0,fy=y-y0;
+  return(g[y0*w+x0]*(1-fx)+g[y0*w+x1]*fx)*(1-fy)+(g[y1*w+x0]*(1-fx)+g[y1*w+x1]*fx)*fy}
+function toGray(d,w,h){const g=new Uint8ClampedArray(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g}
+function findMarks(g,w,h){
+  const ii=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=g[y*w+x];ii[(y+1)*(w+1)+x+1]=ii[y*(w+1)+x+1]+r}}
+  const rad=Math.max(10,Math.round(Math.max(w,h)/30)),m=new Uint8Array(w*h);
+  for(let y=0;y<h;y++){const y0=Math.max(0,y-rad),y1=Math.min(h,y+rad+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-rad),x1=Math.min(w,x+rad+1);
+    const s=ii[y1*(w+1)+x1]-ii[y0*(w+1)+x1]-ii[y1*(w+1)+x0]+ii[y0*(w+1)+x0],mean=s/((x1-x0)*(y1-y0));
+    if(g[y*w+x]<mean*0.6&&g[y*w+x]<130)m[y*w+x]=1}}
+  const cand=[],st=[];
+  for(let i=0;i<m.length;i++)if(m[i]===1){let minx=w,maxx=0,miny=h,maxy=0,a=0,sx=0,sy=0;m[i]=2;st.push(i);
+    while(st.length){const p=st.pop(),px=p%w,py=(p/w)|0;a++;sx+=px;sy+=py;if(px<minx)minx=px;if(px>maxx)maxx=px;if(py<miny)miny=py;if(py>maxy)maxy=py;
+      if(px>0&&m[p-1]===1){m[p-1]=2;st.push(p-1)}if(px<w-1&&m[p+1]===1){m[p+1]=2;st.push(p+1)}if(py>0&&m[p-w]===1){m[p-w]=2;st.push(p-w)}if(py<h-1&&m[p+w]===1){m[p+w]=2;st.push(p+w)}}
+    const bw=maxx-minx+1,bh=maxy-miny+1;if(bw<8||bh<8||bw>w/4||bh>h/4)continue;const ar=bw/bh;if(ar<.65||ar>1.55)continue;if(a/(bw*bh)<.78)continue;
+    cand.push({x:sx/a,y:sy/a,a,bw,bh})}
+  cand.sort((p,q)=>q.a-p.a);const top=cand.slice(0,12);let best=null;
+  const order=ps=>{const cx=ps.reduce((s,p)=>s+p.x,0)/4,cy=ps.reduce((s,p)=>s+p.y,0)/4;return ps.slice().sort((p,q)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(q.y-cy,q.x-cx))};
+  for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++)for(let c=b+1;c<top.length;c++)for(let d=c+1;d<top.length;d++){
+    const ps=[top[a],top[b],top[c],top[d]],ars=ps.map(p=>p.a);if(Math.max(...ars)/Math.min(...ars)>2.6)continue;
+    const o=order(ps);let A=0;for(let i=0;i<4;i++){const p=o[i],q=o[(i+1)%4];A+=p.x*q.y-q.x*p.y}A=Math.abs(A)/2;
+    const L=[0,1,2,3].map(i=>Math.hypot(o[i].x-o[(i+1)%4].x,o[i].y-o[(i+1)%4].y));const s1=(L[0]+L[2])/2,s2=(L[1]+L[3])/2,ra=Math.min(s1,s2)/Math.max(s1,s2);
+    if(ra<.5||ra>.9)continue;if(!best||A>best.A)best={A,o}}
+  return best?best.o:null}
+function decodeBar(g,w,h,H,sp){
+  const b=sp.bar,x0=b.x-4,x1=b.x+b.w+4,step=.1,vals=[];
+  for(let X=x0;X<=x1;X+=step){let s=0;for(let k=0;k<5;k++){const p=proj(H,X,b.y+2+k*(b.h-4)/4);s+=samp(g,w,h,p[0],p[1])}vals.push(s/5)}
+  const so=vals.slice().sort((p,q)=>p-q),lo=so[Math.floor(so.length*.04)],hi=so[Math.floor(so.length*.96)];if(hi-lo<40)return null;const th=(lo+hi)/2;
+  const runs=[];let cur=vals[0]<th,len=0;vals.forEach(v=>{const d=v<th;if(d===cur)len++;else{runs.push([cur,len*step]);cur=d;len=1}});runs.push([cur,len*step]);
+  let i=runs.findIndex(r=>r[0]&&r[1]>b.u*.5);if(i<0)return null;const el=runs.slice(i).map(r=>r[1]<2*b.u?'n':'w');
+  let out='',pos=0;while(pos+9<=el.length){const k=REV[el.slice(pos,pos+9).join('')];if(!k)return null;out+=k;pos+=10;if(k==='*'&&out.length>1)break}
+  if(out.length<4||out[0]!=='*'||out[out.length-1]!=='*')return null;const t=out.slice(1,-1);if(t.length<2||chk(t.slice(0,-1))!==t[t.length-1])return null;return t.slice(0,-1)}
+function readBubbles(g,w,h,H,sp){
+  const d=[];
+  sp.bub.forEach(row=>{const r=[];row.forEach(p=>{let si=0,ni=0;const ins=[[0,0]];[.7,1.3,1.7].forEach(rr=>{for(let k=0;k<8;k++){const t=k*Math.PI/4+rr;ins.push([rr*Math.cos(t),rr*Math.sin(t)])}});
+    ins.forEach(q=>{const c=proj(H,p[0]+q[0],p[1]+q[1]);si+=samp(g,w,h,c[0],c[1]);ni++});
+    const bgv=[];[3.5,3.9].forEach(rr=>{for(let k=0;k<16;k++){const t=k*Math.PI/8+rr;const c=proj(H,p[0]+rr*Math.cos(t),p[1]+rr*Math.sin(t));bgv.push(samp(g,w,h,c[0],c[1]))}});
+    bgv.sort((a,b)=>a-b);const bg=(bgv[Math.floor(bgv.length*.6)]+bgv[Math.floor(bgv.length*.8)])/2;r.push(Math.max(0,Math.min(1,(bg-si/ni)/Math.max(bg,40))))});d.push(r)});
+  const all=d.flat().slice().sort((a,b)=>a-b),base=all[Math.floor(all.length*.5)]||0;
+  const ans=d.map(r=>{const e=r.map(v=>Math.max(0,v-base)),o=e.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+    if(o[0][0]<.14)return -1;if(o[1][0]>.14&&o[1][0]>.55*o[0][0])return -2;return o[0][1]});
+  return{ans,d,base}}
+function scan(img,N,code){ // img: {data,width,height}
+  const w=img.width,h=img.height,g=toGray(img.data,w,h),sp=spec(N,code),pts=findMarks(g,w,h);
+  if(!pts)return{ok:false,err:'marks'};
+  for(let r=0;r<4;r++){const q=[0,1,2,3].map(i=>pts[(i+r)%4]),H=solveH(sp.marks,q.map(p=>[p.x,p.y]));if(!H)continue;
+    const t=decodeBar(g,w,h,H,sp);if(t){const rd=readBubbles(g,w,h,H,sp);return{ok:true,text:t,H,ans:rd.ans,d:rd.d,base:rd.base,spec:sp,rot:r}}}
+  return{ok:false,err:'barcode',pts}}
+return{spec,sheetSVG,scan,full,chk,decodeBar,solveH,proj,toGray,findMarks,widths,MARKS}
+})();
+
+/* ===== الاختبار الشامل (الفصل الأول): تصحيح ورقة التظليل + التغذية الراجعة ===== */
+const XMS={"m": {"ex": "m", "sid": "m", "subj": "الرياضيات", "exam": "math-s1", "code": "P3", "n": 97, "qs": [["n1", "n1.1", 1], ["n1", "n1.1", 0], ["n1", "n1.1", 3], ["n1", "n1.2", 2], ["n1", "n1.2", 3], ["n1", "n1.2", 0], ["n1", "n1.3", 1], ["n1", "n1.3", 2], ["n1", "n1.3", 0], ["n1", "n1.4", 1], ["n1", "n1.4", 2], ["n1", "n1.4", 3], ["n1", "n1.5", 0], ["n1", "n1.5", 2], ["n1", "n1.5", 1], ["n1", "n1.6", 3], ["n1", "n1.6", 3], ["n1", "n1.6", 0], ["n1", "n1.7", 2], ["n1", "n1.7", 1], ["n1", "n1.8", 2], ["n1", "n1.8", 0], ["n2", "n2.1", 1], ["n2", "n2.1", 3], ["n2", "n2.1", 3], ["n2", "n2.2", 1], ["n2", "n2.2", 0], ["n2", "n2.2", 2], ["n2", "n2.3", 3], ["n2", "n2.3", 1], ["n2", "n2.3", 0], ["n2", "n2.4", 2], ["n2", "n2.4", 3], ["n2", "n2.4", 0], ["n2", "n2.5", 1], ["n2", "n2.5", 2], ["n2", "n2.5", 3], ["n2", "n2.6", 2], ["n2", "n2.6", 1], ["n3", "n3.1", 0], ["n3", "n3.1", 3], ["n3", "n3.1", 1], ["n3", "n3.2", 0], ["n3", "n3.2", 2], ["n3", "n3.2", 2], ["n3", "n3.3", 1], ["n3", "n3.3", 3], ["n3", "n3.3", 0], ["n3", "n3.4", 3], ["n3", "n3.4", 0], ["n3", "n3.4", 2], ["n3", "n3.5", 1], ["n3", "n3.5", 0], ["n3", "n3.5", 3], ["n3", "n3.6", 1], ["n3", "n3.6", 2], ["n4", "n4.1", 1], ["n4", "n4.1", 3], ["n4", "n4.1", 2], ["n4", "n4.2", 0], ["n4", "n4.2", 1], ["n4", "n4.2", 3], ["n4", "n4.3", 2], ["n4", "n4.3", 0], ["n4", "n4.3", 2], ["n4", "n4.4", 1], ["n4", "n4.4", 3], ["n4", "n4.4", 0], ["n4", "n4.5", 3], ["n4", "n4.5", 1], ["n4", "n4.5", 2], ["n4", "n4.6", 0], ["n4", "n4.6", 3], ["n4", "n4.6", 2], ["n4", "n4.7", 1], ["n4", "n4.7", 0], ["n4", "n4.8", 3], ["n4", "n4.8", 2], ["n5", "n5.1", 1], ["n5", "n5.1", 0], ["n5", "n5.1", 0], ["n5", "n5.2", 1], ["n5", "n5.2", 2], ["n5", "n5.2", 3], ["n5", "n5.3", 2], ["n5", "n5.3", 1], ["n5", "n5.3", 0], ["n5", "n5.4", 3], ["n5", "n5.4", 3], ["n5", "n5.4", 0], ["n5", "n5.5", 1], ["n5", "n5.5", 2], ["n5", "n5.5", 2], ["n5", "n5.6", 3], ["n5", "n5.6", 0], ["n5", "n5.7", 1], ["n5", "n5.7", 2]], "names": {"P3": "الصف الثالث الابتدائي"}}, "en": {"ex": "en", "sid": "en", "subj": "English", "exam": "en-s1", "code": "E3", "n": 77, "qs": [["e1", "e1.1", 2], ["e1", "e1.1", 3], ["e1", "e1.1", 0], ["e1", "e1.2", 1], ["e1", "e1.2", 3], ["e1", "e1.2", 2], ["e1", "e1.3", 0], ["e1", "e1.3", 1], ["e1", "e1.3", 1], ["e1", "e1.4", 2], ["e1", "e1.4", 0], ["e1", "e1.4", 3], ["e2", "e2.1", 1], ["e2", "e2.1", 2], ["e2", "e2.1", 0], ["e2", "e2.2", 3], ["e2", "e2.2", 1], ["e2", "e2.2", 3], ["e2", "e2.3", 0], ["e2", "e2.3", 2], ["e2", "e2.3", 3], ["e2", "e2.4", 0], ["e2", "e2.4", 1], ["e2", "e2.4", 2], ["e3", "e3.1", 1], ["e3", "e3.1", 2], ["e3", "e3.1", 0], ["e3", "e3.2", 3], ["e3", "e3.2", 1], ["e3", "e3.2", 3], ["e3", "e3.3", 0], ["e3", "e3.3", 2], ["e3", "e3.3", 1], ["e3", "e3.4", 0], ["e3", "e3.4", 3], ["e3", "e3.4", 2], ["e4", "e4.1", 1], ["e4", "e4.1", 3], ["e4", "e4.1", 2], ["e4", "e4.2", 0], ["e4", "e4.2", 3], ["e4", "e4.2", 1], ["e4", "e4.3", 0], ["e4", "e4.3", 2], ["e4", "e4.3", 1], ["e4", "e4.4", 2], ["e4", "e4.4", 0], ["e4", "e4.4", 3], ["e5", "e5.1", 0], ["e5", "e5.1", 1], ["e5", "e5.1", 3], ["e5", "e5.2", 2], ["e5", "e5.2", 1], ["e5", "e5.2", 0], ["e5", "e5.3", 3], ["e5", "e5.3", 2], ["e5", "e5.3", 1], ["e5", "e5.4", 2], ["e5", "e5.4", 3], ["e5", "e5.4", 0], ["e6", "e6.1", 3], ["e6", "e6.1", 0], ["e6", "e6.1", 2], ["e6", "e6.2", 1], ["e6", "e6.2", 1], ["e6", "e6.2", 2], ["e6", "e6.3", 0], ["e6", "e6.3", 3], ["e6", "e6.3", 2], ["e6", "e6.4", 3], ["e6", "e6.4", 1], ["e7", "e7.1", 0], ["e7", "e7.1", 3], ["e7", "e7.1", 0], ["e7", "e7.2", 1], ["e7", "e7.2", 2], ["e7", "e7.2", 3]], "names": {"E3": "الصف الثالث الابتدائي"}}, "a": {"ex": "a", "sid": "a", "subj": "لغتي", "exam": "a-s1", "code": "L3", "n": 84, "qs": [["a1", "a1.1", 2], ["a1", "a1.1", 1], ["a1", "a1.1", 3], ["a1", "a1.1", 0], ["a1", "a1.1", 2], ["a1", "a1.1", 0], ["a1", "a1.2", 1], ["a1", "a1.2", 3], ["a1", "a1.2", 2], ["a1", "a1.2", 0], ["a1", "a1.3", 1], ["a1", "a1.3", 3], ["a1", "a1.3", 3], ["a1", "a1.3", 0], ["a1", "a1.3", 2], ["a1", "a1.4", 1], ["a1", "a1.4", 3], ["a1", "a1.5", 1], ["a1", "a1.5", 0], ["a1", "a1.6", 2], ["a1", "a1.6", 3], ["a2", "a2.1", 2], ["a2", "a2.1", 1], ["a2", "a2.1", 0], ["a2", "a2.1", 3], ["a2", "a2.1", 2], ["a2", "a2.1", 0], ["a2", "a2.1", 1], ["a2", "a2.3", 3], ["a2", "a2.3", 1], ["a2", "a2.3", 0], ["a2", "a2.3", 2], ["a2", "a2.3", 0], ["a2", "a2.4", 3], ["a2", "a2.4", 1], ["a2", "a2.4", 2], ["a2", "a2.4", 2], ["a2", "a2.4", 3], ["a2", "a2.4", 0], ["a2", "a2.5", 1], ["a2", "a2.5", 2], ["a2", "a2.5", 3], ["a3", "a3.1", 0], ["a3", "a3.1", 1], ["a3", "a3.1", 2], ["a3", "a3.1", 3], ["a3", "a3.1", 1], ["a3", "a3.1", 0], ["a3", "a3.1", 2], ["a3", "a3.2", 1], ["a3", "a3.2", 3], ["a3", "a3.2", 0], ["a3", "a3.2", 0], ["a3", "a3.2", 3], ["a3", "a3.3", 1], ["a3", "a3.3", 2], ["a3", "a3.3", 1], ["a3", "a3.3", 3], ["a3", "a3.4", 2], ["a3", "a3.4", 0], ["a3", "a3.4", 2], ["a3", "a3.4", 3], ["a3", "a3.5", 0], ["a3", "a3.5", 1], ["a3", "a3.5", 0], ["a3", "a3.5", 1], ["a3", "a3.5", 3], ["a4", "a4.1", 2], ["a4", "a4.1", 3], ["a4", "a4.1", 0], ["a4", "a4.1", 2], ["a4", "a4.1", 1], ["a4", "a4.1", 1], ["a4", "a4.2", 2], ["a4", "a4.2", 0], ["a4", "a4.3", 3], ["a4", "a4.3", 2], ["a4", "a4.3", 0], ["a4", "a4.3", 1], ["a4", "a4.4", 3], ["a4", "a4.4", 3], ["a4", "a4.4", 1], ["a4", "a4.4", 2], ["a4", "a4.4", 0]], "names": {"L3": "الصف الثالث الابتدائي"}}, "sc": {"ex": "sc", "sid": "sc", "subj": "العلوم", "exam": "sc-s1", "code": "S3", "n": 63, "qs": [["c0", "c0.1", 2], ["c0", "c0.1", 1], ["c0", "c0.2", 0], ["c0", "c0.2", 3], ["c0", "c0.3", 2], ["c0", "c0.4", 3], ["c1", "c1.1", 1], ["c1", "c1.1", 0], ["c1", "c1.2", 3], ["c1", "c1.2", 1], ["c1", "c1.3", 2], ["c1", "c1.3", 0], ["c1", "c1.4", 2], ["c1", "c1.4", 1], ["c1", "c1.5", 0], ["c1", "c1.5", 3], ["c1", "c1.6", 3], ["c1", "c1.6", 2], ["c1", "c1.7", 0], ["c1", "c1.7", 1], ["c1", "c1.8", 0], ["c1", "c1.8", 3], ["c1", "c1.9", 1], ["c1", "c1.10", 2], ["c1", "c1.11", 0], ["c2", "c2.1", 2], ["c2", "c2.1", 1], ["c2", "c2.2", 3], ["c2", "c2.2", 3], ["c2", "c2.3", 1], ["c2", "c2.3", 0], ["c2", "c2.4", 2], ["c2", "c2.4", 3], ["c2", "c2.5", 1], ["c2", "c2.5", 0], ["c2", "c2.6", 2], ["c2", "c2.6", 0], ["c2", "c2.7", 3], ["c2", "c2.7", 2], ["c2", "c2.7", 1], ["c2", "c2.8", 0], ["c2", "c2.9", 3], ["c2", "c2.10", 2], ["c3", "c3.1", 1], ["c3", "c3.1", 1], ["c3", "c3.2", 0], ["c3", "c3.2", 3], ["c3", "c3.3", 2], ["c3", "c3.3", 0], ["c3", "c3.4", 1], ["c3", "c3.4", 2], ["c3", "c3.5", 3], ["c3", "c3.5", 1], ["c3", "c3.6", 0], ["c3", "c3.6", 2], ["c3", "c3.7", 3], ["c3", "c3.7", 1], ["c3", "c3.8", 3], ["c3", "c3.8", 2], ["c3", "c3.9", 0], ["c3", "c3.10", 0], ["c3", "c3.11", 1], ["c3", "c3.12", 3]], "names": {"S3": "الصف الثالث الابتدائي"}}};let XM=XMS.m;const use=ex=>{XM=XMS[ex||'m']||XMS.m;return XM};const exOf=r=>XMS[(r&&r.ex)||'m']||XMS.m;
+const XL=['أ','ب','ج','د'];
+(function(){
+const css=`.xm-s{display:flex;flex-wrap:wrap;gap:8px}.xm-s button{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:6px 12px;font-weight:800;font-size:.95rem}.xm-s button.on{border-color:#2f6df6;background:#e8efff;color:#1e4bc4}
+.xm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:8px}.xm-c{border-radius:10px;padding:4px 2px;background:#e2e8f0;font-weight:800;font-size:.85rem;line-height:1.25;text-align:center;border:2px solid transparent;color:#0f172a}
+.xm-c.ok{background:#dcfce7;border-color:#16a34a}.xm-c.no{background:#fee2e2;border-color:#ef4444}.xm-c.bl{background:#f1f5f9;border-color:#94a3b8;color:#64748b}.xm-c.mu{background:#ffedd5;border-color:#f97316}.xm-c small{display:block;font-size:.7rem;font-weight:700;opacity:.85}
+.xm-big{font-size:2.6rem;font-weight:900;line-height:1.1}.xm-fb{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:14px;padding:12px;white-space:pre-wrap;line-height:1.9}
+.xm-up{display:flex;gap:8px;flex-wrap:wrap}.xm-up label{cursor:pointer}.xm-cv{width:100%;max-width:520px;border-radius:12px;border:2px solid #e2e8f0;display:block;margin:8px auto}
+.xm-err{background:#fee2e2;color:#7f1d1d;border-radius:12px;padding:10px;font-weight:700}.xm-warn{background:#fef3c7;color:#78350f;border-radius:12px;padding:8px 10px;font-weight:700;margin:6px 0}
+.xm-row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}.xm-row b{flex:1;min-width:120px}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const UN=()=>SUBJ[XM.sid].units,UT=id=>(UN().find(u=>u.id===id)||{title:id}).title;
+const LS=lid=>{for(const u of UN())for(const l of u.lessons)if(l.id===lid)return l;return null};
+const iso=t=>/[A-Za-z]/.test(t)?'\u2066'+t+'\u2069':t;const lt=t=>/[A-Za-z]/.test(t)?'<bdi class="en" dir="ltr">'+esc(t)+'</bdi>':esc(t);
+const fbHtml=t=>esc(t).replace(/\u2066([^\u2069]*)\u2069/g,'<bdi class=\"en\" dir=\"ltr\">$1</bdi>');
+const dstr=ts=>{const d=new Date(ts);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
+const OK=(q,x)=>x===q[2]||(q[3]||[]).includes(x);
+function calc(ans){const by={},wrong={};let sc=0,bl=0,mu=0;
+  XM.qs.forEach((q,i)=>{const u=q[0],l=q[1],a=q[2];const b=by[u]||(by[u]=[0,0]);b[1]++;const x=ans[i];if(OK(q,x)){sc++;b[0]++}else{wrong[l]=(wrong[l]||0)+1;if(x===-1)bl++;else if(x===-2)mu++}});
+  return{score:sc,n:XM.qs.length,by,wrong,blank:bl,multi:mu,ex:XM.ex}}
+function weakLessons(r,k){return Object.entries(r.wrong).sort((a,b)=>b[1]-a[1]).slice(0,k||6).map(e=>e[0])}
+function feedback(name,r){const pct=Math.round(r.score/r.n*100);
+  const lv=pct>=90?'مستوى ممتاز، أحسنت! حافظ على هذا التميّز.':pct>=75?'مستوى جيد جداً، وبقليل من المراجعة تصل إلى التميّز.':pct>=60?'مستوى جيد، وتحتاج إلى مراجعة بعض الدروس لرفع نتيجتك.':pct>=40?'النتيجة تحتاج إلى مزيد من التدريب؛ ابدأ بمراجعة الدروس المقترحة أدناه.':'يحتاج إلى دعم وإعادة تعلّم الدروس الأساسية خطوة بخطوة، ولا بأس بالتدرّج.';
+  const U=Object.keys(r.by),pc=u=>r.by[u][0]/r.by[u][1];
+  const strong=U.filter(u=>pc(u)>=.8),weak=U.filter(u=>pc(u)<.6),mid=U.filter(u=>pc(u)>=.6&&pc(u)<.8);
+  const f=u=>`${iso(UT(u))} (${r.by[u][0]} من ${r.by[u][1]})`;
+  let t=`حصل ${name} في اختبار ${XM.subj} على ${r.score} من ${r.n} (${pct}%). ${lv}`;
+  if(strong.length)t+=`\n✅ نقاط القوة: ${strong.map(f).join('، ')}.`;
+  if(mid.length)t+=`\n🟡 تدرّب أكثر على: ${mid.map(f).join('، ')}.`;
+  if(weak.length)t+=`\n🔴 يحتاج إلى مراجعة: ${weak.map(f).join('، ')}.`;
+  if(r.blank)t+=`\n⚠️ ${r.blank} سؤالاً بلا إجابة؛ حاول الإجابة عن جميع الأسئلة.`;
+  if(r.multi)t+=`\n⚠️ ظُلّلت أكثر من دائرة في ${r.multi} سؤالاً؛ يُظلَّل خيار واحد فقط لكل سؤال.`;
+  const wl=weakLessons(r,5).map(l=>{const x=LS(l);return x?`«${iso(x.title)}»`:null}).filter(Boolean);
+  if(wl.length&&pct<100)t+=`\n📚 ابدأ بمراجعة دروس: ${wl.join('، ')}، ثم أعد حل «اختبر نفسك» في كل درس.`;
+  if(pct===100)t+=`\n🏆 إجابات كاملة! جرّب الألعاب والتحديات لتثبيت المهارات.`;
+  return t}
+function unitBars(r){return Object.keys(r.by).map(u=>{const un=UN().find(x=>x.id===u)||{color:'#2f6df6'},p=Math.round(r.by[u][0]/r.by[u][1]*100);return `<div class="ubar" style="--uc:${un.color}"><span>${/[A-Za-z]/.test(UT(u))?lt(UT(u)):UT(u).slice(0,22)}</span><div class="bar"><i style="width:${p}%"></i></div><b style="min-width:96px;white-space:nowrap;font-size:.8rem">${r.by[u][0]}/${r.by[u][1]} • ${p}%</b></div>`}).join('')}
+function gridHtml(ans,edit){return `<div class="xm-g">${XM.qs.map((q,i)=>{const x=ans[i],a=q[2];const cls=OK(q,x)?'ok':x===-1?'bl':x===-2?'mu':'no';const ch=x>=0?XL[x]:x===-1?'—':'✱';
+  return `<${edit?'button':'div'} class="xm-c ${cls}" data-i="${i}">${i+1}<small>${ch}${x!==a?' ⟵ '+XL[a]:''}</small></${edit?'button':'div'}>`}).join('')}</div>`}
+const stageName=c=>{for(const k in XMS){const n=(XMS[k].names||{})[c];if(n)return XMS[k].subj+' — '+n}return c};
+async function loadCanvas(file){const url=URL.createObjectURL(file);const im=new Image();im.src=url;try{await im.decode()}catch(e){URL.revokeObjectURL(url);throw e}
+  const w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,1800/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);return c}
+function overlay(cv,r,ans){const o=document.createElement('canvas');const sc=Math.min(1,900/cv.width);o.width=Math.round(cv.width*sc);o.height=Math.round(cv.height*sc);o.className='xm-cv';const x=o.getContext('2d');x.drawImage(cv,0,0,o.width,o.height);
+  const rr=(()=>{const a=OMR.proj(r.H,50,50),b=OMR.proj(r.H,52.2,50);return Math.hypot(a[0]-b[0],a[1]-b[1])*sc})();
+  r.spec.bub.forEach((row,i)=>row.forEach((p,j)=>{const c=OMR.proj(r.H,p[0],p[1]);x.beginPath();x.arc(c[0]*sc,c[1]*sc,rr,0,7);const s=ans[i]===j;const ok=OK(XM.qs[i],j);
+    x.lineWidth=s?3:1;x.strokeStyle=s?(OK(XM.qs[i],ans[i])?'#16a34a':'#ef4444'):(ok?'rgba(22,163,74,.55)':'rgba(100,116,139,.35)');if(s){x.fillStyle=OK(XM.qs[i],ans[i])?'rgba(22,163,74,.35)':'rgba(239,68,68,.35)';x.fill()}x.stroke()}));
+  return o}
+/* ---- شاشة التصحيح ---- */
+V.xgrade=main=>{if(!TEACH)return go('home');setColor('#334155');
+  const S={pid:null,cv:null,r:null,ans:null,busy:false,err:''};
+  const paint=()=>{const ps=Object.values(store.profiles);
+    main.innerHTML=`<div class="row"><button class="btn gray" id="bk">› رجوع</button><h1 class="grow">📝 تصحيح الاختبار الشامل — ${GRADE}</h1></div>
+    <div class="card"><h2>١) اختر الطالب</h2>${ps.length?`<div class="xm-s">${ps.map(p=>`<button data-p="${p.id}" class="${S.pid===p.id?'on':''}"><span style="font-size:1.4rem">${p.av}</span>${esc(p.name)}</button>`).join('')}</div>`:'<p class="sub">لا يوجد طلاب مسجّلون بعد. أضف طالباً:</p>'}
+      <div class="row" style="margin-top:10px"><input class="txt grow" id="xnn" maxlength="22" placeholder="اسم طالب جديد"><button class="btn sec" id="xna">➕ إضافة</button></div></div>
+    <div class="card"><h2>٢) صوّر ورقة التظليل</h2><p class="sub">ضع الورقة على سطح مستوٍ وبإضاءة جيدة بحيث تظهر <b>المربعات السوداء الأربعة</b> في الزوايا والباركود كاملاً. يمكن تصوير الورقة طولياً أو عرضياً.</p>
+      <div class="xm-up"><label class="btn"><input type="file" accept="image/*" capture="environment" id="xcam" hidden>📷 التقاط صورة</label><label class="btn sec"><input type="file" accept="image/*" id="xgal" hidden>🖼️ اختيار صورة</label></div>
+      ${S.cv?`<div class="sub" style="margin-top:8px">✔ تم تحميل الصورة (${S.cv.width}×${S.cv.height})</div>`:''}
+      <div id="xprev"></div></div>
+    <div class="card center"><button class="btn big" id="xgo" ${S.pid&&S.cv&&!S.busy?'':'disabled'}>${S.busy?'⏳ جارٍ التصحيح…':'✅ تصحيح'}</button>${!S.pid?'<div class="sub">اختر الطالب أولاً</div>':!S.cv?'<div class="sub">أضف صورة الورقة أولاً</div>':''}${S.err?`<div class="xm-err" style="margin-top:10px">${S.err}</div>`:''}</div>
+    <div id="xres"></div>`;
+    if(S.cv){const pv=document.createElement('canvas');const sc=Math.min(1,520/S.cv.width);pv.width=Math.round(S.cv.width*sc);pv.height=Math.round(S.cv.height*sc);pv.className='xm-cv';pv.getContext('2d').drawImage(S.cv,0,0,pv.width,pv.height);if(!S.r)$('#xprev',main).appendChild(pv)}
+    if(S.r)showRes();
+    $('#bk',main).onclick=()=>go('teacher');
+    $$('[data-p]',main).forEach(b=>b.onclick=()=>{S.pid=b.dataset.p;sfx('click');paint()});
+    $('#xna',main).onclick=()=>{const n=$('#xnn',main).value.trim();if(!n)return toast('✏️ اكتب اسم الطالب');const p=newProfile(n,AVS[Object.keys(store.profiles).length%AVS.length]);store.profiles[p.id]=p;save();S.pid=p.id;paint()};
+    const pick=async e=>{const f=e.target.files[0];if(!f)return;try{S.cv=await loadCanvas(f);S.r=null;S.ans=null;S.err=''}catch(x){S.err='تعذّر فتح الصورة. جرّب صورة JPG أو PNG.'}paint()};
+    $('#xcam',main).onchange=pick;$('#xgal',main).onchange=pick;
+    $('#xgo',main).onclick=async()=>{S.busy=true;S.err='';paint();await new Promise(r=>setTimeout(r,60));
+      try{const c=S.cv,id=c.getContext('2d').getImageData(0,0,c.width,c.height);let r=OMR.scan(id,XM.n,XM.code);
+        if(r.ok&&r.text!==XM.code){const o=Object.values(XMS).find(e=>e.code===r.text);if(o){use(o.ex);r=OMR.scan(id,XM.n,XM.code)}}
+        if(!r.ok){S.err=r.err==='marks'?'لم أجد المربعات السوداء الأربعة. تأكد أن الورقة كاملة داخل الصورة وأن الزوايا الأربع ظاهرة وغير مقصوصة، وأعد التصوير بإضاءة أوضح.':'وجدت الورقة لكن تعذّرت قراءة الباركود. قرّب الكاميرا قليلاً أو حسّن الإضاءة وتجنّب الانعكاسات ثم أعد التصوير.';S.r=null}
+        else if(r.text!==XM.code){S.err=`هذه ورقة تظليل لمرحلة أخرى (${stageName(r.text)}). هذا التطبيق يصحّح: ${Object.values(XMS).map(e=>stageName(e.code)).join(' أو ')}.`;S.r=null}
+        else{S.r=r;S.ans=r.ans.slice();S.ex=XM.ex;sfx('ok')}
+      }catch(e){S.err='حدث خطأ أثناء التصحيح: '+e.message}
+      S.busy=false;paint();const el=$('#xres',main);if(S.r&&el)el.scrollIntoView({behavior:'smooth'})}};
+  const showRes=()=>{use(S.ex);const el=$('#xres',main),r=calc(S.ans),pct=Math.round(r.score/r.n*100),p=store.profiles[S.pid];
+    const fbA=feedback(p?p.name:'الطالب',r);
+    el.innerHTML=`<div class="card center"><div class="sub">نتيجة ${p?esc(p.name):''} — اختبار ${XM.subj}</div><div class="xm-big" style="color:${pct>=75?'#16a34a':pct>=50?'#d97706':'#dc2626'}">${r.score} <small style="font-size:1.1rem">من ${r.n}</small></div><div style="font-weight:800">${pct}%</div></div>
+      ${r.blank||r.multi?`<div class="xm-warn">⚠️ ${r.blank?r.blank+' بلا إجابة. ':''}${r.multi?r.multi+' بأكثر من تظليلة. ':''}راجع الخانات الملوّنة أدناه وصحّحها بالضغط إن كانت قراءة الكاميرا غير دقيقة.</div>`:''}
+      <div class="card"><h2>📊 الأداء حسب الوحدات</h2>${unitBars(r)}</div>
+      <div class="card"><h2>🔎 مراجعة قراءة الإجابات</h2><p class="sub">اضغط على أي سؤال لتعديل الإجابة المقروءة (أ ← ب ← ج ← د ← بلا إجابة).</p>${gridHtml(S.ans,true)}<div id="xov"></div><button class="btn sec" id="xshow" style="margin-top:8px">🖼️ عرض التحقق على الصورة</button></div>
+      <div class="card"><h2>💬 التغذية الراجعة</h2><div class="xm-fb">${fbHtml(fbA)}</div><p class="sub" style="margin-top:10px">أضف ملاحظتك الخاصة للطالب (اختياري):</p><textarea class="openbox" id="xnote" placeholder="ملاحظة المعلم…"></textarea>
+        <div class="row" style="justify-content:center"><button class="btn big" id="xsave">💾 حفظ النتيجة</button></div></div>`;
+    $$('.xm-c',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const x=S.ans[i];S.ans[i]=x===3?-1:x<0?0:x+1;sfx('click');showRes()});
+    $('#xshow',el).onclick=()=>{const h=$('#xov',el);h.innerHTML='';h.appendChild(overlay(S.cv,S.r,S.ans));$('#xshow',el).remove()};
+    $('#xsave',el).onclick=()=>{if(!p)return toast('اختر الطالب أولاً');p.XM=p.XM||[];const rec=Object.assign({id:'x'+Date.now(),ts:Date.now(),ans:S.ans.slice(),auto:fbA,note:$('#xnote',el).value.trim()},r);p.XM.push(rec);save();sfx('level');toast('✔ تم حفظ النتيجة وإظهارها للطالب');go('xres',p.id,rec.id)}};
+  paint()};
+/* ---- عرض نتيجة ---- */
+V.xres=(main,pid,rid)=>{const p=store.profiles[pid],r=p&&(p.XM||[]).find(x=>x.id===rid);if(!r||(!TEACH&&(!P||P.id!==pid)))return go('home');use(r.ex);setColor('#2f6df6');
+  const pct=Math.round(r.score/r.n*100),own=P&&P.id===pid,wl=weakLessons(r,6);
+  main.innerHTML=`<div class="row"><button class="btn gray" id="bk">› رجوع</button><h1 class="grow">📝 نتيجة الاختبار الشامل — ${XM.subj}</h1></div>
+   <div class="card center"><div class="av" style="width:70px;height:70px;font-size:42px;margin:auto">${p.av}</div><h2>${esc(p.name)}</h2><div class="sub">${GRADE} • ${dstr(r.ts)}</div><div class="xm-big" style="color:${pct>=75?'#16a34a':pct>=50?'#d97706':'#dc2626'}">${r.score} <small style="font-size:1.1rem">من ${r.n}</small></div><div style="font-weight:800">${pct}%</div></div>
+   <div class="card"><h2>📊 الأداء حسب الوحدات</h2>${unitBars(r)}</div>
+   <div class="card"><h2>💬 التغذية الراجعة</h2><div class="xm-fb">${fbHtml(r.auto)}</div>${r.note&&!TEACH?`<h3>ملاحظة المعلم</h3><div class="xm-fb">${esc(r.note)}</div>`:''}
+     ${TEACH?`<p class="sub" style="margin-top:10px">ملاحظة المعلم للطالب:</p><textarea class="openbox" id="xnote">${esc(r.note||'')}</textarea><div class="row" style="justify-content:center"><button class="btn sec" id="xs">💾 حفظ الملاحظة</button></div>`:''}</div>
+   ${wl.length?`<div class="card"><h2>📚 دروس للمراجعة</h2><div class="jump">${wl.map(l=>{const x=LS(l);return x?`<button data-l="${l}" style="width:auto;padding:6px 12px">${lt(x.title)} <small>(${r.wrong[l]} خطأ)</small></button>`:''}).join('')}</div></div>`:''}
+   <div class="card"><h2>🧾 إجاباتك</h2>${gridHtml(r.ans,false)}<p class="sub">الأخضر صحيح • الأحمر خطأ (يظهر بعده الصواب) • الرمادي بلا إجابة • البرتقالي أكثر من تظليلة</p></div>
+   ${TEACH?'<div class="center"><button class="btn gray" id="xd">🗑 حذف هذه النتيجة</button></div>':''}`;
+  $('#bk',main).onclick=back;
+  $$('[data-l]',main).forEach(b=>b.onclick=()=>{if(own)go('lesson',b.dataset.l);else toast(TEACH?'افتح الدرس من ملف الطالب أو من «انتقال سريع لأي درس»':'—')});
+  const s=$('#xs',main);if(s)s.onclick=()=>{r.note=$('#xnote',main).value.trim();save();toast('✔ تم الحفظ')};
+  const d=$('#xd',main);if(d)d.onclick=()=>{if(!confirm('حذف نتيجة هذا الاختبار نهائياً؟'))return;p.XM=p.XM.filter(x=>x.id!==rid);save();go('teacher')}};
+/* ---- إضافات للوحة المعلم / الرئيسية / ملفي ---- */
+const _vt=V.teacher;V.teacher=main=>{_vt(main);if(!TEACH)return;
+  const all=Object.values(store.profiles).flatMap(p=>(p.XM||[]).map(r=>({p,r}))).sort((a,b)=>b.r.ts-a.r.ts).slice(0,30);
+  const html=`<div class="card"><h2>📝 الاختبارات الشاملة — الفصل الأول</h2><p class="sub">${Object.values(XMS).map(e=>e.subj+': '+e.n+' سؤالاً').join(' • ')} • صوّر ورقة التظليل بعد تصحيح الطالب، ثم اضغط «تصحيح» ليقرأها التطبيق ويعطي تغذية راجعة حسب الوحدات.</p><div class="row" style="justify-content:center"><button class="btn big" id="xgo0">📷 تصحيح ورقة بالكاميرا</button><button class="btn big sec" id="ximp0">📥 استيراد نتائج من ملف المصحّح</button></div>
+   ${all.length?`<h3>آخر النتائج</h3>${all.map(({p,r})=>`<div class="xm-row"><span style="font-size:1.4rem">${p.av}</span><b>${esc(p.name)}</b><span>${exOf(r).subj} ${r.score}/${r.n} • ${Math.round(r.score/r.n*100)}%</span><small>${dstr(r.ts)}</small><button class="btn sec" data-x="${p.id}|${r.id}" style="padding:4px 12px">عرض</button></div>`).join('')}`:''}</div>`;
+  const first=main.querySelector('.card');if(first)first.insertAdjacentHTML('beforebegin',html);else main.insertAdjacentHTML('beforeend',html);
+  $('#xgo0',main).onclick=()=>go('xgrade');$('#ximp0',main).onclick=()=>go('ximp');$$('[data-x]',main).forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.x.split('|');go('xres',a,c)})};
+const _vh=V.home;V.home=main=>{_vh(main);if(!P||!(P.XM||[]).length)return;
+  const el=main.querySelector('.stats');let at=el;
+  Object.keys(XMS).forEach(k=>{const rs=P.XM.filter(r=>(r.ex||'m')===k);if(!rs.length)return;const r=rs[rs.length-1],pct=Math.round(r.score/r.n*100);
+    const html=`<div class="card" data-xmh="${r.id}" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div style="font-size:2rem">📝</div><div class="grow"><b>نتيجة الاختبار الشامل — ${XMS[k].subj}: ${r.score} من ${r.n} (${pct}%)</b><div class="sub">اضغط لعرض التغذية الراجعة والدروس المقترحة للمراجعة</div></div><span class="btn sec" style="padding:4px 12px">عرض ›</span></div>`;
+    if(at){at.insertAdjacentHTML('afterend',html);at=at.nextElementSibling}else{main.insertAdjacentHTML('afterbegin',html);at=main.firstElementChild}});
+  $$('[data-xmh]',main).forEach(c=>c.onclick=()=>go('xres',P.id,c.dataset.xmh))};
+const _vb=V.badges;V.badges=main=>{_vb(main);if(!P||!(P.XM||[]).length)return;
+  const html=`<div class="card"><h2>📝 اختباراتي الشاملة</h2>${P.XM.slice().reverse().map(r=>`<div class="xm-row"><b>${dstr(r.ts)}</b><span>${exOf(r).subj}: ${r.score}/${r.n} • ${Math.round(r.score/r.n*100)}%</span><button class="btn sec" data-x="${r.id}" style="padding:4px 12px">عرض</button></div>`).join('')}</div>`;
+  const last=main.querySelector('.center:last-child');if(last)last.insertAdjacentHTML('beforebegin',html);else main.insertAdjacentHTML('beforeend',html);
+  $$('[data-x]',main).forEach(b=>b.onclick=()=>go('xres',P.id,b.dataset.x))};
+
+V.ximp=main=>{if(!TEACH)return go('home');setColor('#334155');let items=[],skipped=0,info='';
+  const norm=t=>String(t).replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+  const paint=()=>{const ps=Object.values(store.profiles);
+    main.innerHTML=`<div class="row"><button class="btn gray" id="bk">› رجوع</button><h1 class="grow">📥 استيراد نتائج الاختبار الشامل — ${GRADE}</h1></div>
+    <div class="card"><p class="sub">صحّح الأوراق على الكمبيوتر بملف «مصحّح الاختبار الشامل» ثم ارفع هنا ملف النتائج (JSON). يستورد هذا التطبيق نتائج ${Object.values(XMS).map(e=>e.subj).join(' و')} لمرحلة ${GRADE} فقط. تُحتسب النتيجة والتغذية الراجعة هنا ضمن حساب المعلم.</p><label class="btn"><input type="file" accept=".json,application/json" id="xf" hidden>📂 اختيار ملف النتائج</label>${info?`<div class="${items.length?'xm-warn':'xm-err'}" style="margin-top:10px">${info}</div>`:''}</div>
+    ${items.length?`<div class="card"><h2>مطابقة الطلاب (${items.length})</h2>${items.map((it,i)=>{use(it.ex);const c=calc(it.ans);return `<div class="xm-row"><b>${esc(it.name)}</b><span>${XM.subj} ${c.score}/${c.n}</span><select class="txt" data-i="${i}" style="max-width:220px"><option value="new">➕ طالب جديد بهذا الاسم</option>${ps.map(p=>`<option value="${p.id}" ${it.pid===p.id?'selected':''}>${p.av} ${esc(p.name)}</option>`).join('')}<option value="skip" ${it.pid==='skip'?'selected':''}>⏭ تجاهل</option></select></div>`}).join('')}
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn big" id="xdo">✅ استيراد وحفظ</button></div></div>`:''}`;
+    $('#bk',main).onclick=()=>go('teacher');
+    $('#xf',main).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.type!=='xm-results'||!Array.isArray(d.items))throw 0;
+        const exOfCode=c=>Object.values(XMS).find(e=>e.code===c);
+        const ok=d.items.filter(i=>{const e=exOfCode(i.code);return e&&i.n===e.n&&Array.isArray(i.ans)&&i.ans.length===e.n});skipped=d.items.length-ok.length;
+        const ps=Object.values(store.profiles);items=ok.map(i=>{const m=ps.find(p=>norm(p.name)===norm(i.name));return{id:i.id,ts:i.ts,name:i.name,ans:i.ans,ex:exOfCode(i.code).ex,pid:m?m.id:'new'}});
+        info=items.length?(skipped?`تم تجاهل ${skipped} نتيجة لمرحلة أخرى.`:''):`لا توجد نتائج لمرحلة ${GRADE} في هذا الملف. افتح الملف في تطبيق المرحلة المناسبة.`}
+      catch(x){items=[];info='الملف غير صالح. اختر ملف النتائج الناتج عن «مصحّح الاختبار الشامل».'}paint()};
+    $$('select[data-i]',main).forEach(s=>s.onchange=()=>{items[+s.dataset.i].pid=s.value});
+    const go2=$('#xdo',main);if(go2)go2.onclick=()=>{let n=0,dup=0,last=null;items.forEach(it=>{if(it.pid==='skip')return;let p=store.profiles[it.pid];
+        if(!p){p=Object.values(store.profiles).find(q=>norm(q.name)===norm(it.name));if(!p){p=newProfile(it.name,AVS[Object.keys(store.profiles).length%AVS.length]);p.id='p'+Date.now()+Math.random().toString(36).slice(2,5);store.profiles[p.id]=p}}
+        p.XM=p.XM||[];if(p.XM.some(r=>r.id===it.id)){dup++;return}
+        use(it.ex);const c=calc(it.ans);p.XM.push(Object.assign({id:it.id,ts:it.ts,ans:it.ans.slice(),auto:feedback(p.name,c),note:''},c));n++;last=p});
+      save();sfx('level');toast(`✔ تم استيراد ${n} نتيجة${dup?` (تخطّي ${dup} مكرّرة)`:''}`,2800);go('teacher')};};
+  paint()};
 })();
 
 
